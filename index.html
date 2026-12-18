@@ -548,7 +548,7 @@ footer .wrap{position:relative;z-index:1}
 .card .foot .visit{flex:0 0 auto;padding:10px 20px;border-radius:999px;font-size:14.5px}
 .card .foot .vibe,.card .foot .cmtbtn{padding:9px 15px;border-radius:999px;font-size:14px}
 .card .foot .prevbtn{margin-left:auto}
-.prevbtn{align-self:flex-start;margin:10px 0 4px;padding:8px 16px}
+.prevbtn{margin:0;padding:9px 16px;border-radius:999px;white-space:nowrap}
 @media(min-width:761px){.wrap{max-width:1280px}.cover{height:auto}.card .body{padding:20px 10px 16px}.card h3{font-size:22px}.card .desc{font-size:15.5px}}
 @media(max-width:760px){.grid{gap:20px}.card{padding:11px 11px 4px;border-radius:20px}.browser{border-radius:14px}.chrome{height:34px;padding:0 11px;gap:9px}.dots i{width:10px;height:10px}.chrome .sp{width:41px}.urlpill{font-size:11.5px;height:22px}.card .body{padding:15px 5px 12px}.card h3{font-size:19px}}
 @media(max-width:560px){.grid{grid-template-columns:1fr;gap:18px}.cover{height:auto}.card:hover{transform:none}.card:hover .viewport img.shot{transform:none}.card .foot{flex-wrap:nowrap}.card .foot .visit{flex:0 0 auto;padding:10px 18px;font-size:14.5px}.card .foot .vibe,.card .foot .cmtbtn{flex:0 0 auto;padding:9px 14px}.card .foot a.visit:nth-of-type(2){padding:10px 16px}}
@@ -903,8 +903,8 @@ function renderFound(){const g=document.getElementById('foundGrid');if(!g)return
   <div class="body"><h3>${esc(p.name)}</h3><p class="desc">${esc(LANG==='en'?p.en:p.bn)}</p>
   ${p.maker?`<span class="maker">${icon('user')}${esc(p.maker)}</span>`:''}
   ${p.ai?`<div class="meta"><span class="tag">${esc(p.ai)}</span></div>`:''}
-  <div class="foot"><a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">${t('live')}${icon('arrowUR')}</a><a class="visit" href="${esc(p.src)}" target="_blank" rel="noopener">${t('source')}${icon('external')}</a></div>
-  <button class="prevbtn" data-found="${i}">${icon('eye')}${t('seePreview')}</button><div class="found-gal" id="foundGal${i}" hidden></div></div></article>`).join('');
+  <div class="foot"><a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">${t('live')}${icon('arrowUR')}</a><a class="visit" href="${esc(p.src)}" target="_blank" rel="noopener">${t('source')}${icon('external')}</a><button class="prevbtn" data-found="${i}">${icon('eye')}${t('seePreview')}</button></div>
+  <div class="found-gal" id="foundGal${i}" hidden></div></div></article>`).join('');
   g.querySelectorAll('[data-found]').forEach(b=>b.onclick=()=>{const box=document.getElementById('foundGal'+b.dataset.found);const open=box.hidden;box.hidden=!open;if(open&&!box.innerHTML)box.innerHTML=gallery(CURATED[+b.dataset.found].url);b.innerHTML=icon(open?'chevUp':'eye')+(open?t('hidePreview'):t('seePreview'))})}
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
