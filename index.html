@@ -18,8 +18,8 @@
 <meta name="twitter:image" content="https://image.thum.io/get/width/1200/crop/630/maxAge/86400/https://vibebanai.vercel.app">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://vibebanai.vercel.app/">
-<meta name="theme-color" content="#0B0F17">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('vibebanai-theme')||'dark';document.documentElement.lang=localStorage.getItem('vibebanai-lang')||'bn'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<meta name="theme-color" content="#F2FBF7">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('vibebanai-theme')||'light';document.documentElement.lang=localStorage.getItem('vibebanai-lang')||'bn'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307130d'/%3E%3Cpath d='M14 14l18 36L50 14h-9L32 32 23 14z' fill='%232ee59d'/%3E%3Ccircle cx='32' cy='50' r='4' fill='%23f2c94c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -707,6 +707,22 @@ html[data-theme=dark]{--bg:#0B0F17;--bg2:#0E1420;--card:#121826;--card2:#161E30;
 [data-theme=dark] footer{background:linear-gradient(180deg,rgba(16,185,129,.05),#0B0F17 45%);border-top-color:rgba(255,255,255,.08)}
 @media(max-width:760px){.hero{padding:48px 22px 34px}}
 @media(max-width:560px){.hero{margin:14px auto 6px;padding:38px 16px 26px}.weekly{padding:18px}}
+
+/* hero v5: full-bleed edge-to-edge, light premium (user spec); dark adapted */
+.hero{width:100vw;max-width:none;margin:0 0 34px;margin-left:calc(50% - 50vw);padding:72px max(24px,calc((100vw - 1280px)/2 + 32px)) 52px;border:0;border-radius:0;box-shadow:none;overflow:hidden}
+.hero::before{inset:0}
+.hero h1{max-width:860px}
+.ai-marquee{width:100%;max-width:none;margin-top:28px}
+.stats{width:100%;max-width:none;margin-top:24px}
+.hero .stat{flex:1 1 0;min-width:0}
+#weeklySec{margin-top:0}
+[data-theme=light] .hero{background:radial-gradient(ellipse 52% 62% at 30% 12%,rgba(5,150,105,.17),transparent 68%),radial-gradient(ellipse 48% 60% at 74% 16%,rgba(217,119,6,.15),transparent 68%),linear-gradient(180deg,#F8FAFC,#EFFAF3 55%,#FDF6E9);border:0;box-shadow:none;color:#0F172A}
+[data-theme=light] .hero::before{background-image:linear-gradient(rgba(15,23,42,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.04) 1px,transparent 1px)}
+[data-theme=light] .stats{box-shadow:0 10px 28px rgba(15,23,42,.05),inset 0 1px 0 #fff}
+[data-theme=light] .hero .cta .btn:not(.ghost){box-shadow:0 10px 24px rgba(5,150,105,.26),inset 0 1px 0 rgba(255,255,255,.35)}
+[data-theme=dark] .hero{background:radial-gradient(ellipse 55% 65% at 30% 12%,rgba(16,185,129,.20),transparent 68%),radial-gradient(ellipse 48% 60% at 74% 16%,rgba(245,158,11,.14),transparent 68%),linear-gradient(180deg,#121826,#0B0F17);border:0;box-shadow:none;color:#F8FAFC}
+@media(max-width:760px){.hero{padding:52px 22px 40px}}
+@media(max-width:560px){.hero{margin:0 0 26px;margin-left:calc(50% - 50vw);padding:42px 16px 32px;border-radius:0}.ai-marquee,.stats{width:100%;max-width:none}}
 </style>
 </head>
 <body>
@@ -937,7 +953,7 @@ function applyLang(){
   if(typeof render==='function')render();
   renderFound();revealInit();if(typeof updateTitle==='function')updateTitle();
 }
-function applyTheme(){const th=document.documentElement.dataset.theme||'dark';document.getElementById('themeBtn').innerHTML=icon(th==='dark'?'sun':'moon');document.querySelector('meta[name=theme-color]').content=th==='dark'?'#07130d':'#f3f8f4'}
+function applyTheme(){const th=document.documentElement.dataset.theme||'light';document.getElementById('themeBtn').innerHTML=icon(th==='dark'?'sun':'moon');document.querySelector('meta[name=theme-color]').content=th==='dark'?'#07130d':'#f3f8f4'}
 document.getElementById('themeBtn').onclick=()=>{const th=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=th;localStorage.setItem('vibebanai-theme',th);applyTheme()};
 document.getElementById('langBtn').onclick=()=>{LANG=LANG==='bn'?'en':'bn';localStorage.setItem('vibebanai-lang',LANG);applyLang();refreshAuth()};
 
