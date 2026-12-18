@@ -82,6 +82,31 @@ section{padding:26px 0}
 footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--muted);font-size:14px;text-align:center}
 footer .logo{justify-content:center;margin-bottom:8px;font-size:18px}
 @media(max-width:560px){.nav nav a.hide{display:none}.hero{padding-top:32px}.grid{grid-template-columns:1fr 1fr;gap:10px}.cover{height:96px}.cover .big{font-size:30px}.card h3{font-size:16px}.card .desc{font-size:13.5px}.visit,.vibe{padding:8px 6px;font-size:13.5px}}
+
+.form{background:rgba(14,38,25,.85);border:1px solid var(--line);border-radius:22px;padding:22px}
+.form h2{font-family:'Noto Serif Bengali',serif;font-size:25px;margin-bottom:6px}
+.form .sub{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13.5px;font-weight:600;color:var(--muted)}
+.field input,.field select,.field textarea{background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px 13px;font-family:inherit;font-size:15px;outline:none;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;cursor:pointer;color:var(--text)}
+.checks input{accent-color:var(--green2);width:auto}
+.msg{display:none;border-radius:12px;padding:12px 15px;font-size:14.5px;margin-top:14px}
+.msg.ok{display:block;background:rgba(46,229,157,.12);border:1px solid rgba(46,229,157,.4);color:#b9f4da}
+.msg.err{display:block;background:rgba(255,93,122,.1);border:1px solid rgba(255,93,122,.45);color:#ffc4d0}
+.userchip{display:flex;align-items:center;gap:8px}
+.userchip img{width:32px;height:32px;border-radius:50%;border:2px solid var(--green)}
+.adminbox{display:none;background:rgba(242,201,76,.07);border:1px solid rgba(242,201,76,.35);border-radius:22px;padding:20px;margin-top:18px}
+.adminbox h3{font-family:'Noto Serif Bengali',serif;margin-bottom:10px}
+.pending{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:11px 0}
+.pending b{flex:1;min-width:160px}.pending small{color:var(--muted);display:block;font-weight:400}
+.approve{background:linear-gradient(135deg,var(--green),var(--green2));color:#04150c;border:0;border-radius:10px;padding:8px 15px;font-family:inherit;font-weight:700;cursor:pointer}
+.reject{background:transparent;color:#ff8fa5;border:1px solid rgba(255,93,122,.5);border-radius:10px;padding:8px 15px;font-family:inherit;font-weight:700;cursor:pointer}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -90,6 +115,7 @@ footer .logo{justify-content:center;margin-bottom:8px;font-size:18px}
   <nav>
     <a href="#projects" class="hide">প্রজেক্ট</a>
     <a href="#how" class="hide">কীভাবে কাজ করে</a>
+    <span id="authSlot"><button class="btn ghost" id="loginBtn" style="padding:8px 16px">Google দিয়ে লগইন</button></span>
     <a href="#submit" class="btn" style="padding:8px 16px">প্রজেক্ট জমা দিন</a>
   </nav>
 </div></header>
@@ -128,20 +154,117 @@ footer .logo{justify-content:center;margin-bottom:8px;font-size:18px}
   </section>
 
   <section id="submit">
-    <div class="banner">
-      <h2>আপনিও কিছু বানিয়েছেন?</h2>
-      <p>প্রজেক্ট জমা দেওয়ার ব্যবস্থা শীঘ্রই চালু হচ্ছে। ততদিনে নিজের কাজটা গুছিয়ে রাখুন — লাইভ লিংক, স্ক্রিনশট আর বানানোর গল্পটা।</p>
-      <a class="btn" href="#projects">আগে অন্যদের কাজ দেখুন</a>
+    <div class="form">
+      <h2>আপনার প্রজেক্ট জমা দিন</h2>
+      <p class="sub">AI দিয়ে বানানো ওয়েবসাইট বা অ্যাপের তথ্য দিন। যাচাইয়ের পর সবার জন্য প্রকাশ হবে। জমা দিতে Google লগইন লাগবে।</p>
+      <form id="submitForm">
+        <div class="fgrid">
+          <div class="field"><label>প্রজেক্টের নাম *</label><input name="name" required maxlength="80" placeholder="যেমন: MyApp"></div>
+          <div class="field"><label>ক্যাটাগরি *</label><select name="category" required>
+            <option value="">বেছে নিন</option><option>শিক্ষা</option><option>ব্যবসা</option><option>টুলস</option><option>গেম</option><option>ইসলামিক</option><option>স্বাস্থ্য</option><option>ই-কমার্স</option><option>ভ্রমণ</option><option>নিরাপত্তা</option><option>অন্যান্য</option></select></div>
+          <div class="field full"><label>এক লাইনে প্রজেক্টটা কী *</label><input name="tagline" required maxlength="160" placeholder="কার জন্য, কী কাজে লাগে"></div>
+          <div class="field"><label>লাইভ ওয়েবসাইটের লিংক *</label><input name="live_url" required type="url" placeholder="https://..."></div>
+          <div class="field"><label>GitHub লিংক (যদি থাকে)</label><input name="github_url" type="url" placeholder="https://github.com/..."></div>
+          <div class="field full"><label>কোন AI ব্যবহার করেছেন?</label><div class="checks" id="aiChecks"></div></div>
+          <div class="field"><label>কত দিন লেগেছে?</label><input name="days" type="number" min="0" step="0.5" placeholder="যেমন: 3"></div>
+          <div class="field"><label>Backend কীভাবে?</label><select name="backend"><option value="">বেছে নিন</option><option>Backend নেই</option><option>Firebase</option><option>Supabase</option><option>Google Sheet</option><option>PHP/MySQL</option><option>অন্যান্য</option></select></div>
+          <div class="field"><label>খরচ</label><select name="cost_type"><option value="">বেছে নিন</option><option>সম্পূর্ণ ফ্রি</option><option>পেইড</option></select></div>
+          <div class="field"><label>মাসে খরচ (টাকা, পেইড হলে)</label><input name="cost_monthly" type="number" min="0" placeholder="যেমন: 500"></div>
+          <div class="field"><label>কার জন্য বানানো?</label><select name="audience"><option value="">বেছে নিন</option><option>নিজের জন্য</option><option>ব্যবসার জন্য</option><option>সবার ব্যবহারের জন্য</option></select></div>
+          <div class="field"><label>স্ক্রিনশট (ছবি)</label><input name="screenshot" type="file" accept="image/*"></div>
+          <div class="field full"><label>বানানোর গল্প</label><textarea name="story" rows="3" maxlength="2000" placeholder="কেন বানালেন, কীভাবে বানালেন, কী শিখলেন…"></textarea></div>
+        </div>
+        <button class="btn" type="submit" id="submitBtn" style="margin-top:16px;width:100%;justify-content:center;padding:13px">প্রজেক্ট জমা দিন 🚀</button>
+        <div class="msg" id="formMsg"></div>
+      </form>
+      <div class="adminbox" id="adminBox"><h3>🛡️ যাচাইয়ের অপেক্ষায়</h3><div id="pendingList"></div></div>
     </div>
   </section>
 </main>
 
 <footer><div class="wrap">
   <div class="logo">Vibe<b>Banai</b></div>
-  AI দিয়ে বানাই, সবাইকে দেখাই · বাংলাদেশের Vibe Coder-দের জন্য তৈরি
+  AI দিয়ে বানাই, সবাইকে দেখাই · বাংলাদেশের Vibe Coder-দের জন্য তৈরি<br><a href="/privacy" style="color:var(--green)">গোপনীয়তা নীতি</a>
 </div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js">
+async function loadDbProjects(){
+  if(!sb)return;
+  const {data,error}=await sb.from('projects').select('*,votes(count)').eq('status','approved').order('created_at',{ascending:false});
+  if(error){console.warn(error);return}
+  dbProjects=(data||[]).map(p=>({id:p.id,name:p.name,cat:p.category,desc:p.tagline,url:p.live_url,cls:'c1',short:p.name.slice(0,6),voteCount:p.votes?.[0]?.count??0,db:true}));
+  updateStats();render();
+}
+async function refreshAuth(){
+  const slot=document.getElementById('authSlot');
+  if(!sb){slot.innerHTML='';return}
+  const {data:{user}}=await sb.auth.getUser();currentUser=user;
+  if(user){
+    const {data:prof}=await sb.from('profiles').select('*').eq('id',user.id).single();myProfile=prof;
+    slot.innerHTML=`<span class="userchip">${prof?.avatar_url?`<img src="${prof.avatar_url}" alt="">`:''}<button class="btn ghost" id="logoutBtn" style="padding:8px 14px">লগআউট</button></span>`;
+    document.getElementById('logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
+    if(prof?.is_admin)loadPending();
+  }else{
+    slot.innerHTML='<button class="btn ghost" id="loginBtn" style="padding:8px 16px">Google দিয়ে লগইন</button>';
+    document.getElementById('loginBtn').onclick=login;
+  }
+}
+async function login(){
+  if(!sb){alert('লগইন ব্যবস্থা এখনো চালু হয়নি, একটু পরে আবার চেষ্টা করুন।');return}
+  await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+}
+async function loadPending(){
+  const box=document.getElementById('adminBox'),list=document.getElementById('pendingList');
+  const {data}=await sb.from('projects').select('*').eq('status','pending').order('created_at');
+  box.style.display='block';
+  list.innerHTML=(data&&data.length)?data.map(p=>`<div class="pending"><b>${p.name}<small>${p.category} · <a href="${p.live_url}" target="_blank" rel="noopener" style="color:var(--green)">${p.live_url}</a></small></b>
+    <button class="approve" data-id="${p.id}">প্রকাশ করুন</button><button class="reject" data-id="${p.id}">বাদ দিন</button></div>`).join('')
+    :'<p style="color:var(--muted)">এখন কোনো প্রজেক্ট যাচাইয়ের অপেক্ষায় নেই।</p>';
+  list.querySelectorAll('.approve').forEach(b=>b.onclick=async()=>{await sb.from('projects').update({status:'approved',approved_at:new Date().toISOString()}).eq('id',b.dataset.id);loadPending();loadDbProjects()});
+  list.querySelectorAll('.reject').forEach(b=>b.onclick=async()=>{await sb.from('projects').update({status:'rejected'}).eq('id',b.dataset.id);loadPending()});
+}
+document.getElementById('submitForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const msg=document.getElementById('formMsg'),btn=document.getElementById('submitBtn');
+  const show=(t,ok)=>{msg.textContent=t;msg.className='msg '+(ok?'ok':'err')};
+  if(!sb){show('জমা দেওয়ার ব্যবস্থা এখনো চালু হয়নি, একটু পরে আবার চেষ্টা করুন।',false);return}
+  if(!currentUser){show('আগে Google দিয়ে লগইন করুন, তারপর জমা দিন। লগইনের পেজে নিয়ে যাচ্ছি…',false);setTimeout(login,900);return}
+  btn.disabled=true;btn.textContent='জমা হচ্ছে…';
+  try{
+    const f=new FormData(e.target);
+    let screenshot_url=null;
+    const file=f.get('screenshot');
+    if(file&&file.size){
+      if(file.size>3*1024*1024)throw new Error('স্ক্রিনশট ৩ MB-এর বেশি হলে চলবে না, ছোট ছবি দিন।');
+      const path=`${currentUser.id}/${Date.now()}-${file.name.replace(/[^\w.\-]/g,'_')}`;
+      const {error:upErr}=await sb.storage.from('screenshots').upload(path,file);
+      if(upErr)throw upErr;
+      screenshot_url=sb.storage.from('screenshots').getPublicUrl(path).data.publicUrl;
+    }
+    const payload={owner:currentUser.id,name:f.get('name').trim(),tagline:f.get('tagline').trim(),story:f.get('story').trim()||null,
+      live_url:f.get('live_url').trim(),github_url:f.get('github_url').trim()||null,screenshot_url,
+      ai_tools:[...document.querySelectorAll('#aiChecks input:checked')].map(x=>x.value),
+      days:f.get('days')?Number(f.get('days')):null,backend:f.get('backend')||null,
+      cost_type:f.get('cost_type')||null,cost_monthly:f.get('cost_monthly')?Number(f.get('cost_monthly')):null,
+      audience:f.get('audience')||null,category:f.get('category')};
+    const {error}=await sb.from('projects').insert(payload);
+    if(error)throw error;
+    e.target.reset();
+    show('✅ ধন্যবাদ! আপনার প্রজেক্ট জমা হয়েছে। যাচাই শেষে সবার জন্য প্রকাশ হবে।',true);
+  }catch(err){
+    show('জমা হয়নি: '+(err.message||err)+' — আবার চেষ্টা করুন। একই লিংক আগে জমা হয়ে থাকলে দ্বিতীয়বার জমা হবে না।',false);
+  }finally{btn.disabled=false;btn.textContent='প্রজেক্ট জমা দিন 🚀'}
+});
+if(sb){sb.auth.onAuthStateChange(()=>refreshAuth());refreshAuth();loadDbProjects()}
+</script>
 <script>
+const SUPABASE_URL="https://lqjxluewhrobxotmfkpr.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_D0TaRJASdcmHpC7-ED73AQ_ehL7I_4R";
+const sb=(SUPABASE_URL.startsWith("http")&&window.supabase)?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+let currentUser=null,myProfile=null,dbProjects=[];
+const AI_TOOLS=["Claude","ChatGPT","Gemini","Lovable","Cursor","Antigravity","v0","Bolt","Replit","অন্যান্য"];
+document.getElementById('aiChecks').innerHTML=AI_TOOLS.map(t=>`<label><input type="checkbox" value="${t}"> ${t}</label>`).join('');
+
 const PROJECTS=[
  {name:"DCUCore",cat:"শিক্ষা",desc:"ঢাকা সেন্ট্রাল বিশ্ববিদ্যালয়ের শিক্ষার্থীদের জন্য ফ্রি টুলস — কভার পেজ, লাইব্রেরি, ক্যালেন্ডারসহ অনেক কিছু।",url:"https://dcucore.vercel.app",cls:"c1",short:"DCU"},
  {name:"MyHayat",cat:"ইসলামিক",desc:"নামাজের সময়, হিসাব-নিকাশ আর দৈনন্দিন জীবনের দরকারি সবকিছু এক অ্যাপে।",url:"https://myhayat.vercel.app",cls:"c2",short:"Hayat"},
@@ -152,18 +275,18 @@ const grid=document.getElementById('grid'),chipsEl=document.getElementById('chip
 const cats=["সব",...new Set(PROJECTS.map(p=>p.cat))];
 let activeCat="সব";
 const vibes=JSON.parse(localStorage.getItem('vibebanai-vibes')||'{}');
-document.getElementById('statProjects').textContent=PROJECTS.length;
-document.getElementById('statCats').textContent=cats.length-1;
+function updateStats(){document.getElementById('statProjects').textContent=PROJECTS.length+dbProjects.length;document.getElementById('statCats').textContent=new Set([...PROJECTS,...dbProjects].map(p=>p.cat)).size} updateStats();
+
 cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===activeCat?' on':'');b.textContent=c;b.onclick=()=>{activeCat=c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.textContent===c));render()};chipsEl.appendChild(b)});
 function render(){
   const term=q.value.trim().toLowerCase();
-  const list=PROJECTS.filter(p=>(activeCat==="সব"||p.cat===activeCat)&&(!term||(p.name+' '+p.cat+' '+p.desc).toLowerCase().includes(term)));
+  const list=[...dbProjects,...PROJECTS].filter(p=>(activeCat==="সব"||p.cat===activeCat)&&(!term||(p.name+' '+p.cat+' '+p.desc).toLowerCase().includes(term)));
   grid.innerHTML=list.map(p=>`<article class="card">
     <div class="cover ${p.cls}"><span class="cat">${p.cat}</span><span class="big">${p.short}</span></div>
     <div class="body"><h3>${p.name}</h3><p class="desc">${p.desc}</p>
     <div class="meta"><span class="tag">AI দিয়ে বানানো</span><span class="tag gold">লাইভ আছে</span></div>
     <div class="foot"><a class="visit" href="${p.url}" target="_blank" rel="noopener">লাইভ দেখুন ↗</a>
-    <button class="vibe ${vibes[p.name]?'on':''}" data-name="${p.name}">${vibes[p.name]?'❤️':'🤍'} Vibe</button></div></div></article>`).join('');
+    <button class="vibe ${vibes[p.name]?'on':''}" data-name="${p.name}">${vibes[p.name]?'❤️':'🤍'} Vibe${p.voteCount!=null?' · '+p.voteCount:''}</button></div></div></article>`).join('');
   empty.style.display=list.length?'none':'block';
   grid.querySelectorAll('.vibe').forEach(b=>b.onclick=()=>{const n=b.dataset.name;vibes[n]=!vibes[n];localStorage.setItem('vibebanai-vibes',JSON.stringify(vibes));render()});
 }
