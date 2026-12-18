@@ -166,7 +166,7 @@ img{max-width:100%}body{overflow-x:clip}
 .prow b{flex:1;min-width:0}.prow small{color:var(--muted);display:block;font-weight:400;font-size:13px}
 .editform{display:flex;flex-direction:column;gap:10px}
 .editform label{font-size:13.5px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:5px}
-.editform input,.editform textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:10px 13px;font-family:inherit;font-size:15px;outline:none}
+.editform input,.editform textarea,.editform select{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:10px 13px;font-family:inherit;font-size:15px;outline:none;width:100%}.editform input,.editform textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:10px 13px;font-family:inherit;font-size:15px;outline:none}
 .card .cover,.card h3{cursor:pointer}
 .det-cover{height:170px;display:grid;place-items:center;position:relative;overflow:hidden}
 .det-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -505,6 +505,12 @@ footer .wrap{position:relative;z-index:1}
  .foot-bottom{justify-content:center;text-align:center}
  .copy{justify-content:center}
 }
+.own-actions{display:flex;gap:8px;margin-top:8px}.own-actions .btn{flex:1;justify-content:center;padding:9px 12px;font-size:14px}
+.btn.danger{background:linear-gradient(135deg,#ff5f7a,#d92c4a);color:#fff;box-shadow:0 8px 22px rgba(217,44,74,.28)}
+.btn.danger.ghost{background:rgba(255,95,122,.1);color:#ff8fa5;border:1px solid rgba(255,95,122,.35);box-shadow:none}
+#editModal{z-index:120}.edit-body{overflow-y:auto;padding:16px 17px}
+.edit-body .checks{display:flex;flex-wrap:wrap;gap:7px}
+@media(max-width:560px){.editform input,.editform textarea,.editform select{font-size:16px}.edit-body{padding:14px}}
 </style>
 </head>
 <body>
@@ -607,6 +613,11 @@ footer .wrap{position:relative;z-index:1}
   <div id="detContent" style="display:flex;flex-direction:column;min-height:0"></div>
 </div></div>
 
+<div class="modal" id="editModal"><div class="sheet">
+  <div class="sheet-head"><h3 id="editTitle">প্রজেক্ট বদলান</h3><button class="xbtn" id="editClose" aria-label="Close"></button></div>
+  <div id="editContent" class="edit-body"></div>
+</div></div>
+
 <footer><div class="wrap">
   <div class="foot-top">
     <div class="foot-brand">
@@ -705,8 +716,8 @@ function revealInit(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>
 
 let LANG=localStorage.getItem('vibebanai-lang')||'bn';
 const T={
-bn:{navProjects:'প্রজেক্ট',navFound:'অনলাইনে পাওয়া',navHow:'কীভাবে কাজ করে',navSubmit:'প্রজেক্ট জমা দিন',pill:'বাংলাদেশের Vibe Coder-দের ঘর',heroP:'বাংলাদেশে AI দিয়ে বানানো ওয়েবসাইট ও অ্যাপ।',seeProjects:'প্রজেক্ট দেখুন',submitMine:'প্রজেক্ট জমা দিন',statProjects:'প্রজেক্ট',statCats:'ক্যাটাগরি',statFound:'অনলাইনে পাওয়া',weekly:'সাপ্তাহিক সেরা',recent:'সাম্প্রতিক প্রজেক্ট',recentSub:'নির্মাতাদের লাইভ কাজ',searchPh:'প্রজেক্ট খুঁজুন…',empty:'কোনো প্রজেক্ট পাওয়া যায়নি।',foundTitle:'অনলাইনে পাওয়া',foundSub:'বাংলাদেশি ভাইব-কোডিং কাজ',how:'কীভাবে কাজ করে',howSub:'তিন ধাপে',s1t:'বানান',s1p:'যেকোনো AI দিয়ে বানান।',s2t:'জমা দিন',s2p:'লিংক ও তথ্য দিয়ে জমা দিন।',s3t:'Vibe পান',s3p:'Vibe, মন্তব্য ও সাপ্তাহিক ব্যাজ পান।',formTitle:'প্রজেক্ট জমা দিন',formSub:'যাচাইয়ের পর প্রকাশ হবে। Google লগইন লাগবে।',makerProfile:'নির্মাতার প্রোফাইল',detail:'প্রজেক্টের বিস্তারিত',cmtPh:'মন্তব্য লিখুন…',send:'পাঠান',footer:'AI দিয়ে বানাই, সবাইকে দেখাই',footExplore:'দেখুন',footJoin:'যোগ দিন',footHow:'কীভাবে',footMade:'বাংলাদেশে তৈরি',footTop:'উপরে যান',privacy:'গোপনীয়তা নীতি',pendingTitle:'যাচাইয়ের অপেক্ষায়',login:'Google দিয়ে লগইন',logout:'লগআউট',myProfile:'আমার প্রোফাইল',live:'লাইভ দেখুন',liveTag:'লাইভ আছে',aiMade:'AI দিয়ে বানানো',all:'সব',foundTag:'অনলাইনে পাওয়া',source:'সূত্র',maker:'নির্মাতা',share:'শেয়ার',comments:'মন্তব্য',story:'বানানোর গল্প',weeklyBadge:'সাপ্তাহিক সেরা',best:'সেরা',submitBtn:'প্রজেক্ট জমা দিন',previewNote:'রিয়েল প্রিভিউ · প্রতিদিন হালনাগাদ',prevDesktop:'ডেস্কটপ',prevMobile:'মোবাইল',prevFull:'পুরো পেজ',prevShot:'নির্মাতার ছবি',seePreview:'প্রিভিউ দেখুন',hidePreview:'প্রিভিউ লুকান'},
-en:{navProjects:'Projects',navFound:'Found online',navHow:'How it works',navSubmit:'Submit project',pill:'Home of Bangladesh’s Vibe Coders',heroP:'Websites and apps built with AI in Bangladesh.',seeProjects:'See projects',submitMine:'Submit project',statProjects:'Projects',statCats:'Categories',statFound:'Found online',weekly:'Weekly Best',recent:'Recent projects',recentSub:'Live work by makers',searchPh:'Search projects…',empty:'No projects found.',foundTitle:'Found online',foundSub:'Bangladeshi vibe-coded work',how:'How it works',howSub:'In three steps',s1t:'Build',s1p:'Build with any AI.',s2t:'Submit',s2p:'Submit link and details.',s3t:'Get Vibes',s3p:'Get Vibes, comments, weekly badge.',formTitle:'Submit project',formSub:'Published after review. Google login required.',makerProfile:'Maker profile',detail:'Project details',cmtPh:'Write a comment…',send:'Send',footer:'Built with AI, shown to everyone',footExplore:'Explore',footJoin:'Join',footHow:'How it works',footMade:'Made in Bangladesh',footTop:'Back to top',privacy:'Privacy policy',pendingTitle:'Waiting for review',login:'Login with Google',logout:'Logout',myProfile:'My profile',live:'View live',liveTag:'Live',aiMade:'Built with AI',all:'All',foundTag:'Found online',source:'Source',maker:'Maker',share:'Share',comments:'Comments',story:'The story',weeklyBadge:'Weekly Best',best:'Best',submitBtn:'Submit project',previewNote:'Real previews · updated daily',prevDesktop:'Desktop',prevMobile:'Mobile',prevFull:'Full page',prevShot:'Maker’s image',seePreview:'See previews',hidePreview:'Hide previews'}};
+bn:{navProjects:'প্রজেক্ট',navFound:'অনলাইনে পাওয়া',navHow:'কীভাবে কাজ করে',navSubmit:'প্রজেক্ট জমা দিন',pill:'বাংলাদেশের Vibe Coder-দের ঘর',heroP:'বাংলাদেশে AI দিয়ে বানানো ওয়েবসাইট ও অ্যাপ।',seeProjects:'প্রজেক্ট দেখুন',submitMine:'প্রজেক্ট জমা দিন',statProjects:'প্রজেক্ট',statCats:'ক্যাটাগরি',statFound:'অনলাইনে পাওয়া',weekly:'সাপ্তাহিক সেরা',recent:'সাম্প্রতিক প্রজেক্ট',recentSub:'নির্মাতাদের লাইভ কাজ',searchPh:'প্রজেক্ট খুঁজুন…',empty:'কোনো প্রজেক্ট পাওয়া যায়নি।',foundTitle:'অনলাইনে পাওয়া',foundSub:'বাংলাদেশি ভাইব-কোডিং কাজ',how:'কীভাবে কাজ করে',howSub:'তিন ধাপে',s1t:'বানান',s1p:'যেকোনো AI দিয়ে বানান।',s2t:'জমা দিন',s2p:'লিংক ও তথ্য দিয়ে জমা দিন।',s3t:'Vibe পান',s3p:'Vibe, মন্তব্য ও সাপ্তাহিক ব্যাজ পান।',formTitle:'প্রজেক্ট জমা দিন',formSub:'যাচাইয়ের পর প্রকাশ হবে। Google লগইন লাগবে।',makerProfile:'নির্মাতার প্রোফাইল',detail:'প্রজেক্টের বিস্তারিত',cmtPh:'মন্তব্য লিখুন…',send:'পাঠান',footer:'AI দিয়ে বানাই, সবাইকে দেখাই',footExplore:'দেখুন',footJoin:'যোগ দিন',footHow:'কীভাবে',footMade:'বাংলাদেশে তৈরি',footTop:'উপরে যান',privacy:'গোপনীয়তা নীতি',pendingTitle:'যাচাইয়ের অপেক্ষায়',login:'Google দিয়ে লগইন',logout:'লগআউট',myProfile:'আমার প্রোফাইল',live:'লাইভ দেখুন',liveTag:'লাইভ আছে',aiMade:'AI দিয়ে বানানো',all:'সব',foundTag:'অনলাইনে পাওয়া',source:'সূত্র',maker:'নির্মাতা',share:'শেয়ার',comments:'মন্তব্য',story:'বানানোর গল্প',weeklyBadge:'সাপ্তাহিক সেরা',best:'সেরা',submitBtn:'প্রজেক্ট জমা দিন',previewNote:'রিয়েল প্রিভিউ · প্রতিদিন হালনাগাদ',prevDesktop:'ডেস্কটপ',prevMobile:'মোবাইল',prevFull:'পুরো পেজ',prevShot:'নির্মাতার ছবি',seePreview:'প্রিভিউ দেখুন',hidePreview:'প্রিভিউ লুকান',edit:'বদলান',del:'মুছুন',confirmDel:'নিশ্চিত মুছুন?',editProject:'প্রজেক্ট বদলান',save:'সেভ করুন',editNote:'বদলালে আবার যাচাইয়ের পর প্রকাশ হবে।',editShot:'নতুন স্ক্রিনশট (ঐচ্ছিক)'},
+en:{navProjects:'Projects',navFound:'Found online',navHow:'How it works',navSubmit:'Submit project',pill:'Home of Bangladesh’s Vibe Coders',heroP:'Websites and apps built with AI in Bangladesh.',seeProjects:'See projects',submitMine:'Submit project',statProjects:'Projects',statCats:'Categories',statFound:'Found online',weekly:'Weekly Best',recent:'Recent projects',recentSub:'Live work by makers',searchPh:'Search projects…',empty:'No projects found.',foundTitle:'Found online',foundSub:'Bangladeshi vibe-coded work',how:'How it works',howSub:'In three steps',s1t:'Build',s1p:'Build with any AI.',s2t:'Submit',s2p:'Submit link and details.',s3t:'Get Vibes',s3p:'Get Vibes, comments, weekly badge.',formTitle:'Submit project',formSub:'Published after review. Google login required.',makerProfile:'Maker profile',detail:'Project details',cmtPh:'Write a comment…',send:'Send',footer:'Built with AI, shown to everyone',footExplore:'Explore',footJoin:'Join',footHow:'How it works',footMade:'Made in Bangladesh',footTop:'Back to top',privacy:'Privacy policy',pendingTitle:'Waiting for review',login:'Login with Google',logout:'Logout',myProfile:'My profile',live:'View live',liveTag:'Live',aiMade:'Built with AI',all:'All',foundTag:'Found online',source:'Source',maker:'Maker',share:'Share',comments:'Comments',story:'The story',weeklyBadge:'Weekly Best',best:'Best',submitBtn:'Submit project',previewNote:'Real previews · updated daily',prevDesktop:'Desktop',prevMobile:'Mobile',prevFull:'Full page',prevShot:'Maker’s image',seePreview:'See previews',hidePreview:'Hide previews',edit:'Edit',del:'Delete',confirmDel:'Confirm delete?',editProject:'Edit project',save:'Save',editNote:'After editing it will be published again after review.',editShot:'New screenshot (optional)'}};
 const CAT_EN={'সব':'All','শিক্ষা':'Education','ব্যবসা':'Business','টুলস':'Tools','গেম':'Game','ইসলামিক':'Islamic','স্বাস্থ্য':'Health','ই-কমার্স':'E-commerce','ভ্রমণ':'Travel','নিরাপত্তা':'Security','অন্যান্য':'Other','বেছে নিন':'Choose','Backend নেই':'No backend','সম্পূর্ণ ফ্রি':'Completely free','পেইড':'Paid','নিজের জন্য':'For myself','ব্যবসার জন্য':'For business','সবার ব্যবহারের জন্য':'For everyone','Google Sheet':'Google Sheet'};
 const LABEL_EN={'প্রজেক্টের নাম *':'Project name *','ক্যাটাগরি *':'Category *','এক লাইনে কী *':'In one line *','লাইভ লিংক *':'Live link *','GitHub লিংক':'GitHub link','কোন AI?':'Which AI?','কত দিন?':'Days taken?','Backend':'Backend?','খরচ':'Cost','মাসে খরচ (৳)':'Monthly cost (BDT)','কার জন্য?':'For whom?','স্ক্রিনশট':'Screenshot','বানানোর গল্প':'The story'};
 const t=k=>(T[LANG]&&T[LANG][k])||T.bn[k]||k;
@@ -957,6 +968,79 @@ document.getElementById('cmtForm').addEventListener('submit',async e=>{
   if(error){alert('মন্তব্য হয়নি: '+error.message);return}
   inp.value='';await loadComments();
 });
+
+const canEdit=p=>!!(currentUser&&p&&(p.owner===currentUser.id||myProfile?.is_admin));
+const ownBtns=p=>canEdit(p)?`<div class="own-actions"><button class="btn ghost" data-edit-proj="${p.id}">${icon('pencil')}${t('edit')}</button><button class="btn danger ghost" data-del-proj="${p.id}">${icon('trash')}${t('del')}</button></div>`:'';
+function bindOwnBtns(box){box.querySelectorAll('[data-edit-proj]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();openEditProject(b.dataset.editProj)});
+ box.querySelectorAll('[data-del-proj]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();deleteProject(b.dataset.delProj,b)})}
+async function deleteProject(id,btn){
+ if(btn.dataset.armed!=='1'){btn.dataset.armed='1';btn.innerHTML=icon('trash')+t('confirmDel');
+  setTimeout(()=>{btn.dataset.armed='';btn.innerHTML=icon('trash')+t('del')},3000);return}
+ btn.disabled=true;
+ const {error}=await sb.from('projects').delete().eq('id',id);
+ if(error){btn.disabled=false;btn.dataset.armed='';btn.innerHTML=icon('trash')+t('del');alert((LANG==='en'?'Delete failed: ':'মোছা হয়নি: ')+error.message);return}
+ const wasProfile=profileId;
+ closeDetail({silent:true});document.getElementById('detModal').classList.remove('open');detailId=null;
+ await loadDbProjects();
+ if(wasProfile&&document.getElementById('profModal').classList.contains('open'))openProfile(wasProfile,{push:false});
+ else{document.body.style.overflow='';history.pushState({vb:'projects'},'','/projects');applyRoute({name:'projects'},{fromPop:true})}
+}
+function openEditProject(id){
+ const p=dbProjects.find(x=>x.id===id);if(!p||!canEdit(p))return;
+ document.getElementById('editTitle').textContent=t('editProject');
+ const sel=(name,opts,val)=>`<select name="${name}" ${name==='category'?'required':''}><option value="">${catLabel('বেছে নিন')}</option>${opts.map(o=>`<option value="${esc(o)}" ${o===val?'selected':''}>${esc(catLabel(o))}</option>`).join('')}</select>`;
+ const L=bn=>LANG==='en'?(LABEL_EN[bn]||bn):bn;
+ const box=document.getElementById('editContent');
+ box.innerHTML=`<form class="editform" id="editProjForm">
+  <label>${L('প্রজেক্টের নাম *')}<input name="name" required maxlength="80" value="${esc(p.name)}"></label>
+  <label>${L('ক্যাটাগরি *')}${sel('category',['শিক্ষা','ব্যবসা','টুলস','গেম','ইসলামিক','স্বাস্থ্য','ই-কমার্স','ভ্রমণ','নিরাপত্তা','অন্যান্য'],p.cat)}</label>
+  <label>${L('এক লাইনে কী *')}<input name="tagline" required maxlength="160" value="${esc(p.desc)}"></label>
+  <label>${L('লাইভ লিংক *')}<input name="live_url" required type="url" value="${esc(p.url)}"></label>
+  <label>${L('GitHub লিংক')}<input name="github_url" type="url" value="${esc(p.github||'')}"></label>
+  <div style="font-size:13.5px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:5px">${L('কোন AI?')}<span class="checks">${AI_TOOLS.map(a=>`<label><input type="checkbox" value="${esc(a)}" ${(p.ai||[]).includes(a)?'checked':''}> ${esc(LANG==='en'?catLabel(a):a)}</label>`).join('')}</span></div>
+  <label>${L('কত দিন?')}<input name="days" type="number" min="0" step="0.5" value="${p.days??''}"></label>
+  <label>Backend${sel('backend',['Backend নেই','Firebase','Supabase','Google Sheet','PHP/MySQL','অন্যান্য'],p.backend)}</label>
+  <label>${L('খরচ')}${sel('cost_type',['সম্পূর্ণ ফ্রি','পেইড'],p.costType)}</label>
+  <label>${L('মাসে খরচ (৳)')}<input name="cost_monthly" type="number" min="0" value="${p.costMonthly??''}"></label>
+  <label>${L('কার জন্য?')}${sel('audience',['নিজের জন্য','ব্যবসার জন্য','সবার ব্যবহারের জন্য'],p.audience)}</label>
+  <label>${t('editShot')}<input name="screenshot" type="file" accept="image/*"></label>
+  <label>${L('বানানোর গল্প')}<textarea name="story" rows="3" maxlength="2000">${esc(p.story||'')}</textarea></label>
+  ${myProfile?.is_admin?'':`<p style="color:var(--muted);font-size:13px">${t('editNote')}</p>`}
+  <button class="btn" type="submit" id="editSaveBtn" style="justify-content:center;padding:12px">${icon('check')}${t('save')}</button>
+  <div class="msg" id="editMsg"></div></form>`;
+ document.getElementById('editModal').classList.add('open');document.body.style.overflow='hidden';
+ document.getElementById('editProjForm').addEventListener('submit',async e=>{
+  e.preventDefault();const f=new FormData(e.target),msg=document.getElementById('editMsg'),btn=document.getElementById('editSaveBtn');
+  btn.disabled=true;
+  try{
+   let screenshot_url=p.shot||null;const file=f.get('screenshot');
+   if(file&&file.size){if(file.size>3*1024*1024)throw new Error(LANG==='en'?'Screenshot must be under 3 MB.':'স্ক্রিনশট ৩ MB-এর বেশি হলে চলবে না।');
+    const path=`${currentUser.id}/${Date.now()}-${file.name.replace(/[^\w.\-]/g,'_')}`;
+    const {error:upErr}=await sb.storage.from('screenshots').upload(path,file);if(upErr)throw upErr;
+    screenshot_url=sb.storage.from('screenshots').getPublicUrl(path).data.publicUrl}
+   const payload={name:f.get('name').trim(),category:f.get('category'),tagline:f.get('tagline').trim(),
+    live_url:f.get('live_url').trim(),github_url:f.get('github_url').trim()||null,screenshot_url,
+    ai_tools:[...e.target.querySelectorAll('.checks input:checked')].map(x=>x.value),
+    days:f.get('days')?Number(f.get('days')):null,backend:f.get('backend')||null,
+    cost_type:f.get('cost_type')||null,cost_monthly:f.get('cost_monthly')?Number(f.get('cost_monthly')):null,
+    audience:f.get('audience')||null,story:f.get('story').trim()||null};
+   if(!myProfile?.is_admin)payload.status='pending';
+   const {error}=await sb.from('projects').update(payload).eq('id',id);if(error)throw error;
+   closeEditProject();await loadDbProjects();
+   if(myProfile?.is_admin){if(document.getElementById('detModal').classList.contains('open'))openDetail(id,{push:false});
+    else if(profileId&&document.getElementById('profModal').classList.contains('open'))openProfile(profileId,{push:false})}
+   else{closeDetail({silent:true});document.getElementById('detModal').classList.remove('open');detailId=null;
+    if(profileId&&document.getElementById('profModal').classList.contains('open'))openProfile(profileId,{push:false});
+    else{document.body.style.overflow='';history.pushState({vb:'projects'},'','/projects');applyRoute({name:'projects'},{fromPop:true})}
+    alert(t('editNote'))}
+  }catch(err){msg.textContent=(LANG==='en'?'Save failed: ':'সেভ হয়নি: ')+(err.message||err);msg.className='msg err'}
+  finally{btn.disabled=false}
+ });
+}
+function closeEditProject(){document.getElementById('editModal').classList.remove('open');
+ if(!document.getElementById('detModal').classList.contains('open')&&!document.getElementById('profModal').classList.contains('open'))document.body.style.overflow=''}
+document.getElementById('editClose').onclick=closeEditProject;
+document.getElementById('editModal').addEventListener('click',e=>{if(e.target.id==='editModal')closeEditProject()});
 async function openProfile(ownerId,opts={}){
   if(opts.push!==false&&location.pathname!=='/maker/'+ownerId){history.pushState({vb:'maker',id:ownerId},'','/maker/'+ownerId);profilePushed=true}
   else if(opts.push===false)profilePushed=false;
@@ -985,11 +1069,11 @@ async function openProfile(ownerId,opts={}){
        <div class="stat"><b>${weeklyMine.length?icon('trophy')+weeklyMine.length:'—'}</b><small>সাপ্তাহিক সেরায়</small></div>
      </div>
      ${socLinks?`<div class="socials">${socLinks}</div>`:''}
-     <div>${mine.length?mine.map(p=>`<a class="prow" href="/project/${p.id}" data-proj-link="${p.id}" style="margin-top:8px"><b>${esc(p.name)}<small>${esc(catLabel(p.cat))} · ${esc(p.desc)}</small></b><span class="pv">${icon('heart')}${p.voteCount??0}</span></a>`).join(''):'<p style="color:var(--muted)">কোনো প্রজেক্ট নেই।</p>'}</div>
+     <div>${mine.length?mine.map(p=>`<div style="margin-top:8px"><a class="prow" href="/project/${p.id}" data-proj-link="${p.id}"><b>${esc(p.name)}<small>${esc(catLabel(p.cat))} · ${esc(p.desc)}</small></b><span class="pv">${icon('heart')}${p.voteCount??0}</span></a>${ownBtns(p)}</div>`).join(''):'<p style="color:var(--muted)">কোনো প্রজেক্ট নেই।</p>'}</div>
      ${isMe?`<button class="btn ghost" id="editProfBtn" style="justify-content:center">${icon('pencil')}প্রোফাইল সাজান</button><div id="editProfBox"></div>`:''}
    </div>`;
   if(isMe)document.getElementById('editProfBtn').onclick=()=>showEditProfile(prof);
-  box.querySelectorAll('[data-proj-link]').forEach(a=>a.onclick=e=>{e.preventDefault();closeProfile({silent:true});openDetail(a.dataset.projLink)});
+  box.querySelectorAll('[data-proj-link]').forEach(a=>a.onclick=e=>{e.preventDefault();closeProfile({silent:true});openDetail(a.dataset.projLink)});bindOwnBtns(box);
   updateTitle();
 }
 function showEditProfile(prof){
@@ -1057,10 +1141,11 @@ function openDetail(id,opts={}){
        <button class="vibe ${myVotes.has(p.id)?'on':''}" id="detVote" style="flex:1">${icon('heart')}Vibe · ${p.voteCount??0}</button>
        <button class="cmtbtn" id="detCmt" style="flex:1">${icon('comment')}${t('comments')} · ${p.cmtCount??0}</button>
      </div>
+     ${ownBtns(p)}
    </div>`;
   const mk=document.getElementById('detMaker');if(mk)mk.onclick=()=>{closeDetail({silent:true});openProfile(p.owner)};
   document.getElementById('detVote').onclick=e=>toggleVote(p.id,e.currentTarget);
-  document.getElementById('detCmt').onclick=()=>openComments(p.id,p.name);
+  document.getElementById('detCmt').onclick=()=>openComments(p.id,p.name);bindOwnBtns(box);
   updateTitle();
   document.getElementById('detShare').onclick=async e=>{
     const url=location.origin+'/project/'+p.id,btn=e.currentTarget;
