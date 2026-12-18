@@ -149,6 +149,17 @@ footer .logo{justify-content:center;margin-bottom:8px;font-size:18px}
 .editform{display:flex;flex-direction:column;gap:10px}
 .editform label{font-size:13.5px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:5px}
 .editform input,.editform textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:10px 13px;font-family:inherit;font-size:15px;outline:none}
+.card .cover,.card h3{cursor:pointer}
+.det-cover{height:170px;display:grid;place-items:center;position:relative;overflow:hidden}
+.det-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.det-cover .big{font-family:Inter,sans-serif;font-weight:800;font-size:52px;color:rgba(255,255,255,.92)}
+.det-body{overflow-y:auto;padding:16px 17px;display:flex;flex-direction:column;gap:12px}
+.det-body h3{font-size:23px;line-height:1.3}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fact{background:rgba(46,229,157,.06);border:1px solid var(--line);border-radius:13px;padding:10px 13px}
+.fact small{color:var(--muted);display:block;font-size:12.5px}.fact b{font-size:15px}
+.det-actions{display:flex;gap:8px;flex-wrap:wrap}
+.det-actions .btn{flex:1;justify-content:center}
 </style>
 </head>
 <body>
@@ -240,6 +251,11 @@ footer .logo{justify-content:center;margin-bottom:8px;font-size:18px}
   <div id="profContent" style="display:flex;flex-direction:column;min-height:0"></div>
 </div></div>
 
+<div class="modal" id="detModal"><div class="sheet">
+  <div class="sheet-head"><h3>প্রজেক্টের বিস্তারিত</h3><button class="xbtn" id="detClose">✕</button></div>
+  <div id="detContent" style="display:flex;flex-direction:column;min-height:0"></div>
+</div></div>
+
 <footer><div class="wrap">
   <div class="logo">Vibe<b>Banai</b></div>
   AI দিয়ে বানাই, সবাইকে দেখাই · বাংলাদেশের Vibe Coder-দের জন্য তৈরি<br><a href="/privacy" style="color:var(--green)">গোপনীয়তা নীতি</a>
@@ -256,9 +272,11 @@ async function loadDbProjects(){
   if(!sb)return;
   const {data,error}=await sb.from('projects').select('*,votes(count),comments(count),profiles!projects_owner_fkey(name,avatar_url,district,bio,socials)').eq('status','approved').order('approved_at',{ascending:false,nullsFirst:false});
   if(error){console.warn(error);return}
-  dbProjects=(data||[]).map((p,i)=>({id:p.id,name:p.name,cat:p.category,desc:p.tagline,url:p.live_url,shot:p.screenshot_url,ai:p.ai_tools||[],cls:'c'+(i%4+1),short:p.name.slice(0,6),voteCount:p.votes?.[0]?.count??0,cmtCount:p.comments?.[0]?.count??0,owner:p.owner,maker:p.profiles,db:true}));
+  dbProjects=(data||[]).map((p,i)=>({id:p.id,name:p.name,cat:p.category,desc:p.tagline,url:p.live_url,shot:p.screenshot_url,ai:p.ai_tools||[],cls:'c'+(i%4+1),short:p.name.slice(0,6),voteCount:p.votes?.[0]?.count??0,cmtCount:p.comments?.[0]?.count??0,owner:p.owner,maker:p.profiles,story:p.story,github:p.github_url,days:p.days,backend:p.backend,costType:p.cost_type,costMonthly:p.cost_monthly,audience:p.audience,created:p.approved_at||p.created_at,db:true}));
   await loadWeekly();
   updateStats();render();
+  const pid=new URLSearchParams(location.search).get('project');
+  if(pid&&dbProjects.some(p=>p.id===pid)&&!document.getElementById('detModal').classList.contains('open'))openDetail(pid);
 }
 function weekStartDhaka(){
   const now=new Date();
@@ -283,7 +301,7 @@ async function loadWeekly(){
   document.getElementById('weeklySub').textContent=fmt(start)+' – '+fmt(end)+' · এই সপ্তাহে সবচেয়ে বেশি Vibe পাওয়া প্রজেক্ট';
   const medals=['🥇','🥈','🥉'];
   document.getElementById('weeklyList').innerHTML=weeklyTop.map((p,i)=>
-    `<a class="wrow" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="rank">${medals[i]}</span><b>${esc(p.name)}<small>${esc(p.cat)} · ${esc(p.desc)}</small></b><span class="wv">❤️ ${p.weekVotes}</span></a>`).join('');
+    `<a class="wrow" href="?project=${p.id}" onclick="event.preventDefault();openDetail('${p.id}')"><span class="rank">${medals[i]}</span><b>${esc(p.name)}<small>${esc(p.cat)} · ${esc(p.desc)}</small></b><span class="wv">❤️ ${p.weekVotes}</span></a>`).join('');
 }
 async function refreshAuth(){
   const slot=document.getElementById('authSlot');
@@ -398,6 +416,50 @@ function showEditProfile(prof){
 function closeProfile(){document.getElementById('profModal').classList.remove('open');document.body.style.overflow=''}
 document.getElementById('profClose').onclick=closeProfile;
 document.getElementById('profModal').addEventListener('click',e=>{if(e.target.id==='profModal')closeProfile()});
+function openDetail(id){
+  const p=dbProjects.find(x=>x.id===id);if(!p)return;
+  const modal=document.getElementById('detModal'),box=document.getElementById('detContent');
+  modal.classList.add('open');document.body.style.overflow='hidden';
+  history.replaceState(null,'','?project='+id);
+  const facts=[
+    ['কোন AI দিয়ে',p.ai&&p.ai.length?p.ai.join(', '):null],
+    ['কত দিন লেগেছে',p.days!=null?p.days+' দিন':null],
+    ['Backend',p.backend],
+    ['খরচ',p.costType?(p.costType+(p.costMonthly?' · মাসে ৳'+p.costMonthly:'')):null],
+    ['কার জন্য',p.audience],
+    ['ক্যাটাগরি',p.cat],
+    ['প্রকাশ',p.created?new Date(p.created).toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}):null]
+  ].filter(([,v])=>v);
+  box.innerHTML=`
+   <div class="det-cover ${p.cls}">${p.shot?`<img src="${esc(p.shot)}" alt="">`:`<span class="big">${esc(p.short)}</span>`}
+     ${weeklyTop.some(w=>w.id===p.id)?`<span class="badge">🏆 সাপ্তাহিক সেরা ${weeklyTop.findIndex(w=>w.id===p.id)+1}</span>`:''}</div>
+   <div class="det-body">
+     <div><h3>${esc(p.name)}</h3><p style="color:var(--muted)">${esc(p.desc)}</p></div>
+     ${p.maker?`<button class="maker" id="detMaker">${p.maker.avatar_url?`<img src="${esc(p.maker.avatar_url)}" alt="">`:`<span class="ava">${esc((p.maker.name||'ন').slice(0,1))}</span>`}${esc(p.maker.name||'নির্মাতা')}${p.maker.district?' · '+esc(p.maker.district):''}</button>`:''}
+     ${p.story?`<div><b>বানানোর গল্প</b><p style="color:#dcefe4;white-space:pre-line">${esc(p.story)}</p></div>`:''}
+     <div class="facts">${facts.map(([k,v])=>`<div class="fact"><small>${k}</small><b>${esc(v)}</b></div>`).join('')}</div>
+     <div class="det-actions">
+       <a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">লাইভ দেখুন ↗</a>
+       ${p.github?`<a class="btn ghost" href="${esc(p.github)}" target="_blank" rel="noopener">GitHub ↗</a>`:''}
+       <button class="btn ghost" id="detShare">🔗 শেয়ার</button>
+     </div>
+     <div class="det-actions">
+       <button class="vibe ${myVotes.has(p.id)?'on':''}" id="detVote" style="flex:1">${myVotes.has(p.id)?'❤️':'🤍'} Vibe · ${p.voteCount??0}</button>
+       <button class="cmtbtn" id="detCmt" style="flex:1">💬 মন্তব্য · ${p.cmtCount??0}</button>
+     </div>
+   </div>`;
+  const mk=document.getElementById('detMaker');if(mk)mk.onclick=()=>{closeDetail();openProfile(p.owner)};
+  document.getElementById('detVote').onclick=async e=>{await toggleVote(p.id,e.currentTarget);openDetail(p.id)};
+  document.getElementById('detCmt').onclick=()=>{closeDetail();openComments(p.id,p.name)};
+  document.getElementById('detShare').onclick=async e=>{
+    const url=location.origin+location.pathname+'?project='+p.id;
+    if(navigator.share){try{await navigator.share({title:p.name+' — VibeBanai',text:p.desc,url})}catch(_){}}
+    else{try{await navigator.clipboard.writeText(url);e.currentTarget.textContent='✅ লিংক কপি হয়েছে'}catch(_){prompt('লিংকটা কপি করুন:',url)}}
+  };
+}
+function closeDetail(){document.getElementById('detModal').classList.remove('open');document.body.style.overflow='';history.replaceState(null,'',location.pathname)}
+document.getElementById('detClose').onclick=closeDetail;
+document.getElementById('detModal').addEventListener('click',e=>{if(e.target.id==='detModal')closeDetail()});
 async function loadPending(){
   const box=document.getElementById('adminBox'),list=document.getElementById('pendingList');
   const {data}=await sb.from('projects').select('*').eq('status','pending').order('created_at');
@@ -462,8 +524,8 @@ function render(){
   const term=q.value.trim().toLowerCase();
   const list=allProjects().filter(p=>(activeCat==="সব"||p.cat===activeCat)&&(!term||(p.name+' '+p.cat+' '+p.desc).toLowerCase().includes(term)));
   grid.innerHTML=list.map(p=>`<article class="card">
-    <div class="cover ${p.cls}">${p.shot?`<img class="shot" src="${esc(p.shot)}" alt="" loading="lazy">`:''}<span class="cat">${esc(p.cat)}</span>${weeklyTop.some(w=>w.id===p.id)?`<span class="badge">🏆 সেরা ${weeklyTop.findIndex(w=>w.id===p.id)+1}</span>`:''}${p.shot?'':`<span class="big">${esc(p.short)}</span>`}</div>
-    <div class="body"><h3>${esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p>
+    <div class="cover ${p.cls}" ${p.id?`data-detail="${p.id}"`:''}>${p.shot?`<img class="shot" src="${esc(p.shot)}" alt="" loading="lazy">`:''}<span class="cat">${esc(p.cat)}</span>${weeklyTop.some(w=>w.id===p.id)?`<span class="badge">🏆 সেরা ${weeklyTop.findIndex(w=>w.id===p.id)+1}</span>`:''}${p.shot?'':`<span class="big">${esc(p.short)}</span>`}</div>
+    <div class="body"><h3 ${p.id?`data-detail="${p.id}"`:''}>${esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p>
     ${p.maker?`<button class="maker" data-maker="${p.owner}">${p.maker.avatar_url?`<img src="${esc(p.maker.avatar_url)}" alt="">`:`<span class="ava">${esc((p.maker.name||'ন').slice(0,1))}</span>`}${esc(p.maker.name||'নির্মাতা')}${p.maker.district?' · '+esc(p.maker.district):''}</button>`:''}
     <div class="meta"><span class="tag">${p.ai&&p.ai.length?esc(p.ai.join(', ')):'AI দিয়ে বানানো'}</span><span class="tag gold">লাইভ আছে</span></div>
     <div class="foot"><a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">লাইভ দেখুন ↗</a>
@@ -472,6 +534,7 @@ function render(){
   grid.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>toggleVote(b.dataset.vote,b));
   grid.querySelectorAll('[data-cmt]').forEach(b=>b.onclick=()=>openComments(b.dataset.cmt,b.dataset.name));
   grid.querySelectorAll('[data-maker]').forEach(b=>b.onclick=()=>openProfile(b.dataset.maker));
+  grid.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>openDetail(b.dataset.detail));
   grid.querySelectorAll('.vibe[data-name]').forEach(b=>b.onclick=()=>{const n=b.dataset.name;vibes[n]=!vibes[n];localStorage.setItem('vibebanai-vibes',JSON.stringify(vibes));render()});
 }
 q.addEventListener('input',render);render();
