@@ -133,6 +133,22 @@ footer .logo{justify-content:center;margin-bottom:8px;font-size:18px}
 .wrow b{flex:1;min-width:0}.wrow small{color:var(--muted);display:block;font-weight:400;font-size:13px}
 .wrow .wv{color:#ff8fa5;font-weight:700;white-space:nowrap}
 .badge{position:absolute;top:10px;right:10px;background:linear-gradient(135deg,#f2c94c,#d97706);color:#241a02;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px}
+.maker{display:flex;align-items:center;gap:7px;background:none;border:0;color:var(--muted);font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;padding:0;text-align:left}
+.maker img,.maker .ava{width:22px;height:22px;border-radius:50%}
+.maker .ava{background:rgba(46,229,157,.15);display:grid;place-items:center;color:var(--green);font-size:12px}
+.prof-head{display:flex;gap:13px;align-items:center;padding:16px 17px;border-bottom:1px solid var(--line)}
+.prof-head img,.prof-head .ava{width:58px;height:58px;border-radius:50%;border:2px solid var(--green)}
+.prof-head .ava{background:rgba(46,229,157,.15);display:grid;place-items:center;color:var(--green);font-size:24px;font-weight:800}
+.prof-head h3{font-size:19px;line-height:1.3}.prof-head small{color:var(--muted)}
+.prof-body{overflow-y:auto;padding:14px 17px;display:flex;flex-direction:column;gap:12px}
+.prof-stats{display:flex;gap:9px}.prof-stats .stat{flex:1;text-align:center;padding:8px}
+.socials{display:flex;gap:8px;flex-wrap:wrap}
+.socials a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--green)}
+.prow{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:13px;padding:10px 13px}
+.prow b{flex:1;min-width:0}.prow small{color:var(--muted);display:block;font-weight:400;font-size:13px}
+.editform{display:flex;flex-direction:column;gap:10px}
+.editform label{font-size:13.5px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+.editform input,.editform textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:10px 13px;font-family:inherit;font-size:15px;outline:none}
 </style>
 </head>
 <body>
@@ -219,6 +235,11 @@ footer .logo{justify-content:center;margin-bottom:8px;font-size:18px}
   <form class="cmt-form" id="cmtForm"><input id="cmtInput" maxlength="1000" placeholder="মন্তব্য লিখুন…" autocomplete="off"><button class="btn" type="submit" style="padding:10px 17px">পাঠান</button></form>
 </div></div>
 
+<div class="modal" id="profModal"><div class="sheet">
+  <div class="sheet-head"><h3>নির্মাতার প্রোফাইল</h3><button class="xbtn" id="profClose">✕</button></div>
+  <div id="profContent" style="display:flex;flex-direction:column;min-height:0"></div>
+</div></div>
+
 <footer><div class="wrap">
   <div class="logo">Vibe<b>Banai</b></div>
   AI দিয়ে বানাই, সবাইকে দেখাই · বাংলাদেশের Vibe Coder-দের জন্য তৈরি<br><a href="/privacy" style="color:var(--green)">গোপনীয়তা নীতি</a>
@@ -233,9 +254,9 @@ let currentUser=null,myProfile=null,dbProjects=[],myVotes=new Set(),cmtProject=n
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function loadDbProjects(){
   if(!sb)return;
-  const {data,error}=await sb.from('projects').select('*,votes(count),comments(count)').eq('status','approved').order('approved_at',{ascending:false,nullsFirst:false});
+  const {data,error}=await sb.from('projects').select('*,votes(count),comments(count),profiles(name,avatar_url,district,bio,socials)').eq('status','approved').order('approved_at',{ascending:false,nullsFirst:false});
   if(error){console.warn(error);return}
-  dbProjects=(data||[]).map((p,i)=>({id:p.id,name:p.name,cat:p.category,desc:p.tagline,url:p.live_url,shot:p.screenshot_url,ai:p.ai_tools||[],cls:'c'+(i%4+1),short:p.name.slice(0,6),voteCount:p.votes?.[0]?.count??0,cmtCount:p.comments?.[0]?.count??0,db:true}));
+  dbProjects=(data||[]).map((p,i)=>({id:p.id,name:p.name,cat:p.category,desc:p.tagline,url:p.live_url,shot:p.screenshot_url,ai:p.ai_tools||[],cls:'c'+(i%4+1),short:p.name.slice(0,6),voteCount:p.votes?.[0]?.count??0,cmtCount:p.comments?.[0]?.count??0,owner:p.owner,maker:p.profiles,db:true}));
   await loadWeekly();
   updateStats();render();
 }
@@ -272,7 +293,8 @@ async function refreshAuth(){
   render();
   if(user){
     const {data:prof}=await sb.from('profiles').select('*').eq('id',user.id).single();myProfile=prof;
-    slot.innerHTML=`<span class="userchip">${prof?.avatar_url?`<img src="${prof.avatar_url}" alt="">`:''}<button class="btn ghost" id="logoutBtn" style="padding:8px 14px">লগআউট</button></span>`;
+    slot.innerHTML=`<span class="userchip"><button class="btn ghost" id="myProfBtn" style="padding:8px 13px">${prof?.avatar_url?`<img src="${esc(prof.avatar_url)}" alt="" style="width:22px;height:22px">`:''}আমার প্রোফাইল</button><button class="btn ghost" id="logoutBtn" style="padding:8px 14px">লগআউট</button></span>`;
+    document.getElementById('myProfBtn').onclick=()=>openProfile(user.id);
     document.getElementById('logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
     if(prof?.is_admin)loadPending();
   }else{
@@ -323,6 +345,59 @@ document.getElementById('cmtForm').addEventListener('submit',async e=>{
   if(error){alert('মন্তব্য হয়নি: '+error.message);return}
   inp.value='';await loadComments();render();
 });
+async function openProfile(ownerId){
+  const modal=document.getElementById('profModal'),box=document.getElementById('profContent');
+  modal.classList.add('open');document.body.style.overflow='hidden';
+  box.innerHTML='<p style="padding:17px;color:var(--muted)">লোড হচ্ছে…</p>';
+  const {data:prof}=await sb.from('profiles').select('*').eq('id',ownerId).single();
+  if(!prof){box.innerHTML='<p style="padding:17px;color:#ff8fa5">প্রোফাইল পাওয়া যায়নি।</p>';return}
+  const mine=dbProjects.filter(p=>p.owner===ownerId);
+  const totalVotes=mine.reduce((s,p)=>s+(p.voteCount||0),0);
+  const weeklyMine=weeklyTop.filter(w=>w.owner===ownerId);
+  const soc=prof.socials||{};
+  const socLinks=[['facebook','Facebook'],['github','GitHub'],['youtube','YouTube'],['website','ওয়েবসাইট']]
+    .filter(([k])=>soc[k]).map(([k,label])=>`<a href="${esc(soc[k])}" target="_blank" rel="noopener">${label} ↗</a>`).join('');
+  const isMe=currentUser&&currentUser.id===ownerId;
+  box.innerHTML=`
+   <div class="prof-head">${prof.avatar_url?`<img src="${esc(prof.avatar_url)}" alt="">`:`<span class="ava">${esc((prof.name||'ন').slice(0,1))}</span>`}
+     <div><h3>${esc(prof.name||'নির্মাতা')}${prof.is_admin?' 🛡️':''}</h3><small>${prof.district?'📍 '+esc(prof.district)+' · ':''}VibeBanai নির্মাতা</small></div></div>
+   <div class="prof-body">
+     ${prof.bio?`<p>${esc(prof.bio)}</p>`:''}
+     <div class="prof-stats">
+       <div class="stat"><b>${mine.length}</b><small>প্রজেক্ট</small></div>
+       <div class="stat"><b>${totalVotes}</b><small>মোট Vibe</small></div>
+       <div class="stat"><b>${weeklyMine.length?'🏆 '+weeklyMine.length:'—'}</b><small>সাপ্তাহিক সেরায়</small></div>
+     </div>
+     ${socLinks?`<div class="socials">${socLinks}</div>`:''}
+     <div>${mine.length?mine.map(p=>`<a class="prow" href="${esc(p.url)}" target="_blank" rel="noopener" style="margin-top:8px"><b>${esc(p.name)}<small>${esc(p.cat)} · ${esc(p.desc)}</small></b><span style="color:#ff8fa5;font-weight:700">❤️ ${p.voteCount??0}</span></a>`).join(''):'<p style="color:var(--muted)">এখনো কোনো প্রজেক্ট প্রকাশ হয়নি।</p>'}</div>
+     ${isMe?`<button class="btn ghost" id="editProfBtn" style="justify-content:center">✏️ প্রোফাইল সাজান</button><div id="editProfBox"></div>`:''}
+   </div>`;
+  if(isMe)document.getElementById('editProfBtn').onclick=()=>showEditProfile(prof);
+}
+function showEditProfile(prof){
+  const soc=prof.socials||{};
+  document.getElementById('editProfBox').innerHTML=`
+   <form class="editform" id="editProfForm" style="margin-top:12px">
+     <label>নাম<input name="name" maxlength="60" value="${esc(prof.name||'')}"></label>
+     <label>জেলা / বিশ্ববিদ্যালয়<input name="district" maxlength="80" placeholder="যেমন: ঢাকা" value="${esc(prof.district||'')}"></label>
+     <label>নিজের সম্পর্কে<textarea name="bio" rows="2" maxlength="300" placeholder="আপনি কী বানান, কোন AI ব্যবহার করেন…">${esc(prof.bio||'')}</textarea></label>
+     <label>Facebook লিংক<input name="facebook" type="url" placeholder="https://facebook.com/..." value="${esc(soc.facebook||'')}"></label>
+     <label>GitHub লিংক<input name="github" type="url" placeholder="https://github.com/..." value="${esc(soc.github||'')}"></label>
+     <label>YouTube লিংক<input name="youtube" type="url" placeholder="https://youtube.com/..." value="${esc(soc.youtube||'')}"></label>
+     <button class="btn" type="submit" style="justify-content:center">সেভ করুন</button>
+     <div class="msg" id="profMsg"></div>
+   </form>`;
+  document.getElementById('editProfForm').addEventListener('submit',async e=>{
+    e.preventDefault();const f=new FormData(e.target),msg=document.getElementById('profMsg');
+    const socials={};['facebook','github','youtube'].forEach(k=>{const v=f.get(k).trim();if(v)socials[k]=v});
+    const {error}=await sb.from('profiles').update({name:f.get('name').trim()||prof.name,district:f.get('district').trim()||null,bio:f.get('bio').trim()||null,socials}).eq('id',currentUser.id);
+    if(error){msg.textContent='সেভ হয়নি: '+error.message;msg.className='msg err';return}
+    await refreshAuth();await loadDbProjects();openProfile(currentUser.id);
+  });
+}
+function closeProfile(){document.getElementById('profModal').classList.remove('open');document.body.style.overflow=''}
+document.getElementById('profClose').onclick=closeProfile;
+document.getElementById('profModal').addEventListener('click',e=>{if(e.target.id==='profModal')closeProfile()});
 async function loadPending(){
   const box=document.getElementById('adminBox'),list=document.getElementById('pendingList');
   const {data}=await sb.from('projects').select('*').eq('status','pending').order('created_at');
@@ -389,12 +464,14 @@ function render(){
   grid.innerHTML=list.map(p=>`<article class="card">
     <div class="cover ${p.cls}">${p.shot?`<img class="shot" src="${esc(p.shot)}" alt="" loading="lazy">`:''}<span class="cat">${esc(p.cat)}</span>${weeklyTop.some(w=>w.id===p.id)?`<span class="badge">🏆 সেরা ${weeklyTop.findIndex(w=>w.id===p.id)+1}</span>`:''}${p.shot?'':`<span class="big">${esc(p.short)}</span>`}</div>
     <div class="body"><h3>${esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p>
+    ${p.maker?`<button class="maker" data-maker="${p.owner}">${p.maker.avatar_url?`<img src="${esc(p.maker.avatar_url)}" alt="">`:`<span class="ava">${esc((p.maker.name||'ন').slice(0,1))}</span>`}${esc(p.maker.name||'নির্মাতা')}${p.maker.district?' · '+esc(p.maker.district):''}</button>`:''}
     <div class="meta"><span class="tag">${p.ai&&p.ai.length?esc(p.ai.join(', ')):'AI দিয়ে বানানো'}</span><span class="tag gold">লাইভ আছে</span></div>
     <div class="foot"><a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">লাইভ দেখুন ↗</a>
     ${p.id?`<button class="vibe ${myVotes.has(p.id)?'on':''}" data-vote="${p.id}">${myVotes.has(p.id)?'❤️':'🤍'} ${p.voteCount??0}</button><button class="cmtbtn" data-cmt="${p.id}" data-name="${esc(p.name)}">💬 ${p.cmtCount??0}</button>`:`<button class="vibe ${vibes[p.name]?'on':''}" data-name="${esc(p.name)}">${vibes[p.name]?'❤️':'🤍'} Vibe</button>`}</div></div></article>`).join('');
   empty.style.display=list.length?'none':'block';
   grid.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>toggleVote(b.dataset.vote,b));
   grid.querySelectorAll('[data-cmt]').forEach(b=>b.onclick=()=>openComments(b.dataset.cmt,b.dataset.name));
+  grid.querySelectorAll('[data-maker]').forEach(b=>b.onclick=()=>openProfile(b.dataset.maker));
   grid.querySelectorAll('.vibe[data-name]').forEach(b=>b.onclick=()=>{const n=b.dataset.name;vibes[n]=!vibes[n];localStorage.setItem('vibebanai-vibes',JSON.stringify(vibes));render()});
 }
 q.addEventListener('input',render);render();
