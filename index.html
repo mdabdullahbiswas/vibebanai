@@ -107,6 +107,24 @@ footer .logo{justify-content:center;margin-bottom:8px;font-size:18px}
 .approve{background:linear-gradient(135deg,var(--green),var(--green2));color:#04150c;border:0;border-radius:10px;padding:8px 15px;font-family:inherit;font-weight:700;cursor:pointer}
 .reject{background:transparent;color:#ff8fa5;border:1px solid rgba(255,93,122,.5);border-radius:10px;padding:8px 15px;font-family:inherit;font-weight:700;cursor:pointer}
 @media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+.cmtbtn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:12px;padding:9px 11px;font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(2,10,6,.72);backdrop-filter:blur(6px);padding:14px;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.sheet{background:var(--bg2);border:1px solid var(--line);border-radius:22px;width:100%;max-width:560px;max-height:86vh;display:flex;flex-direction:column;overflow:hidden}
+.sheet-head{display:flex;align-items:center;gap:10px;padding:15px 17px;border-bottom:1px solid var(--line)}
+.sheet-head h3{flex:1;font-size:17px}
+.xbtn{background:transparent;border:1px solid var(--line);color:var(--text);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px}
+.cmt-list{overflow-y:auto;padding:13px 17px;display:flex;flex-direction:column;gap:12px;min-height:90px}
+.cmt{display:flex;gap:9px}
+.cmt img,.cmt .ava{width:32px;height:32px;border-radius:50%;flex:0 0 auto}
+.cmt .ava{background:rgba(46,229,157,.15);display:grid;place-items:center;color:var(--green);font-weight:700}
+.cmt b{font-size:14px}.cmt small{color:var(--muted);font-size:12px;margin-left:6px}
+.cmt p{font-size:14.5px;color:#dcefe4;word-break:break-word}
+.cmt .del{background:none;border:0;color:#ff8fa5;cursor:pointer;font-family:inherit;font-size:12.5px;padding:0}
+.cmt-form{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.cmt-form input{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:999px;color:var(--text);padding:10px 15px;font-family:inherit;font-size:15px;outline:none}
+.cmt-form input:focus{border-color:var(--green)}
+.cover img.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -182,6 +200,12 @@ footer .logo{justify-content:center;margin-bottom:8px;font-size:18px}
   </section>
 </main>
 
+<div class="modal" id="cmtModal"><div class="sheet">
+  <div class="sheet-head"><h3 id="cmtTitle">মন্তব্য</h3><button class="xbtn" id="cmtClose">✕</button></div>
+  <div class="cmt-list" id="cmtList"></div>
+  <form class="cmt-form" id="cmtForm"><input id="cmtInput" maxlength="1000" placeholder="মন্তব্য লিখুন…" autocomplete="off"><button class="btn" type="submit" style="padding:10px 17px">পাঠান</button></form>
+</div></div>
+
 <footer><div class="wrap">
   <div class="logo">Vibe<b>Banai</b></div>
   AI দিয়ে বানাই, সবাইকে দেখাই · বাংলাদেশের Vibe Coder-দের জন্য তৈরি<br><a href="/privacy" style="color:var(--green)">গোপনীয়তা নীতি</a>
@@ -192,18 +216,21 @@ footer .logo{justify-content:center;margin-bottom:8px;font-size:18px}
 const SUPABASE_URL="https://lqjxluewhrobxotmfkpr.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_D0TaRJASdcmHpC7-ED73AQ_ehL7I_4R";
 const sb=(SUPABASE_URL.startsWith("http")&&window.supabase)?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
-let currentUser=null,myProfile=null,dbProjects=[];
+let currentUser=null,myProfile=null,dbProjects=[],myVotes=new Set(),cmtProject=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function loadDbProjects(){
   if(!sb)return;
-  const {data,error}=await sb.from('projects').select('*,votes(count)').eq('status','approved').order('created_at',{ascending:false});
+  const {data,error}=await sb.from('projects').select('*,votes(count),comments(count)').eq('status','approved').order('approved_at',{ascending:false,nullsFirst:false});
   if(error){console.warn(error);return}
-  dbProjects=(data||[]).map(p=>({id:p.id,name:p.name,cat:p.category,desc:p.tagline,url:p.live_url,cls:'c1',short:p.name.slice(0,6),voteCount:p.votes?.[0]?.count??0,db:true}));
+  dbProjects=(data||[]).map((p,i)=>({id:p.id,name:p.name,cat:p.category,desc:p.tagline,url:p.live_url,shot:p.screenshot_url,ai:p.ai_tools||[],cls:'c'+(i%4+1),short:p.name.slice(0,6),voteCount:p.votes?.[0]?.count??0,cmtCount:p.comments?.[0]?.count??0,db:true}));
   updateStats();render();
 }
 async function refreshAuth(){
   const slot=document.getElementById('authSlot');
   if(!sb){slot.innerHTML='';return}
   const {data:{user}}=await sb.auth.getUser();currentUser=user;
+  if(user){const {data:vs}=await sb.from('votes').select('project_id').eq('user_id',user.id);myVotes=new Set((vs||[]).map(v=>v.project_id))}else myVotes=new Set();
+  render();
   if(user){
     const {data:prof}=await sb.from('profiles').select('*').eq('id',user.id).single();myProfile=prof;
     slot.innerHTML=`<span class="userchip">${prof?.avatar_url?`<img src="${prof.avatar_url}" alt="">`:''}<button class="btn ghost" id="logoutBtn" style="padding:8px 14px">লগআউট</button></span>`;
@@ -219,6 +246,44 @@ async function login(){
   const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
   if(error)alert('লগইন হয়নি: '+error.message);
 }
+async function toggleVote(id,btn){
+  if(!currentUser){alert('Vibe দিতে আগে Google দিয়ে লগইন করুন।');login();return}
+  btn.disabled=true;
+  const p=dbProjects.find(x=>x.id===id);
+  if(myVotes.has(id)){const {error}=await sb.from('votes').delete().eq('project_id',id).eq('user_id',currentUser.id);
+    if(!error){myVotes.delete(id);if(p)p.voteCount=Math.max(0,p.voteCount-1)}}
+  else{const {error}=await sb.from('votes').insert({project_id:id,user_id:currentUser.id});
+    if(!error){myVotes.add(id);if(p)p.voteCount++}else if(error.code==='23505'){myVotes.add(id)}}
+  btn.disabled=false;render();
+}
+async function openComments(id,name){
+  cmtProject={id,name};
+  document.getElementById('cmtTitle').textContent='💬 '+name;
+  document.getElementById('cmtModal').classList.add('open');
+  document.body.style.overflow='hidden';
+  await loadComments();
+}
+function closeComments(){document.getElementById('cmtModal').classList.remove('open');document.body.style.overflow='';cmtProject=null}
+async function loadComments(){
+  const list=document.getElementById('cmtList');list.innerHTML='<p style="color:var(--muted)">লোড হচ্ছে…</p>';
+  const {data,error}=await sb.from('comments').select('id,body,created_at,user_id,profiles(name,avatar_url)').eq('project_id',cmtProject.id).order('created_at');
+  if(error){list.innerHTML='<p style="color:#ff8fa5">মন্তব্য লোড হয়নি, আবার চেষ্টা করুন।</p>';return}
+  const p=dbProjects.find(x=>x.id===cmtProject.id);if(p)p.cmtCount=(data||[]).length;
+  list.innerHTML=(data&&data.length)?data.map(c=>{const nm=c.profiles?.name||'নির্মাতা';const mine=currentUser&&(c.user_id===currentUser.id||myProfile?.is_admin);
+    return `<div class="cmt">${c.profiles?.avatar_url?`<img src="${esc(c.profiles.avatar_url)}" alt="">`:`<span class="ava">${esc(nm.slice(0,1))}</span>`}<div><b>${esc(nm)}</b><small>${new Date(c.created_at).toLocaleDateString('bn-BD')}</small><p>${esc(c.body)}</p>${mine?`<button class="del" data-del="${c.id}">মুছুন</button>`:''}</div></div>`}).join('')
+    :'<p style="color:var(--muted)">এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্যটা আপনিই করুন!</p>';
+  list.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('মন্তব্যটা মুছে ফেলবেন?'))return;await sb.from('comments').delete().eq('id',b.dataset.del);await loadComments();render()});
+  list.scrollTop=list.scrollHeight;
+}
+document.getElementById('cmtClose').onclick=closeComments;
+document.getElementById('cmtModal').addEventListener('click',e=>{if(e.target.id==='cmtModal')closeComments()});
+document.getElementById('cmtForm').addEventListener('submit',async e=>{
+  e.preventDefault();const inp=document.getElementById('cmtInput'),body=inp.value.trim();if(!body||!cmtProject)return;
+  if(!currentUser){alert('মন্তব্য করতে আগে Google দিয়ে লগইন করুন।');login();return}
+  const {error}=await sb.from('comments').insert({project_id:cmtProject.id,user_id:currentUser.id,body});
+  if(error){alert('মন্তব্য হয়নি: '+error.message);return}
+  inp.value='';await loadComments();render();
+});
 async function loadPending(){
   const box=document.getElementById('adminBox'),list=document.getElementById('pendingList');
   const {data}=await sb.from('projects').select('*').eq('status','pending').order('created_at');
@@ -275,20 +340,23 @@ const grid=document.getElementById('grid'),chipsEl=document.getElementById('chip
 const cats=["সব",...new Set(PROJECTS.map(p=>p.cat))];
 let activeCat="সব";
 const vibes=JSON.parse(localStorage.getItem('vibebanai-vibes')||'{}');
-function updateStats(){document.getElementById('statProjects').textContent=PROJECTS.length+dbProjects.length;document.getElementById('statCats').textContent=new Set([...PROJECTS,...dbProjects].map(p=>p.cat)).size} updateStats();
+function allProjects(){const urls=new Set(dbProjects.map(p=>p.url.toLowerCase()));return [...dbProjects,...PROJECTS.filter(p=>!urls.has(p.url.toLowerCase()))]}
+function updateStats(){const all=allProjects();document.getElementById('statProjects').textContent=all.length;document.getElementById('statCats').textContent=new Set(all.map(p=>p.cat)).size} updateStats();
 
 cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===activeCat?' on':'');b.textContent=c;b.onclick=()=>{activeCat=c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.textContent===c));render()};chipsEl.appendChild(b)});
 function render(){
   const term=q.value.trim().toLowerCase();
-  const list=[...dbProjects,...PROJECTS].filter(p=>(activeCat==="সব"||p.cat===activeCat)&&(!term||(p.name+' '+p.cat+' '+p.desc).toLowerCase().includes(term)));
+  const list=allProjects().filter(p=>(activeCat==="সব"||p.cat===activeCat)&&(!term||(p.name+' '+p.cat+' '+p.desc).toLowerCase().includes(term)));
   grid.innerHTML=list.map(p=>`<article class="card">
-    <div class="cover ${p.cls}"><span class="cat">${p.cat}</span><span class="big">${p.short}</span></div>
-    <div class="body"><h3>${p.name}</h3><p class="desc">${p.desc}</p>
-    <div class="meta"><span class="tag">AI দিয়ে বানানো</span><span class="tag gold">লাইভ আছে</span></div>
-    <div class="foot"><a class="visit" href="${p.url}" target="_blank" rel="noopener">লাইভ দেখুন ↗</a>
-    <button class="vibe ${vibes[p.name]?'on':''}" data-name="${p.name}">${vibes[p.name]?'❤️':'🤍'} Vibe${p.voteCount!=null?' · '+p.voteCount:''}</button></div></div></article>`).join('');
+    <div class="cover ${p.cls}">${p.shot?`<img class="shot" src="${esc(p.shot)}" alt="" loading="lazy">`:''}<span class="cat">${esc(p.cat)}</span>${p.shot?'':`<span class="big">${esc(p.short)}</span>`}</div>
+    <div class="body"><h3>${esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p>
+    <div class="meta"><span class="tag">${p.ai&&p.ai.length?esc(p.ai.join(', ')):'AI দিয়ে বানানো'}</span><span class="tag gold">লাইভ আছে</span></div>
+    <div class="foot"><a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">লাইভ দেখুন ↗</a>
+    ${p.id?`<button class="vibe ${myVotes.has(p.id)?'on':''}" data-vote="${p.id}">${myVotes.has(p.id)?'❤️':'🤍'} ${p.voteCount??0}</button><button class="cmtbtn" data-cmt="${p.id}" data-name="${esc(p.name)}">💬 ${p.cmtCount??0}</button>`:`<button class="vibe ${vibes[p.name]?'on':''}" data-name="${esc(p.name)}">${vibes[p.name]?'❤️':'🤍'} Vibe</button>`}</div></div></article>`).join('');
   empty.style.display=list.length?'none':'block';
-  grid.querySelectorAll('.vibe').forEach(b=>b.onclick=()=>{const n=b.dataset.name;vibes[n]=!vibes[n];localStorage.setItem('vibebanai-vibes',JSON.stringify(vibes));render()});
+  grid.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>toggleVote(b.dataset.vote,b));
+  grid.querySelectorAll('[data-cmt]').forEach(b=>b.onclick=()=>openComments(b.dataset.cmt,b.dataset.name));
+  grid.querySelectorAll('.vibe[data-name]').forEach(b=>b.onclick=()=>{const n=b.dataset.name;vibes[n]=!vibes[n];localStorage.setItem('vibebanai-vibes',JSON.stringify(vibes));render()});
 }
 q.addEventListener('input',render);render();
 </script>
