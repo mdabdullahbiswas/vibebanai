@@ -272,6 +272,71 @@ footer{padding:20px 0 28px}
 .hero .cta .btn{font-size:13.5px}
 .cover{height:168px}
 }
+
+/* ===== professional polish ===== */
+:root{--shadow:0 18px 44px rgba(0,0,0,.34);--shadow-sm:0 8px 24px rgba(0,0,0,.22);--ring:0 0 0 3px rgba(46,229,157,.28)}
+[data-theme=light]{--shadow:0 18px 40px rgba(6,95,70,.13);--shadow-sm:0 8px 22px rgba(6,95,70,.10)}
+::selection{background:rgba(46,229,157,.35)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:8px}
+header{box-shadow:0 10px 34px rgba(0,0,0,.20)}
+.logo .mark{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),var(--shadow-sm)}
+.nav nav a{transition:background .18s,color .18s}
+.btn{transition:transform .16s,box-shadow .16s,background .16s,border-color .16s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(46,229,157,.34)}
+.btn.ghost:hover{background:rgba(46,229,157,.10);border-color:rgba(46,229,157,.45);box-shadow:none}
+.tgl{transition:border-color .16s,background .16s}.tgl:hover{border-color:rgba(46,229,157,.5)}
+.hero{position:relative;padding:56px 0 30px}
+.hero::before{content:"";position:absolute;inset:8px 6% auto;height:270px;background:radial-gradient(closest-side,rgba(46,229,157,.16),transparent);filter:blur(8px);pointer-events:none}
+.hero>*{position:relative}
+.pill{box-shadow:var(--shadow-sm);letter-spacing:.01em}
+.hero h1{letter-spacing:-.01em;text-wrap:balance}
+.hero p{text-wrap:balance}
+.ai-row{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.ai-row span{font-family:Inter,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--muted);border:1px solid var(--line);background:rgba(46,229,157,.06);border-radius:999px;padding:5px 12px}
+.stats{margin-top:22px}
+.stat{box-shadow:var(--shadow-sm);backdrop-filter:blur(8px)}
+section{padding:30px 0}
+.sec-head{align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:13px}
+.eyebrow{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:800;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:5px}
+.sec-head h2{letter-spacing:-.01em}
+.search input{box-shadow:var(--shadow-sm);transition:border-color .16s,box-shadow .16s}
+.search input:focus{box-shadow:var(--ring)}
+.chip{transition:all .16s}.chip:hover{border-color:rgba(46,229,157,.5);color:var(--text)}
+.card{box-shadow:var(--shadow-sm)}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.cover{background:linear-gradient(110deg,var(--card2) 30%,rgba(46,229,157,.14) 50%,var(--card2) 70%);background-size:200% 100%;animation:shimmer 1.6s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.cover::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(180deg,transparent,rgba(2,12,7,.42));z-index:1;pointer-events:none}
+.cover .cat,.cover .badge{box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.card h3{letter-spacing:-.01em}
+.maker{transition:color .16s}.maker:hover{color:var(--green)}
+.visit{background:linear-gradient(135deg,var(--green),var(--green2));color:#04150c;border-color:transparent;transition:transform .16s,box-shadow .16s}
+.visit:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(46,229,157,.30)}
+.vibe,.cmtbtn,.prevbtn{transition:all .16s}
+.vibe:hover,.cmtbtn:hover,.prevbtn:hover{border-color:rgba(46,229,157,.5);color:var(--text)}
+.step,.weekly,.form,.banner{box-shadow:var(--shadow-sm)}
+.step{transition:transform .18s,border-color .18s}.step:hover{transform:translateY(-3px);border-color:rgba(46,229,157,.4)}
+.wrow{transition:border-color .16s,transform .16s}.wrow:hover{border-color:rgba(242,201,76,.55)}
+.field input,.field select,.field textarea,.editform input,.editform textarea,.cmt-form input{transition:border-color .16s,box-shadow .16s}
+.field input:focus,.field select:focus,.field textarea:focus,.editform input:focus,.editform textarea:focus,.cmt-form input:focus{box-shadow:var(--ring)}
+.checks label{transition:all .16s}.checks label:hover{border-color:rgba(46,229,157,.5)}
+.checks label:has(input:checked){background:rgba(46,229,157,.14);border-color:var(--green);color:var(--green);font-weight:700}
+.sheet{box-shadow:var(--shadow)}
+.xbtn{transition:all .16s}.xbtn:hover{border-color:rgba(46,229,157,.55);color:var(--green)}
+.gal figure{box-shadow:var(--shadow-sm)}
+.fact{background:linear-gradient(180deg,rgba(46,229,157,.09),rgba(46,229,157,.03))}
+footer{padding:30px 0 38px}
+.foot-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:13px 0 10px}
+.foot-links a{border:1px solid var(--line);border-radius:999px;padding:6px 15px;font-size:13.5px;font-weight:600;color:var(--muted);transition:all .16s}
+.foot-links a:hover{color:var(--green);border-color:rgba(46,229,157,.5)}
+.copy{font-size:12.5px;opacity:.75}
+@media(max-width:560px){
+.hero{padding:30px 0 20px}.hero::before{inset:0 0 auto;height:210px}
+.ai-row{margin-top:15px;gap:6px}.ai-row span{font-size:11.5px;padding:4px 10px}
+section{padding:22px 0}.sec-head{padding-bottom:10px}
+.card:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -280,7 +345,7 @@ footer{padding:20px 0 28px}
   <nav>
     <a href="#projects" class="hide" data-i18n="navProjects">প্রজেক্ট</a>
     <a href="#how" class="hide" data-i18n="navHow">কীভাবে কাজ করে</a>
-    <button class="tgl" id="themeBtn" aria-label="Theme">☀️</button><button class="tgl" id="langBtn">EN</button><span id="authSlot"><button class="btn ghost" id="loginBtn" style="padding:8px 16px">Google দিয়ে লগইন</button></span>
+    <button class="tgl" id="themeBtn" aria-label="Theme">☀️</button><button class="tgl" id="langBtn" aria-label="Language / ভাষা">EN</button><span id="authSlot"><button class="btn ghost" id="loginBtn" style="padding:8px 16px">Google দিয়ে লগইন</button></span>
     <a href="#submit" class="btn" style="padding:8px 16px" data-i18n="navSubmit">প্রজেক্ট জমা দিন</a>
   </nav>
 </div></header>
@@ -294,10 +359,11 @@ footer{padding:20px 0 28px}
       <a class="btn" href="#projects" data-i18n="seeProjects">প্রজেক্ট দেখুন ↓</a>
       <a class="btn ghost" href="#submit" data-i18n="submitMine">আমার প্রজেক্ট জমা দেব</a>
     </div>
+    <div class="ai-row" aria-label="AI tools"><span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>Lovable</span><span>Cursor</span><span>Antigravity</span></div>
     <div class="stats">
       <div class="stat"><b id="statProjects">0</b><small data-i18n="statProjects">প্রজেক্ট</small></div>
       <div class="stat"><b id="statCats">0</b><small data-i18n="statCats">ক্যাটাগরি</small></div>
-      <div class="stat"><b>100%</b><small data-i18n="statBd">বাংলাদেশি নির্মাতা</small></div>
+      <div class="stat"><b id="statFound">0</b><small data-i18n="statFound">অনলাইনে পাওয়া</small></div>
     </div>
   </div>
 
@@ -307,20 +373,20 @@ footer{padding:20px 0 28px}
   </div></section>
 
   <section id="projects">
-    <div class="sec-head"><div><h2 data-i18n="recent">সাম্প্রতিক প্রজেক্ট</h2><p data-i18n="recentSub">নির্মাতাদের নিজের বানানো কাজ — সরাসরি লাইভ দেখুন</p></div></div>
-    <p class="prev-note" data-i18n="previewNote">📸 রিয়েল প্রিভিউ ছবি · প্রতিদিন হালনাগাদ হয়</p><div class="search"><input id="q" type="search" data-i18n-ph="searchPh" placeholder="প্রজেক্ট খুঁজুন… যেমন: শিক্ষা, ট্রেন, নিরাপত্তা"></div>
+    <div class="sec-head"><div><span class="eyebrow">Showcase</span><h2 data-i18n="recent">সাম্প্রতিক প্রজেক্ট</h2><p data-i18n="recentSub">নির্মাতাদের নিজের বানানো কাজ — সরাসরি লাইভ দেখুন</p></div></div>
+    <p class="prev-note" data-i18n="previewNote">📸 রিয়েল প্রিভিউ ছবি · প্রতিদিন হালনাগাদ হয়</p><div class="search"><input id="q" type="search" aria-label="Search projects" data-i18n-ph="searchPh" placeholder="প্রজেক্ট খুঁজুন… যেমন: শিক্ষা, ট্রেন, নিরাপত্তা"></div>
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty" data-i18n="empty">এই খোঁজে কোনো প্রজেক্ট পাওয়া যায়নি। অন্য শব্দে খুঁজে দেখুন।</div>
   </section>
 
   <section id="found">
-    <div class="sec-head"><div><h2 data-i18n="foundTitle">🌐 অনলাইনে পাওয়া</h2><p data-i18n="foundSub">ইন্টারনেটে প্রকাশ্যে দেখা বাংলাদেশি ভাইব-কোডিং কাজ — নির্মাতারা এখনো এখানে জমা দেননি</p></div></div>
+    <div class="sec-head"><div><span class="eyebrow">Discover</span><h2 data-i18n="foundTitle">🌐 অনলাইনে পাওয়া</h2><p data-i18n="foundSub">ইন্টারনেটে প্রকাশ্যে দেখা বাংলাদেশি ভাইব-কোডিং কাজ — নির্মাতারা এখনো এখানে জমা দেননি</p></div></div>
     <p class="prev-note" data-i18n="previewNote">📸 রিয়েল প্রিভিউ ছবি · প্রতিদিন হালনাগাদ হয়</p><div class="grid" id="foundGrid"></div>
   </section>
 
   <section id="how">
-    <div class="sec-head"><div><h2 data-i18n="how">কীভাবে কাজ করে</h2><p data-i18n="howSub">তিন ধাপেই আপনার কাজ সবার সামনে</p></div></div>
+    <div class="sec-head"><div><span class="eyebrow">Guide</span><h2 data-i18n="how">কীভাবে কাজ করে</h2><p data-i18n="howSub">তিন ধাপেই আপনার কাজ সবার সামনে</p></div></div>
     <div class="steps">
       <div class="step"><div class="n">১</div><h3 data-i18n="s1t">বানান</h3><p data-i18n="s1p">Claude, ChatGPT, Gemini, Lovable — যেকোনো AI দিয়ে ওয়েবসাইট বা অ্যাপ বানান।</p></div>
       <div class="step"><div class="n">২</div><h3 data-i18n="s2t">জমা দিন</h3><p data-i18n="s2p">লাইভ লিংক, স্ক্রিনশট, কোন AI ব্যবহার করেছেন, কত দিন ও কত খরচ লেগেছে — সব লিখে জমা দিন।</p></div>
@@ -330,7 +396,7 @@ footer{padding:20px 0 28px}
 
   <section id="submit">
     <div class="form">
-      <h2 data-i18n="formTitle">আপনার প্রজেক্ট জমা দিন</h2>
+      <span class="eyebrow">Submit</span><h2 data-i18n="formTitle">আপনার প্রজেক্ট জমা দিন</h2>
       <p class="sub" data-i18n="formSub">AI দিয়ে বানানো ওয়েবসাইট বা অ্যাপের তথ্য দিন। যাচাইয়ের পর সবার জন্য প্রকাশ হবে। জমা দিতে Google লগইন লাগবে।</p>
       <form id="submitForm">
         <div class="fgrid">
@@ -358,24 +424,26 @@ footer{padding:20px 0 28px}
 </main>
 
 <div class="modal" id="cmtModal"><div class="sheet">
-  <div class="sheet-head"><h3 id="cmtTitle">মন্তব্য</h3><button class="xbtn" id="cmtClose">✕</button></div>
+  <div class="sheet-head"><h3 id="cmtTitle">মন্তব্য</h3><button class="xbtn" id="cmtClose" aria-label="Close">✕</button></div>
   <div class="cmt-list" id="cmtList"></div>
   <form class="cmt-form" id="cmtForm"><input id="cmtInput" maxlength="1000" data-i18n-ph="cmtPh" placeholder="মন্তব্য লিখুন…" autocomplete="off"><button class="btn" type="submit" style="padding:10px 17px" data-i18n="send">পাঠান</button></form>
 </div></div>
 
 <div class="modal" id="profModal"><div class="sheet">
-  <div class="sheet-head"><h3 data-i18n="makerProfile">নির্মাতার প্রোফাইল</h3><button class="xbtn" id="profClose">✕</button></div>
+  <div class="sheet-head"><h3 data-i18n="makerProfile">নির্মাতার প্রোফাইল</h3><button class="xbtn" id="profClose" aria-label="Close">✕</button></div>
   <div id="profContent" style="display:flex;flex-direction:column;min-height:0"></div>
 </div></div>
 
 <div class="modal" id="detModal"><div class="sheet">
-  <div class="sheet-head"><h3 data-i18n="detail">প্রজেক্টের বিস্তারিত</h3><button class="xbtn" id="detClose">✕</button></div>
+  <div class="sheet-head"><h3 data-i18n="detail">প্রজেক্টের বিস্তারিত</h3><button class="xbtn" id="detClose" aria-label="Close">✕</button></div>
   <div id="detContent" style="display:flex;flex-direction:column;min-height:0"></div>
 </div></div>
 
 <footer><div class="wrap">
   <div class="logo">Vibe<b>Banai</b></div>
-  <span data-i18n="footer">AI দিয়ে বানাই, সবাইকে দেখাই · বাংলাদেশের Vibe Coder-দের জন্য তৈরি</span><br><a href="/privacy" style="color:var(--green)" data-i18n="privacy">গোপনীয়তা নীতি</a>
+  <span data-i18n="footer">AI দিয়ে বানাই, সবাইকে দেখাই · বাংলাদেশের Vibe Coder-দের জন্য তৈরি</span>
+  <div class="foot-links"><a href="#projects" data-i18n="navProjects">প্রজেক্ট</a><a href="#submit" data-i18n="navSubmit">প্রজেক্ট জমা দিন</a><a href="https://www.facebook.com/vibebanai" target="_blank" rel="noopener">Facebook</a><a href="/privacy" data-i18n="privacy">গোপনীয়তা নীতি</a></div>
+  <div class="copy">© 2026 VibeBanai · vibebanai.vercel.app</div>
 </div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -387,8 +455,8 @@ let currentUser=null,myProfile=null,dbProjects=[],myVotes=new Set(),cmtProject=n
 
 let LANG=localStorage.getItem('vibebanai-lang')||'bn';
 const T={
-bn:{navProjects:'প্রজেক্ট',navHow:'কীভাবে কাজ করে',navSubmit:'প্রজেক্ট জমা দিন',pill:'🇧🇩 বাংলাদেশের Vibe Coder-দের ঘর',heroP:'বাংলাদেশে AI দিয়ে বানানো ওয়েবসাইট ও অ্যাপ এক জায়গায়। কোন AI দিয়ে, কত দিনে, কত খরচে বানানো — সব জানুন, নিজের কাজও দেখান।',seeProjects:'প্রজেক্ট দেখুন ↓',submitMine:'আমার প্রজেক্ট জমা দেব',statProjects:'প্রজেক্ট',statCats:'ক্যাটাগরি',statBd:'বাংলাদেশি নির্মাতা',weekly:'🏆 সাপ্তাহিক সেরা',recent:'সাম্প্রতিক প্রজেক্ট',recentSub:'নির্মাতাদের নিজের বানানো কাজ — সরাসরি লাইভ দেখুন',searchPh:'প্রজেক্ট খুঁজুন… যেমন: শিক্ষা, ট্রেন, নিরাপত্তা',empty:'এই খোঁজে কোনো প্রজেক্ট পাওয়া যায়নি। অন্য শব্দে খুঁজে দেখুন।',foundTitle:'🌐 অনলাইনে পাওয়া',foundSub:'ইন্টারনেটে প্রকাশ্যে দেখা বাংলাদেশি ভাইব-কোডিং কাজ — নির্মাতারা এখনো এখানে জমা দেননি',how:'কীভাবে কাজ করে',howSub:'তিন ধাপেই আপনার কাজ সবার সামনে',s1t:'বানান',s1p:'Claude, ChatGPT, Gemini, Lovable — যেকোনো AI দিয়ে ওয়েবসাইট বা অ্যাপ বানান।',s2t:'জমা দিন',s2p:'লাইভ লিংক, স্ক্রিনশট, কোন AI ব্যবহার করেছেন, কত দিন ও কত খরচ লেগেছে — সব লিখে জমা দিন।',s3t:'Vibe পান',s3p:'সবাই আপনার কাজ দেখবে, Vibe দেবে, প্রশ্ন করবে। সাপ্তাহিক সেরা প্রজেক্ট পাবে বিশেষ জায়গা ও ব্যাজ।',formTitle:'আপনার প্রজেক্ট জমা দিন',formSub:'AI দিয়ে বানানো ওয়েবসাইট বা অ্যাপের তথ্য দিন। যাচাইয়ের পর সবার জন্য প্রকাশ হবে। জমা দিতে Google লগইন লাগবে।',makerProfile:'নির্মাতার প্রোফাইল',detail:'প্রজেক্টের বিস্তারিত',cmtPh:'মন্তব্য লিখুন…',send:'পাঠান',footer:'AI দিয়ে বানাই, সবাইকে দেখাই · বাংলাদেশের Vibe Coder-দের জন্য তৈরি',privacy:'গোপনীয়তা নীতি',pendingTitle:'🛡️ যাচাইয়ের অপেক্ষায়',login:'Google দিয়ে লগইন',logout:'লগআউট',myProfile:'আমার প্রোফাইল',live:'লাইভ দেখুন ↗',liveTag:'লাইভ আছে',aiMade:'AI দিয়ে বানানো',all:'সব',foundTag:'অনলাইনে পাওয়া',source:'সূত্র',maker:'নির্মাতা',share:'🔗 শেয়ার',comments:'মন্তব্য',story:'বানানোর গল্প',weeklyBadge:'সাপ্তাহিক সেরা',best:'সেরা',submitBtn:'প্রজেক্ট জমা দিন 🚀',previewNote:'📸 রিয়েল প্রিভিউ ছবি · প্রতিদিন হালনাগাদ হয়',prevDesktop:'🖥️ ডেস্কটপ',prevMobile:'📱 মোবাইল',prevFull:'📄 পুরো পেজ',prevShot:'🖼️ নির্মাতার ছবি',seePreview:'📸 প্রিভিউ দেখুন',hidePreview:'প্রিভিউ লুকান'},
-en:{navProjects:'Projects',navHow:'How it works',navSubmit:'Submit project',pill:'🇧🇩 Home of Bangladesh’s Vibe Coders',heroP:'Websites and apps built with AI in Bangladesh, all in one place. See which AI was used, how long it took and what it cost — and show your own work.',seeProjects:'See projects ↓',submitMine:'Submit my project',statProjects:'Projects',statCats:'Categories',statBd:'Bangladeshi makers',weekly:'🏆 Weekly Best',recent:'Recent projects',recentSub:'Work built by the makers themselves — open it live',searchPh:'Search projects… e.g. education, train, security',empty:'No project found for this search. Try another word.',foundTitle:'🌐 Found online',foundSub:'Bangladeshi vibe-coding work seen publicly online — makers have not submitted here yet',how:'How it works',howSub:'Your work in front of everyone in three steps',s1t:'Build',s1p:'Build a website or app with any AI — Claude, ChatGPT, Gemini, Lovable.',s2t:'Submit',s2p:'Submit the live link, screenshot, which AI you used, how many days and how much it cost.',s3t:'Get Vibes',s3p:'Everyone will see your work, give Vibes and ask questions. Weekly best projects get a special spot and badge.',formTitle:'Submit your project',formSub:'Tell us about your AI-built website or app. It will be published after review. Google login is required to submit.',makerProfile:'Maker profile',detail:'Project details',cmtPh:'Write a comment…',send:'Send',footer:'Built with AI, shown to everyone · Made for Bangladesh’s Vibe Coders',privacy:'Privacy policy',pendingTitle:'🛡️ Waiting for review',login:'Login with Google',logout:'Logout',myProfile:'My profile',live:'View live ↗',liveTag:'Live',aiMade:'Built with AI',all:'All',foundTag:'Found online',source:'Source',maker:'Maker',share:'🔗 Share',comments:'Comments',story:'The story',weeklyBadge:'Weekly Best',best:'Best',submitBtn:'Submit project 🚀',previewNote:'📸 Real preview images · refreshed daily',prevDesktop:'🖥️ Desktop',prevMobile:'📱 Mobile',prevFull:'📄 Full page',prevShot:'🖼️ Maker’s image',seePreview:'📸 See previews',hidePreview:'Hide previews'}};
+bn:{navProjects:'প্রজেক্ট',navHow:'কীভাবে কাজ করে',navSubmit:'প্রজেক্ট জমা দিন',pill:'🇧🇩 বাংলাদেশের Vibe Coder-দের ঘর',heroP:'বাংলাদেশে AI দিয়ে বানানো ওয়েবসাইট ও অ্যাপ এক জায়গায়। কোন AI দিয়ে, কত দিনে, কত খরচে বানানো — সব জানুন, নিজের কাজও দেখান।',seeProjects:'প্রজেক্ট দেখুন ↓',submitMine:'আমার প্রজেক্ট জমা দেব',statProjects:'প্রজেক্ট',statCats:'ক্যাটাগরি',statFound:'অনলাইনে পাওয়া',weekly:'🏆 সাপ্তাহিক সেরা',recent:'সাম্প্রতিক প্রজেক্ট',recentSub:'নির্মাতাদের নিজের বানানো কাজ — সরাসরি লাইভ দেখুন',searchPh:'প্রজেক্ট খুঁজুন… যেমন: শিক্ষা, ট্রেন, নিরাপত্তা',empty:'এই খোঁজে কোনো প্রজেক্ট পাওয়া যায়নি। অন্য শব্দে খুঁজে দেখুন।',foundTitle:'🌐 অনলাইনে পাওয়া',foundSub:'ইন্টারনেটে প্রকাশ্যে দেখা বাংলাদেশি ভাইব-কোডিং কাজ — নির্মাতারা এখনো এখানে জমা দেননি',how:'কীভাবে কাজ করে',howSub:'তিন ধাপেই আপনার কাজ সবার সামনে',s1t:'বানান',s1p:'Claude, ChatGPT, Gemini, Lovable — যেকোনো AI দিয়ে ওয়েবসাইট বা অ্যাপ বানান।',s2t:'জমা দিন',s2p:'লাইভ লিংক, স্ক্রিনশট, কোন AI ব্যবহার করেছেন, কত দিন ও কত খরচ লেগেছে — সব লিখে জমা দিন।',s3t:'Vibe পান',s3p:'সবাই আপনার কাজ দেখবে, Vibe দেবে, প্রশ্ন করবে। সাপ্তাহিক সেরা প্রজেক্ট পাবে বিশেষ জায়গা ও ব্যাজ।',formTitle:'আপনার প্রজেক্ট জমা দিন',formSub:'AI দিয়ে বানানো ওয়েবসাইট বা অ্যাপের তথ্য দিন। যাচাইয়ের পর সবার জন্য প্রকাশ হবে। জমা দিতে Google লগইন লাগবে।',makerProfile:'নির্মাতার প্রোফাইল',detail:'প্রজেক্টের বিস্তারিত',cmtPh:'মন্তব্য লিখুন…',send:'পাঠান',footer:'AI দিয়ে বানাই, সবাইকে দেখাই · বাংলাদেশের Vibe Coder-দের জন্য তৈরি',privacy:'গোপনীয়তা নীতি',pendingTitle:'🛡️ যাচাইয়ের অপেক্ষায়',login:'Google দিয়ে লগইন',logout:'লগআউট',myProfile:'আমার প্রোফাইল',live:'লাইভ দেখুন ↗',liveTag:'লাইভ আছে',aiMade:'AI দিয়ে বানানো',all:'সব',foundTag:'অনলাইনে পাওয়া',source:'সূত্র',maker:'নির্মাতা',share:'🔗 শেয়ার',comments:'মন্তব্য',story:'বানানোর গল্প',weeklyBadge:'সাপ্তাহিক সেরা',best:'সেরা',submitBtn:'প্রজেক্ট জমা দিন 🚀',previewNote:'📸 রিয়েল প্রিভিউ ছবি · প্রতিদিন হালনাগাদ হয়',prevDesktop:'🖥️ ডেস্কটপ',prevMobile:'📱 মোবাইল',prevFull:'📄 পুরো পেজ',prevShot:'🖼️ নির্মাতার ছবি',seePreview:'📸 প্রিভিউ দেখুন',hidePreview:'প্রিভিউ লুকান'},
+en:{navProjects:'Projects',navHow:'How it works',navSubmit:'Submit project',pill:'🇧🇩 Home of Bangladesh’s Vibe Coders',heroP:'Websites and apps built with AI in Bangladesh, all in one place. See which AI was used, how long it took and what it cost — and show your own work.',seeProjects:'See projects ↓',submitMine:'Submit my project',statProjects:'Projects',statCats:'Categories',statFound:'Found online',weekly:'🏆 Weekly Best',recent:'Recent projects',recentSub:'Work built by the makers themselves — open it live',searchPh:'Search projects… e.g. education, train, security',empty:'No project found for this search. Try another word.',foundTitle:'🌐 Found online',foundSub:'Bangladeshi vibe-coding work seen publicly online — makers have not submitted here yet',how:'How it works',howSub:'Your work in front of everyone in three steps',s1t:'Build',s1p:'Build a website or app with any AI — Claude, ChatGPT, Gemini, Lovable.',s2t:'Submit',s2p:'Submit the live link, screenshot, which AI you used, how many days and how much it cost.',s3t:'Get Vibes',s3p:'Everyone will see your work, give Vibes and ask questions. Weekly best projects get a special spot and badge.',formTitle:'Submit your project',formSub:'Tell us about your AI-built website or app. It will be published after review. Google login is required to submit.',makerProfile:'Maker profile',detail:'Project details',cmtPh:'Write a comment…',send:'Send',footer:'Built with AI, shown to everyone · Made for Bangladesh’s Vibe Coders',privacy:'Privacy policy',pendingTitle:'🛡️ Waiting for review',login:'Login with Google',logout:'Logout',myProfile:'My profile',live:'View live ↗',liveTag:'Live',aiMade:'Built with AI',all:'All',foundTag:'Found online',source:'Source',maker:'Maker',share:'🔗 Share',comments:'Comments',story:'The story',weeklyBadge:'Weekly Best',best:'Best',submitBtn:'Submit project 🚀',previewNote:'📸 Real preview images · refreshed daily',prevDesktop:'🖥️ Desktop',prevMobile:'📱 Mobile',prevFull:'📄 Full page',prevShot:'🖼️ Maker’s image',seePreview:'📸 See previews',hidePreview:'Hide previews'}};
 const CAT_EN={'সব':'All','শিক্ষা':'Education','ব্যবসা':'Business','টুলস':'Tools','গেম':'Game','ইসলামিক':'Islamic','স্বাস্থ্য':'Health','ই-কমার্স':'E-commerce','ভ্রমণ':'Travel','নিরাপত্তা':'Security','অন্যান্য':'Other','বেছে নিন':'Choose','Backend নেই':'No backend','সম্পূর্ণ ফ্রি':'Completely free','পেইড':'Paid','নিজের জন্য':'For myself','ব্যবসার জন্য':'For business','সবার ব্যবহারের জন্য':'For everyone','Google Sheet':'Google Sheet'};
 const LABEL_EN={'প্রজেক্টের নাম *':'Project name *','ক্যাটাগরি *':'Category *','এক লাইনে প্রজেক্টটা কী *':'Your project in one line *','লাইভ ওয়েবসাইটের লিংক *':'Live website link *','GitHub লিংক (যদি থাকে)':'GitHub link (if any)','কোন AI ব্যবহার করেছেন?':'Which AI did you use?','কত দিন লেগেছে?':'How many days did it take?','Backend কীভাবে?':'Backend?','খরচ':'Cost','মাসে খরচ (টাকা, পেইড হলে)':'Monthly cost (BDT, if paid)','কার জন্য বানানো?':'Who is it for?','স্ক্রিনশট (ছবি)':'Screenshot (image)','বানানোর গল্প':'The story'};
 const t=k=>(T[LANG]&&T[LANG][k])||T.bn[k]||k;
@@ -431,7 +499,7 @@ function renderFound(){const g=document.getElementById('foundGrid');if(!g)return
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const prevUrl=(url,w,crop)=>'https://image.thum.io/get/width/'+w+(crop?'/crop/'+crop:'/fullpage')+'/maxAge/86400/'+url;
-const coverImg=(url,shot)=>`<img class="shot" src="${esc(shot||prevUrl(url,900,600))}" alt="" loading="lazy" onerror="this.remove()">`;
+const coverImg=(url,shot)=>`<img class="shot" src="${esc(shot||prevUrl(url,900,600))}" alt="Project preview" loading="lazy" onerror="this.remove()">`;
 function gallery(url,shot){const items=[...(shot?[[shot,t('prevShot'),'']]:[]),[prevUrl(url,1200,750),t('prevDesktop'),''],[prevUrl(url,390,700),t('prevMobile'),'mob'],[prevUrl(url,900,0),t('prevFull'),'']];
   return `<div class="gal">${items.map(([src,label,cls])=>`<figure class="${cls}"><a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(label)}" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption>${label}</figcaption></figure>`).join('')}</div><p class="prev-note" style="margin:0">${t('previewNote')}</p>`}
 async function loadDbProjects(){
@@ -692,7 +760,7 @@ const cats=["সব",...new Set(PROJECTS.map(p=>p.cat))];
 let activeCat="সব";
 const vibes=JSON.parse(localStorage.getItem('vibebanai-vibes')||'{}');
 function allProjects(){const urls=new Set(dbProjects.map(p=>p.url.toLowerCase()));return [...dbProjects,...PROJECTS.filter(p=>!urls.has(p.url.toLowerCase()))]}
-function updateStats(){const all=allProjects();document.getElementById('statProjects').textContent=all.length;document.getElementById('statCats').textContent=new Set(all.map(p=>p.cat)).size} updateStats();
+function updateStats(){const all=allProjects();document.getElementById('statProjects').textContent=all.length;document.getElementById('statCats').textContent=new Set(all.map(p=>p.cat)).size;const sf=document.getElementById('statFound');if(sf)sf.textContent=(typeof CURATED!=='undefined'?CURATED.length:0)} updateStats();
 
 function renderChips(){chipsEl.innerHTML='';cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===activeCat?' on':'');b.textContent=catLabel(c);b.onclick=()=>{activeCat=c;renderChips();render()};chipsEl.appendChild(b)})} renderChips();
 function render(){
