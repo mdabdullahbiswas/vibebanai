@@ -842,48 +842,53 @@ footer{border-top:1px solid var(--line)}
 /* profile page */
 body.profile-view .hero,body.profile-view #weeklySec,body.profile-view #projects,body.profile-view #found,body.profile-view #how,body.profile-view #submit{display:none!important}
 #profilePage{display:none}body.profile-view #profilePage{display:block}
-.profile-shell{max-width:980px;margin:26px auto 8px}
-.profile-cover{height:158px;border-radius:26px;position:relative;overflow:hidden;background:linear-gradient(120deg,#065f46,#0fbf7f 55%,#d97706 130%);border:1px solid var(--line)}
-.profile-cover::before,.profile-cover::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.16)}
-.profile-cover::before{width:340px;height:340px;right:-90px;top:-190px}
-.profile-cover::after{width:200px;height:200px;left:8%;bottom:-150px;background:rgba(255,255,255,.10)}
-.profile-card{background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:0 26px 24px;margin:-52px 18px 0;position:relative;box-shadow:0 18px 44px rgba(0,0,0,.14)}
+.profile-shell{max-width:920px;margin:28px auto 8px}
+.profile-cover{height:132px;border-radius:24px 24px 0 0;position:relative;overflow:hidden;background:radial-gradient(600px 220px at 85% -40%,rgba(217,119,6,.35),transparent 60%),radial-gradient(700px 260px at 10% 120%,rgba(16,185,129,.5),transparent 60%),linear-gradient(115deg,#052e22,#065f46 55%,#0a7a5c);border:1px solid var(--line);border-bottom:0}
+.profile-cover::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(180deg,#000,transparent 90%)}
+.profile-card{background:var(--bg2);border:1px solid var(--line);border-radius:0 0 24px 24px;padding:0 28px 22px;position:relative;box-shadow:0 10px 30px rgba(15,23,42,.07)}
 .profile-top{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
-.profile-ava{width:108px;height:108px;border-radius:50%;border:5px solid var(--bg2);margin-top:-54px;object-fit:cover;background:var(--card2);flex:0 0 auto}
+.profile-ava{width:104px;height:104px;border-radius:50%;border:4px solid var(--bg2);box-shadow:0 0 0 2px rgba(5,150,105,.35),0 8px 20px rgba(15,23,42,.18);margin-top:-52px;object-fit:cover;background:var(--card2);flex:0 0 auto;position:relative;z-index:1}
 .profile-ava-fallback{display:grid;place-items:center;color:var(--green);font-size:42px;font-weight:800}
-.profile-id{flex:1;min-width:200px;padding-top:14px}
-.profile-id h2{font-family:'Noto Serif Bengali',serif;font-size:30px;line-height:1.25;display:flex;align-items:center;gap:8px;flex-wrap:wrap;overflow-wrap:break-word}
-.profile-id h2 .ic{width:20px;height:20px;color:var(--gold)}
-.profile-district{color:var(--muted);display:flex;align-items:center;gap:5px;font-weight:600}
+.profile-id{flex:1;min-width:200px;padding-top:16px}
+.profile-id h2{font-size:27px;font-weight:800;letter-spacing:-.01em;line-height:1.25;display:flex;align-items:center;gap:8px;flex-wrap:wrap;overflow-wrap:break-word}
+.profile-id h2 .ic{width:19px;height:19px;color:var(--gold)}
+.profile-district{color:var(--muted);display:flex;align-items:center;gap:5px;font-weight:600;font-size:14.5px;margin-top:2px}
 .profile-district .ic{width:15px;height:15px;color:var(--green)}
-.profile-bio{color:var(--muted);margin-top:10px;max-width:640px;white-space:pre-line}
-.profile-actions{display:flex;gap:9px;flex-wrap:wrap;padding-top:14px}
-.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
-.profile-stats .stat{text-align:center;padding:16px 8px;border-radius:18px}
-.profile-stats .stat b{font-size:26px;display:flex;align-items:center;justify-content:center;gap:6px}
-.profile-stats .stat b .ic{width:19px;height:19px;color:var(--gold)}
-.profile-card .socials{margin-top:16px}
-.profile-tabs{display:flex;gap:8px;margin:22px 18px 0;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.profile-bio{color:var(--muted);margin-top:12px;max-width:640px;white-space:pre-line;line-height:1.65}
+.profile-actions{display:flex;gap:9px;flex-wrap:wrap;padding-top:16px}
+.profile-meta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.profile-stats{display:flex;gap:20px;flex-wrap:wrap}
+.profile-stats .pstat{display:flex;align-items:baseline;gap:6px}
+.profile-stats .pstat b{font-size:17px;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:5px}
+.profile-stats .pstat b .ic{width:15px;height:15px;color:var(--gold)}
+.profile-stats .pstat small{color:var(--muted);font-size:13.5px;font-weight:600}
+.profile-card .socials{margin:0 0 0 auto}
+.profile-tabs{display:flex;gap:4px;margin:20px 4px 0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .profile-tabs::-webkit-scrollbar{display:none}
-.profile-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);border-radius:999px;padding:10px 18px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
-.profile-tab.on{background:linear-gradient(135deg,var(--green),var(--green2));color:#04150c;border-color:transparent}
-.profile-panel{margin:14px 18px 0;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:22px}
-.profile-panel h3{font-family:'Noto Serif Bengali',serif;font-size:21px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.profile-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--muted);padding:11px 14px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;position:relative}
+.profile-tab::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2.5px;border-radius:3px;background:transparent}
+.profile-tab:hover{color:var(--text)}
+.profile-tab.on{color:var(--green)}
+.profile-tab.on::after{background:var(--green)}
+.profile-panel{margin:18px 0 0}
+.profile-panel h3{font-size:19px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
 .profile-panel h3 .ic{color:var(--green)}
-.profile-proj{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:12px;margin-top:10px;background:var(--card)}
-.profile-proj img{width:112px;height:70px;object-fit:cover;object-position:top;border-radius:12px;flex:0 0 auto;background:var(--card2)}
+.profile-proj{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px;background:var(--bg2);box-shadow:0 1px 3px rgba(15,23,42,.05);transition:transform .18s,box-shadow .18s}
+.profile-proj:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(15,23,42,.10)}
+.profile-proj img{width:168px;height:105px;object-fit:cover;object-position:top;border-radius:12px;flex:0 0 auto;background:var(--card2);border:1px solid var(--line)}
 .profile-proj .pp-main{flex:1;min-width:0}
-.profile-proj b{font-size:17px;display:block;overflow-wrap:break-word}
-.profile-proj small{color:var(--muted);display:block;font-size:13.5px}
-.profile-proj .pv{display:inline-flex;align-items:center;gap:5px;color:#ff5d7a;font-weight:700;white-space:nowrap}
+.profile-proj b{font-size:17.5px;display:block;overflow-wrap:break-word}
+.profile-proj small{color:var(--muted);display:block;font-size:13.5px;margin-top:3px;line-height:1.55}
+.profile-proj .pv{display:inline-flex;align-items:center;gap:5px;color:#ff5d7a;font-weight:700;white-space:nowrap;margin-top:8px}
 .profile-proj .pv .ic{width:16px;height:16px}.profile-proj .pv .ic path{fill:currentColor}
-.profile-panel .own-actions{margin:8px 0 4px}
+.pp-actions{display:flex;flex-direction:column;gap:8px;flex:0 0 auto}
+.pp-actions .btn{padding:8px 14px;font-size:13.5px;justify-content:center}
 .profile-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .profile-edit-grid .full{grid-column:1/-1}
 .profile-panel .adminbox{display:block;margin-top:0}
-.profile-empty{text-align:center;color:var(--muted);padding:34px 14px}
+.profile-empty{text-align:center;color:var(--muted);padding:34px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:20px}
 .profile-empty .btn{margin-top:14px}
-@media(max-width:640px){.profile-shell{margin-top:16px}.profile-cover{height:112px;border-radius:20px}.profile-card{margin:-40px 4px 0;padding:0 16px 18px;border-radius:20px}.profile-ava{width:82px;height:82px;margin-top:-41px;border-width:4px}.profile-id h2{font-size:24px}.profile-actions{width:100%}.profile-actions .btn{flex:1;justify-content:center}.profile-stats{gap:8px}.profile-stats .stat{padding:12px 4px}.profile-stats .stat b{font-size:21px}.profile-tabs{margin:18px 4px 0}.profile-panel{margin:12px 4px 0;padding:16px;border-radius:20px}.profile-proj img{width:76px;height:56px}.profile-edit-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.profile-shell{margin-top:16px}.profile-cover{height:96px;border-radius:18px 18px 0 0}.profile-card{padding:0 16px 18px;border-radius:0 0 18px 18px}.profile-ava{width:80px;height:80px;margin-top:-40px}.profile-id h2{font-size:23px}.profile-actions{width:100%}.profile-actions .btn{flex:1;justify-content:center}.profile-card .socials{margin-left:0}.profile-proj{flex-wrap:wrap}.profile-proj img{width:100%;height:150px}.pp-actions{flex-direction:row;width:100%}.pp-actions .btn{flex:1}.profile-edit-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1346,7 +1351,7 @@ document.getElementById('cmtForm').addEventListener('submit',async e=>{
 });
 
 const canEdit=p=>!!(currentUser&&p&&(p.owner===currentUser.id||myProfile?.is_admin));
-const ownBtns=p=>canEdit(p)?`<div class="own-actions"><button class="btn ghost" data-edit-proj="${p.id}">${icon('pencil')}${t('edit')}</button><button class="btn danger ghost" data-del-proj="${p.id}">${icon('trash')}${t('del')}</button></div>`:'';
+const ownBtns=p=>canEdit(p)?`<button class="btn ghost" data-edit-proj="${p.id}">${icon('pencil')}${t('edit')}</button><button class="btn danger ghost" data-del-proj="${p.id}">${icon('trash')}${t('del')}</button>`:'';
 function bindOwnBtns(box){box.querySelectorAll('[data-edit-proj]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();openEditProject(b.dataset.editProj)});
  box.querySelectorAll('[data-del-proj]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();deleteProject(b.dataset.delProj,b)})}
 async function deleteProject(id,btn){
@@ -1469,12 +1474,12 @@ async function openProfile(ownerId,opts={}){
         ${isMe?`<div class="profile-actions"><a class="btn" href="/submit" data-route="/submit">${icon('rocket')}${t('navSubmit')}</a><button class="btn ghost" id="profLogoutBtn">${icon('logout')}${t('logout')}</button></div>`:''}
       </div>
       ${prof.bio?`<p class="profile-bio">${esc(prof.bio)}</p>`:''}
-      <div class="profile-stats">
-        <div class="stat"><b>${mine.length}</b><small>${t('statProjects')}</small></div>
-        <div class="stat"><b>${totalVotes}</b><small>${t('totalVibe')}</small></div>
-        <div class="stat"><b>${weeklyMine.length?icon('trophy')+weeklyMine.length:'—'}</b><small>${t('weeklyIn')}</small></div>
+      <div class="profile-meta"><div class="profile-stats">
+        <span class="pstat"><b>${mine.length}</b><small>${t('statProjects')}</small></span>
+        <span class="pstat"><b>${totalVotes}</b><small>${t('totalVibe')}</small></span>
+        <span class="pstat"><b>${weeklyMine.length?icon('trophy')+weeklyMine.length:'—'}</b><small>${t('weeklyIn')}</small></span>
       </div>
-      ${socLinks?`<div class="socials">${socLinks}</div>`:''}
+      ${socLinks?`<div class="socials">${socLinks}</div>`:''}</div>
     </div>
     ${isMe?`<div class="profile-tabs" role="tablist">
       <button class="profile-tab ${tab==='projects'?'on':''}" data-prof-tab="projects" role="tab">${icon('grid')}${t('myProjects')}</button>
@@ -1490,7 +1495,7 @@ async function openProfile(ownerId,opts={}){
     if(name==='edit'&&isMe){panel.innerHTML=`<div class="profile-panel"><h3>${icon('pencil')}${t('editProfile')}</h3><div id="editProfBox"></div></div>`;showEditProfile(prof);return}
     if(name==='admin'&&isAdmin){panel.innerHTML=`<div class="profile-panel"><div class="adminbox" id="adminBox"><h3>${icon('shield')}${t('pendingTitle')}</h3><div id="pendingList"></div></div></div>`;loadPending();return}
     panel.innerHTML=`<div class="profile-panel"><h3>${icon('grid')}${isMe?t('myProjects'):t('makerProjects')}</h3>
-      ${mine.length?mine.map(p=>`<div><a class="profile-proj" href="/project/${p.id}" data-proj-link="${p.id}"><img src="${esc(p.shot||prevUrl(p.url,480,300))}" alt="" width="112" height="70" loading="lazy" decoding="async" onerror="this.remove()"><span class="pp-main"><b>${esc(p.name)}</b><small>${esc(catLabel(p.cat))} · ${esc(p.desc)}</small></span><span class="pv">${icon('heart')}${p.voteCount??0}</span></a>${isMe?ownBtns(p):''}</div>`).join('')
+      ${mine.length?mine.map(p=>`<div class="profile-proj"><img src="${esc(p.shot||prevUrl(p.url,640,400))}" alt="" width="168" height="105" loading="lazy" decoding="async" onerror="this.remove()"><span class="pp-main"><a href="/project/${p.id}" data-proj-link="${p.id}"><b>${esc(p.name)}</b></a><small>${esc(catLabel(p.cat))} · ${esc(p.desc)}</small><span class="pv">${icon('heart')}${p.voteCount??0}</span></span>${isMe?`<span class="pp-actions">${ownBtns(p)}</span>`:''}</div>`).join('')
       :`<div class="profile-empty"><p>${t('noProjects')}</p>${isMe?`<a class="btn" href="/submit" data-route="/submit">${icon('rocket')}${t('navSubmit')}</a>`:''}</div>`}
     </div>`;
     panel.querySelectorAll('[data-proj-link]').forEach(a=>a.onclick=e=>{e.preventDefault();openDetail(a.dataset.projLink)});
@@ -1561,7 +1566,7 @@ function openDetail(id,opts={}){
        <button class="vibe ${myVotes.has(p.id)?'on':''}" id="detVote" style="flex:1">${icon('heart')}Vibe · ${p.voteCount??0}</button>
        <button class="cmtbtn" id="detCmt" style="flex:1">${icon('comment')}${t('comments')} · ${p.cmtCount??0}</button>
      </div>
-     ${ownBtns(p)}
+     ${canEdit(p)?`<div class="own-actions">${ownBtns(p)}</div>`:''}
    </div>`;
   const mk=document.getElementById('detMaker');if(mk)mk.onclick=()=>{closeDetail({silent:true});openProfile(p.owner)};
   document.getElementById('detVote').onclick=e=>toggleVote(p.id,e.currentTarget);
