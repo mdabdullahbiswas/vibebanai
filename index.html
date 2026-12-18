@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vibebanai.vercel.app">
 <meta name="theme-color" content="#07130d">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('vibebanai-theme')||'dark';document.documentElement.lang=localStorage.getItem('vibebanai-lang')||'bn'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307130d'/%3E%3Cpath d='M14 14l18 36L50 14h-9L32 32 23 14z' fill='%232ee59d'/%3E%3Ccircle cx='32' cy='50' r='4' fill='%23f2c94c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,61 +161,79 @@ footer .logo{justify-content:center;margin-bottom:8px;font-size:18px}
 .fact small{color:var(--muted);display:block;font-size:12.5px}.fact b{font-size:15px}
 .det-actions{display:flex;gap:8px;flex-wrap:wrap}
 .det-actions .btn{flex:1;justify-content:center}
+
+/* theme + lang toggles */
+.tgl{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;min-width:38px;height:36px;padding:0 10px;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer;flex:0 0 auto}
+[data-theme=light]{--bg:#f3f8f4;--bg2:#ffffff;--card:#ffffff;--card2:#eef7f0;--line:rgba(6,95,70,.18);--text:#0b2417;--muted:#4c6a58;--green:#07875a;--green2:#0fbf7f;--gold:#b8860b}
+[data-theme=light] body{background:radial-gradient(900px 500px at 85% -10%,rgba(46,229,157,.22),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(242,201,76,.18),transparent 55%),var(--bg)}
+[data-theme=light] header{background:rgba(255,255,255,.86)}
+[data-theme=light] .stat,[data-theme=light] .step,[data-theme=light] .form{background:rgba(255,255,255,.85)}
+[data-theme=light] .card{background:linear-gradient(180deg,#ffffff,var(--card2));box-shadow:0 8px 24px rgba(6,95,70,.08)}
+[data-theme=light] .cmt p,[data-theme=light] .det-body p{color:#234534}
+[data-theme=light] .wrow{background:rgba(255,255,255,.65)}
+[data-theme=light] .msg.ok{color:#065f46}[data-theme=light] .msg.err{color:#9f1239}
+[data-theme=light] .logo .mark{background:linear-gradient(145deg,#e6f6ec,#ffffff)}
+@media(max-width:560px){.logo{font-size:17px}.logo .mark{width:30px;height:30px}.nav{gap:6px}.nav nav{gap:5px}.nav .btn{padding:8px 11px!important;font-size:13.5px}.tgl{min-width:34px;padding:0 7px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
   <a class="logo" href="#"><span class="mark"><svg width="22" height="22" viewBox="0 0 64 64"><path d="M10 12l22 42L54 12H43L32 34 21 12z" fill="#2ee59d"/><circle cx="32" cy="56" r="5" fill="#f2c94c"/></svg></span><span style="color:var(--text)">Vibe<b>Banai</b></span></a>
   <nav>
-    <a href="#projects" class="hide">প্রজেক্ট</a>
-    <a href="#how" class="hide">কীভাবে কাজ করে</a>
-    <span id="authSlot"><button class="btn ghost" id="loginBtn" style="padding:8px 16px">Google দিয়ে লগইন</button></span>
-    <a href="#submit" class="btn" style="padding:8px 16px">প্রজেক্ট জমা দিন</a>
+    <a href="#projects" class="hide" data-i18n="navProjects">প্রজেক্ট</a>
+    <a href="#how" class="hide" data-i18n="navHow">কীভাবে কাজ করে</a>
+    <button class="tgl" id="themeBtn" aria-label="Theme">☀️</button><button class="tgl" id="langBtn">EN</button><span id="authSlot"><button class="btn ghost" id="loginBtn" style="padding:8px 16px">Google দিয়ে লগইন</button></span>
+    <a href="#submit" class="btn" style="padding:8px 16px" data-i18n="navSubmit">প্রজেক্ট জমা দিন</a>
   </nav>
 </div></header>
 
 <main class="wrap">
   <div class="hero">
-    <span class="pill">🇧🇩 বাংলাদেশের Vibe Coder-দের ঘর</span>
-    <h1>AI দিয়ে <span class="g">বানাই</span>,<br>সবাইকে <span class="y">দেখাই</span></h1>
-    <p>বাংলাদেশে AI দিয়ে বানানো ওয়েবসাইট ও অ্যাপ এক জায়গায়। কোন AI দিয়ে, কত দিনে, কত খরচে বানানো — সব জানুন, নিজের কাজও দেখান।</p>
+    <span class="pill" data-i18n="pill">🇧🇩 বাংলাদেশের Vibe Coder-দের ঘর</span>
+    <h1 id="heroTitle">AI দিয়ে <span class="g">বানাই</span>,<br>সবাইকে <span class="y">দেখাই</span></h1>
+    <p data-i18n="heroP">বাংলাদেশে AI দিয়ে বানানো ওয়েবসাইট ও অ্যাপ এক জায়গায়। কোন AI দিয়ে, কত দিনে, কত খরচে বানানো — সব জানুন, নিজের কাজও দেখান।</p>
     <div class="cta">
-      <a class="btn" href="#projects">প্রজেক্ট দেখুন ↓</a>
-      <a class="btn ghost" href="#submit">আমার প্রজেক্ট জমা দেব</a>
+      <a class="btn" href="#projects" data-i18n="seeProjects">প্রজেক্ট দেখুন ↓</a>
+      <a class="btn ghost" href="#submit" data-i18n="submitMine">আমার প্রজেক্ট জমা দেব</a>
     </div>
     <div class="stats">
-      <div class="stat"><b id="statProjects">0</b><small>প্রজেক্ট</small></div>
-      <div class="stat"><b id="statCats">0</b><small>ক্যাটাগরি</small></div>
-      <div class="stat"><b>100%</b><small>বাংলাদেশি নির্মাতা</small></div>
+      <div class="stat"><b id="statProjects">0</b><small data-i18n="statProjects">প্রজেক্ট</small></div>
+      <div class="stat"><b id="statCats">0</b><small data-i18n="statCats">ক্যাটাগরি</small></div>
+      <div class="stat"><b>100%</b><small data-i18n="statBd">বাংলাদেশি নির্মাতা</small></div>
     </div>
   </div>
 
   <section id="weeklySec" style="display:none;padding-bottom:2px"><div class="weekly" id="weeklyBox">
-    <h2>🏆 সাপ্তাহিক সেরা</h2><p class="sub" id="weeklySub">এই সপ্তাহে সবচেয়ে বেশি Vibe পাওয়া প্রজেক্ট</p>
+    <h2 data-i18n="weekly">🏆 সাপ্তাহিক সেরা</h2><p class="sub" id="weeklySub">এই সপ্তাহে সবচেয়ে বেশি Vibe পাওয়া প্রজেক্ট</p>
     <div id="weeklyList"></div>
   </div></section>
 
   <section id="projects">
-    <div class="sec-head"><div><h2>সাম্প্রতিক প্রজেক্ট</h2><p>নির্মাতাদের নিজের বানানো কাজ — সরাসরি লাইভ দেখুন</p></div></div>
-    <div class="search"><input id="q" type="search" placeholder="প্রজেক্ট খুঁজুন… যেমন: শিক্ষা, ট্রেন, নিরাপত্তা"></div>
+    <div class="sec-head"><div><h2 data-i18n="recent">সাম্প্রতিক প্রজেক্ট</h2><p data-i18n="recentSub">নির্মাতাদের নিজের বানানো কাজ — সরাসরি লাইভ দেখুন</p></div></div>
+    <div class="search"><input id="q" type="search" data-i18n-ph="searchPh" placeholder="প্রজেক্ট খুঁজুন… যেমন: শিক্ষা, ট্রেন, নিরাপত্তা"></div>
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
-    <div class="empty" id="empty">এই খোঁজে কোনো প্রজেক্ট পাওয়া যায়নি। অন্য শব্দে খুঁজে দেখুন।</div>
+    <div class="empty" id="empty" data-i18n="empty">এই খোঁজে কোনো প্রজেক্ট পাওয়া যায়নি। অন্য শব্দে খুঁজে দেখুন।</div>
+  </section>
+
+  <section id="found">
+    <div class="sec-head"><div><h2 data-i18n="foundTitle">🌐 অনলাইনে পাওয়া</h2><p data-i18n="foundSub">ইন্টারনেটে প্রকাশ্যে দেখা বাংলাদেশি ভাইব-কোডিং কাজ — নির্মাতারা এখনো এখানে জমা দেননি</p></div></div>
+    <div class="grid" id="foundGrid"></div>
   </section>
 
   <section id="how">
-    <div class="sec-head"><div><h2>কীভাবে কাজ করে</h2><p>তিন ধাপেই আপনার কাজ সবার সামনে</p></div></div>
+    <div class="sec-head"><div><h2 data-i18n="how">কীভাবে কাজ করে</h2><p data-i18n="howSub">তিন ধাপেই আপনার কাজ সবার সামনে</p></div></div>
     <div class="steps">
-      <div class="step"><div class="n">১</div><h3>বানান</h3><p>Claude, ChatGPT, Gemini, Lovable — যেকোনো AI দিয়ে ওয়েবসাইট বা অ্যাপ বানান।</p></div>
-      <div class="step"><div class="n">২</div><h3>জমা দিন</h3><p>লাইভ লিংক, স্ক্রিনশট, কোন AI ব্যবহার করেছেন, কত দিন ও কত খরচ লেগেছে — সব লিখে জমা দিন।</p></div>
-      <div class="step"><div class="n">৩</div><h3>Vibe পান</h3><p>সবাই আপনার কাজ দেখবে, Vibe দেবে, প্রশ্ন করবে। সাপ্তাহিক সেরা প্রজেক্ট পাবে বিশেষ জায়গা ও ব্যাজ।</p></div>
+      <div class="step"><div class="n">১</div><h3 data-i18n="s1t">বানান</h3><p data-i18n="s1p">Claude, ChatGPT, Gemini, Lovable — যেকোনো AI দিয়ে ওয়েবসাইট বা অ্যাপ বানান।</p></div>
+      <div class="step"><div class="n">২</div><h3 data-i18n="s2t">জমা দিন</h3><p data-i18n="s2p">লাইভ লিংক, স্ক্রিনশট, কোন AI ব্যবহার করেছেন, কত দিন ও কত খরচ লেগেছে — সব লিখে জমা দিন।</p></div>
+      <div class="step"><div class="n">৩</div><h3 data-i18n="s3t">Vibe পান</h3><p data-i18n="s3p">সবাই আপনার কাজ দেখবে, Vibe দেবে, প্রশ্ন করবে। সাপ্তাহিক সেরা প্রজেক্ট পাবে বিশেষ জায়গা ও ব্যাজ।</p></div>
     </div>
   </section>
 
   <section id="submit">
     <div class="form">
-      <h2>আপনার প্রজেক্ট জমা দিন</h2>
-      <p class="sub">AI দিয়ে বানানো ওয়েবসাইট বা অ্যাপের তথ্য দিন। যাচাইয়ের পর সবার জন্য প্রকাশ হবে। জমা দিতে Google লগইন লাগবে।</p>
+      <h2 data-i18n="formTitle">আপনার প্রজেক্ট জমা দিন</h2>
+      <p class="sub" data-i18n="formSub">AI দিয়ে বানানো ওয়েবসাইট বা অ্যাপের তথ্য দিন। যাচাইয়ের পর সবার জন্য প্রকাশ হবে। জমা দিতে Google লগইন লাগবে।</p>
       <form id="submitForm">
         <div class="fgrid">
           <div class="field"><label>প্রজেক্টের নাম *</label><input name="name" required maxlength="80" placeholder="যেমন: MyApp"></div>
@@ -235,7 +254,7 @@ footer .logo{justify-content:center;margin-bottom:8px;font-size:18px}
         <button class="btn" type="submit" id="submitBtn" style="margin-top:16px;width:100%;justify-content:center;padding:13px">প্রজেক্ট জমা দিন 🚀</button>
         <div class="msg" id="formMsg"></div>
       </form>
-      <div class="adminbox" id="adminBox"><h3>🛡️ যাচাইয়ের অপেক্ষায়</h3><div id="pendingList"></div></div>
+      <div class="adminbox" id="adminBox"><h3 data-i18n="pendingTitle">🛡️ যাচাইয়ের অপেক্ষায়</h3><div id="pendingList"></div></div>
     </div>
   </section>
 </main>
@@ -243,22 +262,22 @@ footer .logo{justify-content:center;margin-bottom:8px;font-size:18px}
 <div class="modal" id="cmtModal"><div class="sheet">
   <div class="sheet-head"><h3 id="cmtTitle">মন্তব্য</h3><button class="xbtn" id="cmtClose">✕</button></div>
   <div class="cmt-list" id="cmtList"></div>
-  <form class="cmt-form" id="cmtForm"><input id="cmtInput" maxlength="1000" placeholder="মন্তব্য লিখুন…" autocomplete="off"><button class="btn" type="submit" style="padding:10px 17px">পাঠান</button></form>
+  <form class="cmt-form" id="cmtForm"><input id="cmtInput" maxlength="1000" data-i18n-ph="cmtPh" placeholder="মন্তব্য লিখুন…" autocomplete="off"><button class="btn" type="submit" style="padding:10px 17px" data-i18n="send">পাঠান</button></form>
 </div></div>
 
 <div class="modal" id="profModal"><div class="sheet">
-  <div class="sheet-head"><h3>নির্মাতার প্রোফাইল</h3><button class="xbtn" id="profClose">✕</button></div>
+  <div class="sheet-head"><h3 data-i18n="makerProfile">নির্মাতার প্রোফাইল</h3><button class="xbtn" id="profClose">✕</button></div>
   <div id="profContent" style="display:flex;flex-direction:column;min-height:0"></div>
 </div></div>
 
 <div class="modal" id="detModal"><div class="sheet">
-  <div class="sheet-head"><h3>প্রজেক্টের বিস্তারিত</h3><button class="xbtn" id="detClose">✕</button></div>
+  <div class="sheet-head"><h3 data-i18n="detail">প্রজেক্টের বিস্তারিত</h3><button class="xbtn" id="detClose">✕</button></div>
   <div id="detContent" style="display:flex;flex-direction:column;min-height:0"></div>
 </div></div>
 
 <footer><div class="wrap">
   <div class="logo">Vibe<b>Banai</b></div>
-  AI দিয়ে বানাই, সবাইকে দেখাই · বাংলাদেশের Vibe Coder-দের জন্য তৈরি<br><a href="/privacy" style="color:var(--green)">গোপনীয়তা নীতি</a>
+  <span data-i18n="footer">AI দিয়ে বানাই, সবাইকে দেখাই · বাংলাদেশের Vibe Coder-দের জন্য তৈরি</span><br><a href="/privacy" style="color:var(--green)" data-i18n="privacy">গোপনীয়তা নীতি</a>
 </div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -267,6 +286,46 @@ const SUPABASE_URL="https://lqjxluewhrobxotmfkpr.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_D0TaRJASdcmHpC7-ED73AQ_ehL7I_4R";
 const sb=(SUPABASE_URL.startsWith("http")&&window.supabase)?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 let currentUser=null,myProfile=null,dbProjects=[],myVotes=new Set(),cmtProject=null,weeklyTop=[];
+
+let LANG=localStorage.getItem('vibebanai-lang')||'bn';
+const T={
+bn:{navProjects:'প্রজেক্ট',navHow:'কীভাবে কাজ করে',navSubmit:'প্রজেক্ট জমা দিন',pill:'🇧🇩 বাংলাদেশের Vibe Coder-দের ঘর',heroP:'বাংলাদেশে AI দিয়ে বানানো ওয়েবসাইট ও অ্যাপ এক জায়গায়। কোন AI দিয়ে, কত দিনে, কত খরচে বানানো — সব জানুন, নিজের কাজও দেখান।',seeProjects:'প্রজেক্ট দেখুন ↓',submitMine:'আমার প্রজেক্ট জমা দেব',statProjects:'প্রজেক্ট',statCats:'ক্যাটাগরি',statBd:'বাংলাদেশি নির্মাতা',weekly:'🏆 সাপ্তাহিক সেরা',recent:'সাম্প্রতিক প্রজেক্ট',recentSub:'নির্মাতাদের নিজের বানানো কাজ — সরাসরি লাইভ দেখুন',searchPh:'প্রজেক্ট খুঁজুন… যেমন: শিক্ষা, ট্রেন, নিরাপত্তা',empty:'এই খোঁজে কোনো প্রজেক্ট পাওয়া যায়নি। অন্য শব্দে খুঁজে দেখুন।',foundTitle:'🌐 অনলাইনে পাওয়া',foundSub:'ইন্টারনেটে প্রকাশ্যে দেখা বাংলাদেশি ভাইব-কোডিং কাজ — নির্মাতারা এখনো এখানে জমা দেননি',how:'কীভাবে কাজ করে',howSub:'তিন ধাপেই আপনার কাজ সবার সামনে',s1t:'বানান',s1p:'Claude, ChatGPT, Gemini, Lovable — যেকোনো AI দিয়ে ওয়েবসাইট বা অ্যাপ বানান।',s2t:'জমা দিন',s2p:'লাইভ লিংক, স্ক্রিনশট, কোন AI ব্যবহার করেছেন, কত দিন ও কত খরচ লেগেছে — সব লিখে জমা দিন।',s3t:'Vibe পান',s3p:'সবাই আপনার কাজ দেখবে, Vibe দেবে, প্রশ্ন করবে। সাপ্তাহিক সেরা প্রজেক্ট পাবে বিশেষ জায়গা ও ব্যাজ।',formTitle:'আপনার প্রজেক্ট জমা দিন',formSub:'AI দিয়ে বানানো ওয়েবসাইট বা অ্যাপের তথ্য দিন। যাচাইয়ের পর সবার জন্য প্রকাশ হবে। জমা দিতে Google লগইন লাগবে।',makerProfile:'নির্মাতার প্রোফাইল',detail:'প্রজেক্টের বিস্তারিত',cmtPh:'মন্তব্য লিখুন…',send:'পাঠান',footer:'AI দিয়ে বানাই, সবাইকে দেখাই · বাংলাদেশের Vibe Coder-দের জন্য তৈরি',privacy:'গোপনীয়তা নীতি',pendingTitle:'🛡️ যাচাইয়ের অপেক্ষায়',login:'Google দিয়ে লগইন',logout:'লগআউট',myProfile:'আমার প্রোফাইল',live:'লাইভ দেখুন ↗',liveTag:'লাইভ আছে',aiMade:'AI দিয়ে বানানো',all:'সব',foundTag:'অনলাইনে পাওয়া',source:'সূত্র',maker:'নির্মাতা',share:'🔗 শেয়ার',comments:'মন্তব্য',story:'বানানোর গল্প',weeklyBadge:'সাপ্তাহিক সেরা',best:'সেরা',submitBtn:'প্রজেক্ট জমা দিন 🚀'},
+en:{navProjects:'Projects',navHow:'How it works',navSubmit:'Submit project',pill:'🇧🇩 Home of Bangladesh’s Vibe Coders',heroP:'Websites and apps built with AI in Bangladesh, all in one place. See which AI was used, how long it took and what it cost — and show your own work.',seeProjects:'See projects ↓',submitMine:'Submit my project',statProjects:'Projects',statCats:'Categories',statBd:'Bangladeshi makers',weekly:'🏆 Weekly Best',recent:'Recent projects',recentSub:'Work built by the makers themselves — open it live',searchPh:'Search projects… e.g. education, train, security',empty:'No project found for this search. Try another word.',foundTitle:'🌐 Found online',foundSub:'Bangladeshi vibe-coding work seen publicly online — makers have not submitted here yet',how:'How it works',howSub:'Your work in front of everyone in three steps',s1t:'Build',s1p:'Build a website or app with any AI — Claude, ChatGPT, Gemini, Lovable.',s2t:'Submit',s2p:'Submit the live link, screenshot, which AI you used, how many days and how much it cost.',s3t:'Get Vibes',s3p:'Everyone will see your work, give Vibes and ask questions. Weekly best projects get a special spot and badge.',formTitle:'Submit your project',formSub:'Tell us about your AI-built website or app. It will be published after review. Google login is required to submit.',makerProfile:'Maker profile',detail:'Project details',cmtPh:'Write a comment…',send:'Send',footer:'Built with AI, shown to everyone · Made for Bangladesh’s Vibe Coders',privacy:'Privacy policy',pendingTitle:'🛡️ Waiting for review',login:'Login with Google',logout:'Logout',myProfile:'My profile',live:'View live ↗',liveTag:'Live',aiMade:'Built with AI',all:'All',foundTag:'Found online',source:'Source',maker:'Maker',share:'🔗 Share',comments:'Comments',story:'The story',weeklyBadge:'Weekly Best',best:'Best',submitBtn:'Submit project 🚀'}};
+const CAT_EN={'সব':'All','শিক্ষা':'Education','ব্যবসা':'Business','টুলস':'Tools','গেম':'Game','ইসলামিক':'Islamic','স্বাস্থ্য':'Health','ই-কমার্স':'E-commerce','ভ্রমণ':'Travel','নিরাপত্তা':'Security','অন্যান্য':'Other','বেছে নিন':'Choose','Backend নেই':'No backend','সম্পূর্ণ ফ্রি':'Completely free','পেইড':'Paid','নিজের জন্য':'For myself','ব্যবসার জন্য':'For business','সবার ব্যবহারের জন্য':'For everyone','Google Sheet':'Google Sheet'};
+const LABEL_EN={'প্রজেক্টের নাম *':'Project name *','ক্যাটাগরি *':'Category *','এক লাইনে প্রজেক্টটা কী *':'Your project in one line *','লাইভ ওয়েবসাইটের লিংক *':'Live website link *','GitHub লিংক (যদি থাকে)':'GitHub link (if any)','কোন AI ব্যবহার করেছেন?':'Which AI did you use?','কত দিন লেগেছে?':'How many days did it take?','Backend কীভাবে?':'Backend?','খরচ':'Cost','মাসে খরচ (টাকা, পেইড হলে)':'Monthly cost (BDT, if paid)','কার জন্য বানানো?':'Who is it for?','স্ক্রিনশট (ছবি)':'Screenshot (image)','বানানোর গল্প':'The story'};
+const t=k=>(T[LANG]&&T[LANG][k])||T.bn[k]||k;
+const catLabel=c=>LANG==='en'?(CAT_EN[c]||c):c;
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=t(el.dataset.i18nPh));
+  document.getElementById('heroTitle').innerHTML=LANG==='en'?'Built with AI,<br>shown to <span class="y">everyone</span>':'AI দিয়ে <span class="g">বানাই</span>,<br>সবাইকে <span class="y">দেখাই</span>';
+  document.getElementById('langBtn').textContent=LANG==='en'?'বাং':'EN';
+  document.querySelectorAll('#submitForm label').forEach(l=>{const n=l.childNodes[0];if(n&&n.nodeType===3){if(!l.dataset.bn)l.dataset.bn=n.textContent.trim();n.textContent=(LANG==='en'?(LABEL_EN[l.dataset.bn]||l.dataset.bn):l.dataset.bn)+' '}});
+  document.querySelectorAll('#submitForm select option').forEach(o=>{if(!o.dataset.bn){o.dataset.bn=o.textContent;if(!o.hasAttribute('value'))o.value=o.textContent}o.textContent=catLabel(o.dataset.bn)});
+  const sb2=document.getElementById('submitBtn');if(sb2&&!sb2.disabled)sb2.textContent=t('submitBtn');
+  if(typeof renderChips==='function')renderChips();
+  if(typeof render==='function')render();
+  renderFound();
+}
+function applyTheme(){const th=document.documentElement.dataset.theme||'dark';document.getElementById('themeBtn').textContent=th==='dark'?'☀️':'🌙';document.querySelector('meta[name=theme-color]').content=th==='dark'?'#07130d':'#f3f8f4'}
+document.getElementById('themeBtn').onclick=()=>{const th=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=th;localStorage.setItem('vibebanai-theme',th);applyTheme()};
+document.getElementById('langBtn').onclick=()=>{LANG=LANG==='bn'?'en':'bn';localStorage.setItem('vibebanai-lang',LANG);applyLang();refreshAuth()};
+const CURATED=[
+ {name:'MigrantBhai',cat:'টুলস',cls:'c1',short:'MB',url:'https://migrantbhai.com/',maker:'Ahmad Abdullah Bin Wadud',ai:'Claude Code, Lovable',src:'https://aabdullah.pro.bd/work/migrantbhai',bn:'প্রবাসী শ্রমিকদের জন্য ঘর, চাকরি ও উত্তর — ১০ ভাষায়, ৬টি উপসাগরীয় দেশে লাইভ।',en:'Rooms, jobs and answers for migrant workers — live in 10 languages across 6 Gulf countries.'},
+ {name:'CrimeWatch Bangladesh',cat:'নিরাপত্তা',cls:'c4',short:'CW',url:'https://crime-watch-five.vercel.app/',maker:'',ai:'Lovable',src:'https://vibedprojects.com/projects/commons/crime-watch-five',bn:'বাংলাদেশের জন্য রিয়েল-টাইম অপরাধ ট্র্যাকিং ও সতর্কতা।',en:'Real-time crime tracking and alerts for Bangladesh.'},
+ {name:'Times Digital',cat:'টুলস',cls:'c3',short:'TD',url:'https://timesn.vercel.app/',maker:'',ai:'Lovable',src:'https://vibedprojects.com/projects/commons/timesn',bn:'NFC ও QR দিয়ে ডিজিটাল বিজনেস কার্ড তৈরি ও শেয়ার।',en:'Create and share digital business cards with NFC and QR.'},
+ {name:'Sholok',cat:'ব্যবসা',cls:'c2',short:'Sh',url:'https://delivery-area-rate-management.lovable.app/',maker:'',ai:'Lovable',src:'https://vibedprojects.com/projects/commons/delivery-area-rate-management',bn:'বাংলাদেশের ডেলিভারি এলাকা, রেট গ্রুপ ও জোন ব্যবস্থাপনা।',en:'Manage Bangladesh delivery areas, rate groups and zones.'},
+ {name:'Md. Mehadi Hassan — Portfolio',cat:'অন্যান্য',cls:'c1',short:'MH',url:'https://themehadi.localsyncbd.com/',maker:'Md. Mehadi Hassan',ai:'Lovable, Cursor, ChatGPT',src:'https://themehadi.localsyncbd.com/',bn:'ঢাকার ফ্রন্টএন্ড ডেভেলপারের ভাইব-কোডিং পোর্টফোলিও ও পরীক্ষামূলক প্রজেক্ট।',en:'Dhaka frontend developer’s vibe-coding portfolio and experiments.'},
+ {name:'Jehan Ahmed — Vibe-Coded Apps',cat:'ব্যবসা',cls:'c3',short:'JA',url:'https://vibe96.com/b/jehan-ahmed-studio',maker:'Jehan Ahmed',ai:'Claude Code, Codex, Lovable',src:'https://vibe96.com/b/jehan-ahmed-studio',bn:'বাংলাদেশি নির্মাতার ভাইব-কোড করা অ্যাপ — TradeVault, CliniCare, EasyTaskAI।',en:'Vibe-coded apps by a Bangladeshi maker — TradeVault, CliniCare, EasyTaskAI.'}
+];
+function renderFound(){const g=document.getElementById('foundGrid');if(!g)return;
+  g.innerHTML=CURATED.map(p=>`<article class="card"><div class="cover ${p.cls}"><span class="cat">${esc(catLabel(p.cat))}</span><span class="big">${esc(p.short)}</span></div>
+  <div class="body"><h3>${esc(p.name)}</h3><p class="desc">${esc(LANG==='en'?p.en:p.bn)}</p>
+  ${p.maker?`<span class="maker">👤 ${esc(p.maker)}</span>`:''}
+  <div class="meta"><span class="tag">${esc(p.ai)}</span><span class="tag gold">${t('foundTag')}</span></div>
+  <div class="foot"><a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">${t('live')}</a><a class="visit" href="${esc(p.src)}" target="_blank" rel="noopener">${t('source')} ↗</a></div></div></article>`).join('')}
+
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function loadDbProjects(){
   if(!sb)return;
@@ -301,7 +360,7 @@ async function loadWeekly(){
   document.getElementById('weeklySub').textContent=fmt(start)+' – '+fmt(end)+' · এই সপ্তাহে সবচেয়ে বেশি Vibe পাওয়া প্রজেক্ট';
   const medals=['🥇','🥈','🥉'];
   document.getElementById('weeklyList').innerHTML=weeklyTop.map((p,i)=>
-    `<a class="wrow" href="?project=${p.id}" onclick="event.preventDefault();openDetail('${p.id}')"><span class="rank">${medals[i]}</span><b>${esc(p.name)}<small>${esc(p.cat)} · ${esc(p.desc)}</small></b><span class="wv">❤️ ${p.weekVotes}</span></a>`).join('');
+    `<a class="wrow" href="?project=${p.id}" onclick="event.preventDefault();openDetail('${p.id}')"><span class="rank">${medals[i]}</span><b>${esc(p.name)}<small>${esc(catLabel(p.cat))} · ${esc(p.desc)}</small></b><span class="wv">❤️ ${p.weekVotes}</span></a>`).join('');
 }
 async function refreshAuth(){
   const slot=document.getElementById('authSlot');
@@ -311,12 +370,12 @@ async function refreshAuth(){
   render();
   if(user){
     const {data:prof}=await sb.from('profiles').select('*').eq('id',user.id).single();myProfile=prof;
-    slot.innerHTML=`<span class="userchip"><button class="btn ghost" id="myProfBtn" style="padding:8px 13px">${prof?.avatar_url?`<img src="${esc(prof.avatar_url)}" alt="" style="width:22px;height:22px">`:''}আমার প্রোফাইল</button><button class="btn ghost" id="logoutBtn" style="padding:8px 14px">লগআউট</button></span>`;
+    slot.innerHTML=`<span class="userchip"><button class="btn ghost" id="myProfBtn" style="padding:8px 13px">${prof?.avatar_url?`<img src="${esc(prof.avatar_url)}" alt="" style="width:22px;height:22px">`:''}${t('myProfile')}</button><button class="btn ghost" id="logoutBtn" style="padding:8px 14px">${t('logout')}</button></span>`;
     document.getElementById('myProfBtn').onclick=()=>openProfile(user.id);
     document.getElementById('logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
     if(prof?.is_admin)loadPending();
   }else{
-    slot.innerHTML='<button class="btn ghost" id="loginBtn" style="padding:8px 16px">Google দিয়ে লগইন</button>';
+    slot.innerHTML=`<button class="btn ghost" id="loginBtn" style="padding:8px 16px">${t('login')}</button>`;
     document.getElementById('loginBtn').onclick=login;
   }
 }
@@ -387,7 +446,7 @@ async function openProfile(ownerId){
        <div class="stat"><b>${weeklyMine.length?'🏆 '+weeklyMine.length:'—'}</b><small>সাপ্তাহিক সেরায়</small></div>
      </div>
      ${socLinks?`<div class="socials">${socLinks}</div>`:''}
-     <div>${mine.length?mine.map(p=>`<a class="prow" href="${esc(p.url)}" target="_blank" rel="noopener" style="margin-top:8px"><b>${esc(p.name)}<small>${esc(p.cat)} · ${esc(p.desc)}</small></b><span style="color:#ff8fa5;font-weight:700">❤️ ${p.voteCount??0}</span></a>`).join(''):'<p style="color:var(--muted)">এখনো কোনো প্রজেক্ট প্রকাশ হয়নি।</p>'}</div>
+     <div>${mine.length?mine.map(p=>`<a class="prow" href="${esc(p.url)}" target="_blank" rel="noopener" style="margin-top:8px"><b>${esc(p.name)}<small>${esc(catLabel(p.cat))} · ${esc(p.desc)}</small></b><span style="color:#ff8fa5;font-weight:700">❤️ ${p.voteCount??0}</span></a>`).join(''):'<p style="color:var(--muted)">এখনো কোনো প্রজেক্ট প্রকাশ হয়নি।</p>'}</div>
      ${isMe?`<button class="btn ghost" id="editProfBtn" style="justify-content:center">✏️ প্রোফাইল সাজান</button><div id="editProfBox"></div>`:''}
    </div>`;
   if(isMe)document.getElementById('editProfBtn').onclick=()=>showEditProfile(prof);
@@ -427,25 +486,25 @@ function openDetail(id){
     ['Backend',p.backend],
     ['খরচ',p.costType?(p.costType+(p.costMonthly?' · মাসে ৳'+p.costMonthly:'')):null],
     ['কার জন্য',p.audience],
-    ['ক্যাটাগরি',p.cat],
+    ['ক্যাটাগরি',catLabel(p.cat)],
     ['প্রকাশ',p.created?new Date(p.created).toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}):null]
   ].filter(([,v])=>v);
   box.innerHTML=`
    <div class="det-cover ${p.cls}">${p.shot?`<img src="${esc(p.shot)}" alt="">`:`<span class="big">${esc(p.short)}</span>`}
-     ${weeklyTop.some(w=>w.id===p.id)?`<span class="badge">🏆 সাপ্তাহিক সেরা ${weeklyTop.findIndex(w=>w.id===p.id)+1}</span>`:''}</div>
+     ${weeklyTop.some(w=>w.id===p.id)?`<span class="badge">🏆 ${t('weeklyBadge')} ${weeklyTop.findIndex(w=>w.id===p.id)+1}</span>`:''}</div>
    <div class="det-body">
      <div><h3>${esc(p.name)}</h3><p style="color:var(--muted)">${esc(p.desc)}</p></div>
      ${p.maker?`<button class="maker" id="detMaker">${p.maker.avatar_url?`<img src="${esc(p.maker.avatar_url)}" alt="">`:`<span class="ava">${esc((p.maker.name||'ন').slice(0,1))}</span>`}${esc(p.maker.name||'নির্মাতা')}${p.maker.district?' · '+esc(p.maker.district):''}</button>`:''}
-     ${p.story?`<div><b>বানানোর গল্প</b><p style="color:#dcefe4;white-space:pre-line">${esc(p.story)}</p></div>`:''}
+     ${p.story?`<div><b>${t('story')}</b><p style="color:#dcefe4;white-space:pre-line">${esc(p.story)}</p></div>`:''}
      <div class="facts">${facts.map(([k,v])=>`<div class="fact"><small>${k}</small><b>${esc(v)}</b></div>`).join('')}</div>
      <div class="det-actions">
-       <a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">লাইভ দেখুন ↗</a>
+       <a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">${t('live')}</a>
        ${p.github?`<a class="btn ghost" href="${esc(p.github)}" target="_blank" rel="noopener">GitHub ↗</a>`:''}
-       <button class="btn ghost" id="detShare">🔗 শেয়ার</button>
+       <button class="btn ghost" id="detShare">${t('share')}</button>
      </div>
      <div class="det-actions">
        <button class="vibe ${myVotes.has(p.id)?'on':''}" id="detVote" style="flex:1">${myVotes.has(p.id)?'❤️':'🤍'} Vibe · ${p.voteCount??0}</button>
-       <button class="cmtbtn" id="detCmt" style="flex:1">💬 মন্তব্য · ${p.cmtCount??0}</button>
+       <button class="cmtbtn" id="detCmt" style="flex:1">💬 ${t('comments')} · ${p.cmtCount??0}</button>
      </div>
    </div>`;
   const mk=document.getElementById('detMaker');if(mk)mk.onclick=()=>{closeDetail();openProfile(p.owner)};
@@ -509,7 +568,7 @@ document.getElementById('submitForm').addEventListener('submit',async e=>{
     show('✅ ধন্যবাদ! আপনার প্রজেক্ট জমা হয়েছে। যাচাই শেষে সবার জন্য প্রকাশ হবে।',true);
   }catch(err){
     show('জমা হয়নি: '+(err.message||err)+' — আবার চেষ্টা করুন। একই লিংক আগে জমা হয়ে থাকলে দ্বিতীয়বার জমা হবে না।',false);
-  }finally{btn.disabled=false;btn.textContent='প্রজেক্ট জমা দিন 🚀'}
+  }finally{btn.disabled=false;btn.textContent=t('submitBtn')}
 });
 if(sb){sb.auth.onAuthStateChange(()=>refreshAuth());refreshAuth();loadDbProjects()}
 const AI_TOOLS=["Claude","ChatGPT","Gemini","Lovable","Cursor","Antigravity","v0","Bolt","Replit","অন্যান্য"];
@@ -528,16 +587,16 @@ const vibes=JSON.parse(localStorage.getItem('vibebanai-vibes')||'{}');
 function allProjects(){const urls=new Set(dbProjects.map(p=>p.url.toLowerCase()));return [...dbProjects,...PROJECTS.filter(p=>!urls.has(p.url.toLowerCase()))]}
 function updateStats(){const all=allProjects();document.getElementById('statProjects').textContent=all.length;document.getElementById('statCats').textContent=new Set(all.map(p=>p.cat)).size} updateStats();
 
-cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===activeCat?' on':'');b.textContent=c;b.onclick=()=>{activeCat=c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.textContent===c));render()};chipsEl.appendChild(b)});
+function renderChips(){chipsEl.innerHTML='';cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===activeCat?' on':'');b.textContent=catLabel(c);b.onclick=()=>{activeCat=c;renderChips();render()};chipsEl.appendChild(b)})} renderChips();
 function render(){
   const term=q.value.trim().toLowerCase();
   const list=allProjects().filter(p=>(activeCat==="সব"||p.cat===activeCat)&&(!term||(p.name+' '+p.cat+' '+p.desc).toLowerCase().includes(term)));
   grid.innerHTML=list.map(p=>`<article class="card">
-    <div class="cover ${p.cls}" ${p.id?`data-detail="${p.id}"`:''}>${p.shot?`<img class="shot" src="${esc(p.shot)}" alt="" loading="lazy">`:''}<span class="cat">${esc(p.cat)}</span>${weeklyTop.some(w=>w.id===p.id)?`<span class="badge">🏆 সেরা ${weeklyTop.findIndex(w=>w.id===p.id)+1}</span>`:''}${p.shot?'':`<span class="big">${esc(p.short)}</span>`}</div>
+    <div class="cover ${p.cls}" ${p.id?`data-detail="${p.id}"`:''}>${p.shot?`<img class="shot" src="${esc(p.shot)}" alt="" loading="lazy">`:''}<span class="cat">${esc(catLabel(p.cat))}</span>${weeklyTop.some(w=>w.id===p.id)?`<span class="badge">🏆 ${t('best')} ${weeklyTop.findIndex(w=>w.id===p.id)+1}</span>`:''}${p.shot?'':`<span class="big">${esc(p.short)}</span>`}</div>
     <div class="body"><h3 ${p.id?`data-detail="${p.id}"`:''}>${esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p>
     ${p.maker?`<button class="maker" data-maker="${p.owner}">${p.maker.avatar_url?`<img src="${esc(p.maker.avatar_url)}" alt="">`:`<span class="ava">${esc((p.maker.name||'ন').slice(0,1))}</span>`}${esc(p.maker.name||'নির্মাতা')}${p.maker.district?' · '+esc(p.maker.district):''}</button>`:''}
-    <div class="meta"><span class="tag">${p.ai&&p.ai.length?esc(p.ai.join(', ')):'AI দিয়ে বানানো'}</span><span class="tag gold">লাইভ আছে</span></div>
-    <div class="foot"><a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">লাইভ দেখুন ↗</a>
+    <div class="meta"><span class="tag">${p.ai&&p.ai.length?esc(p.ai.join(', ')):t('aiMade')}</span><span class="tag gold">${t('liveTag')}</span></div>
+    <div class="foot"><a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">${t('live')}</a>
     ${p.id?`<button class="vibe ${myVotes.has(p.id)?'on':''}" data-vote="${p.id}">${myVotes.has(p.id)?'❤️':'🤍'} ${p.voteCount??0}</button><button class="cmtbtn" data-cmt="${p.id}" data-name="${esc(p.name)}">💬 ${p.cmtCount??0}</button>`:`<button class="vibe ${vibes[p.name]?'on':''}" data-name="${esc(p.name)}">${vibes[p.name]?'❤️':'🤍'} Vibe</button>`}</div></div></article>`).join('');
   empty.style.display=list.length?'none':'block';
   grid.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>toggleVote(b.dataset.vote,b));
@@ -546,7 +605,7 @@ function render(){
   grid.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>openDetail(b.dataset.detail));
   grid.querySelectorAll('.vibe[data-name]').forEach(b=>b.onclick=()=>{const n=b.dataset.name;vibes[n]=!vibes[n];localStorage.setItem('vibebanai-vibes',JSON.stringify(vibes));render()});
 }
-q.addEventListener('input',render);render();
+q.addEventListener('input',render);applyTheme();applyLang();
 </script>
 </body>
 </html>
