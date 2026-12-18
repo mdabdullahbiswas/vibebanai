@@ -574,6 +574,7 @@ footer .wrap{position:relative;z-index:1}
 .ai-other input:focus{border-color:var(--green);box-shadow:var(--ring)}
 @media(max-width:560px){.checks label.ai-chip{padding:9px 15px;font-size:14px}.ai-other input{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.checks label.ai-chip,.ai-tick,.ai-other{transition:none}}
+.cat-tag{background:rgba(46,229,157,.16);font-weight:700}.best-tag{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#f2c94c,#e8a91c);color:#3a2a00;border-color:transparent;font-weight:800}.best-tag .ic{width:14px;height:14px}
 </style>
 </head>
 <body>
@@ -919,10 +920,10 @@ const CURATED=[
  {name:'DCU Get Together',cat:'শিক্ষা',cls:'c4',short:'DG',url:'https://dcu-get-together.onrender.com/',maker:'',ai:'',src:'https://dcu-get-together.onrender.com/',bn:'DCU গেট-টুগেদার।',en:'DCU get-together.'}
 ];
 function renderFound(){const g=document.getElementById('foundGrid');if(!g)return;
-  g.innerHTML=CURATED.map((p,i)=>`<article class="card"><div class="cover ${p.cls}">${browserFrame(p.url,coverImg(p.url)+`<span class="cat">${esc(catLabel(p.cat))}</span><span class="big">${esc(p.short)}</span>`)}</div>
+  g.innerHTML=CURATED.map((p,i)=>`<article class="card"><div class="cover ${p.cls}">${browserFrame(p.url,coverImg(p.url)+`<span class="big">${esc(p.short)}</span>`)}</div>
   <div class="body"><h3>${esc(p.name)}</h3><p class="desc">${esc(LANG==='en'?p.en:p.bn)}</p>
   ${p.maker?`<span class="maker">${icon('user')}${esc(p.maker)}</span>`:''}
-  ${p.ai?`<div class="meta"><span class="tag">${esc(p.ai)}</span></div>`:''}
+  <div class="meta"><span class="tag cat-tag">${esc(catLabel(p.cat))}</span>${p.ai?`<span class="tag">${esc(p.ai)}</span>`:''}</div>
   <div class="foot"><a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">${t('live')}${icon('arrowUR')}</a><a class="visit" href="${esc(p.src)}" target="_blank" rel="noopener">${t('source')}${icon('external')}</a><button class="prevbtn" data-found="${i}">${icon('eye')}${t('seePreview')}</button></div>
   <div class="found-gal" id="foundGal${i}" hidden></div></div></article>`).join('');
   g.querySelectorAll('[data-found]').forEach(b=>b.onclick=()=>{const box=document.getElementById('foundGal'+b.dataset.found);const open=box.hidden;box.hidden=!open;if(open&&!box.innerHTML)box.innerHTML=gallery(CURATED[+b.dataset.found].url);b.innerHTML=icon(open?'chevUp':'eye')+(open?t('hidePreview'):t('seePreview'))})}
@@ -1371,10 +1372,10 @@ function render(){
   const term=q.value.trim().toLowerCase();
   const list=allProjects().filter(p=>(activeCat==="সব"||p.cat===activeCat)&&(!term||(p.name+' '+p.cat+' '+p.desc).toLowerCase().includes(term)));
   grid.innerHTML=list.map((p,i)=>`<article class="card">
-    <div class="cover ${p.cls}" ${p.id?`data-detail="${p.id}"`:''}>${browserFrame(p.url,coverImg(p.url,p.shot,i===0)+`<span class="cat">${esc(catLabel(p.cat))}</span>${weeklyTop.some(w=>w.id===p.id)?`<span class="badge">${icon('trophy')}${t('best')} ${weeklyTop.findIndex(w=>w.id===p.id)+1}</span>`:''}<span class="big">${esc(p.short)}</span>`)}</div>
+    <div class="cover ${p.cls}" ${p.id?`data-detail="${p.id}"`:''}>${browserFrame(p.url,coverImg(p.url,p.shot,i===0)+`<span class="big">${esc(p.short)}</span>`)}</div>
     <div class="body"><h3>${p.id?`<a href="/project/${p.id}" data-proj-link="${p.id}">${esc(p.name)}</a>`:esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p>
     ${p.maker?`<button class="maker" data-maker="${p.owner}">${p.maker.avatar_url?`<img src="${esc(p.maker.avatar_url)}" alt="" width="22" height="22" loading="lazy" decoding="async">`:`<span class="ava">${esc((p.maker.name||'ন').slice(0,1))}</span>`}${esc(p.maker.name||'নির্মাতা')}${p.maker.district?' · '+esc(p.maker.district):''}</button>`:''}
-    <div class="meta"><span class="tag">${p.ai&&p.ai.length?esc(p.ai.join(', ')):t('aiMade')}</span><span class="tag gold">${t('liveTag')}</span></div>
+    <div class="meta"><span class="tag cat-tag">${esc(catLabel(p.cat))}</span>${weeklyTop.some(w=>w.id===p.id)?`<span class="tag gold best-tag">${icon('trophy')}${t('best')} ${weeklyTop.findIndex(w=>w.id===p.id)+1}</span>`:''}<span class="tag">${p.ai&&p.ai.length?esc(p.ai.join(', ')):t('aiMade')}</span><span class="tag gold">${t('liveTag')}</span></div>
     <div class="foot"><a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">${t('live')}${icon('arrowUR')}</a>
     ${p.id?`<button class="vibe ${myVotes.has(p.id)?'on':''}" data-vote="${p.id}" aria-label="Vibe">${icon('heart')}${p.voteCount??0}</button><button class="cmtbtn" data-cmt="${p.id}" data-name="${esc(p.name)}" aria-label="${t('comments')}">${icon('comment')}${p.cmtCount??0}</button>`:`<button class="vibe ${vibes[p.name]?'on':''}" data-name="${esc(p.name)}">${icon('heart')}Vibe</button>`}</div></div></article>`).join('');
   empty.style.display=list.length?'none':'block';
