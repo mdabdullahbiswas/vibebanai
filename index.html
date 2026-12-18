@@ -826,13 +826,25 @@ const CURATED=[
  {name:'Byapari AI',cat:'ব্যবসা',cls:'c2',short:'BA',url:'https://byapari-ai.vercel.app',maker:'Team Nexion',ai:'Claude Code',src:'https://vibedprojects.com/projects/commons/byapari-ai',bn:'AI অ্যাপ।',en:'AI app.'},
  {name:'AS Ayman',cat:'অন্যান্য',cls:'c3',short:'AA',url:'https://asayman.vercel.app',maker:'Ayman',ai:'Jules',src:'https://vibedprojects.com/projects/commons/asayman',bn:'ভাইব-কোড করা সাইট।',en:'Vibe-coded site.'},
  {name:'CuraX',cat:'অন্যান্য',cls:'c4',short:'CX',url:'https://cura-x-pitch.vercel.app',maker:'Team Rustacean',ai:'Cursor',src:'https://vibedprojects.com/projects/commons/cura-x-pitch',bn:'পিচ প্রেজেন্টেশন।',en:'Pitch presentation.'},
- {name:'Khata',cat:'ব্যবসা',cls:'c1',short:'Kh',url:'https://production-analytics-dashboard-ui.vercel.app',maker:'',ai:'Claude Code',src:'https://vibedprojects.com/projects/commons/production-analytics-dashboard-ui',bn:'প্রোডাকশন অ্যানালিটিক্স ড্যাশবোর্ড।',en:'Production analytics dashboard.'}
+ {name:'Khata',cat:'ব্যবসা',cls:'c1',short:'Kh',url:'https://production-analytics-dashboard-ui.vercel.app',maker:'',ai:'Claude Code',src:'https://vibedprojects.com/projects/commons/production-analytics-dashboard-ui',bn:'প্রোডাকশন অ্যানালিটিক্স ড্যাশবোর্ড।',en:'Production analytics dashboard.'},
+ {name:'SheikMart',cat:'ই-কমার্স',cls:'c2',short:'SM',url:'https://sheikmart.cu.ma/',maker:'DharaDev',ai:'',src:'https://dharadev.cu.ma/',bn:'গ্যাজেট দোকান।',en:'Gadget store.'},
+ {name:'Probal Dwip Resort',cat:'অন্যান্য',cls:'c3',short:'PD',url:'https://hotel-mongibello.vercel.app/',maker:'DharaDev',ai:'',src:'https://dharadev.cu.ma/',bn:'রিসোর্ট সাইট।',en:'Resort site.'},
+ {name:'Mango Juice Bar',cat:'ই-কমার্স',cls:'c4',short:'MJ',url:'https://mango-sunrise-froth-amber.vercel.app/',maker:'DharaDev',ai:'',src:'https://dharadev.cu.ma/',bn:'আমের জুস বার।',en:'Mango juice bar.'},
+ {name:'MobiZone',cat:'ই-কমার্স',cls:'c1',short:'MZ',url:'https://mobizone-2bd.vercel.app',maker:'DharaDev',ai:'',src:'https://dharadev.cu.ma/',bn:'ফোন দোকান।',en:'Phone store.'},
+ {name:'Ember Wok',cat:'অন্যান্য',cls:'c2',short:'EW',url:'https://mdabdullahbiswas.github.io/ember-wok/',maker:'DharaDev',ai:'',src:'https://dharadev.cu.ma/',bn:'রেস্তোরাঁ অভিজ্ঞতা।',en:'Restaurant experience.'},
+ {name:'Chattogram High School',cat:'শিক্ষা',cls:'c3',short:'CH',url:'http://ctgschool.cu.ma/',maker:'DharaDev',ai:'',src:'https://dharadev.cu.ma/',bn:'স্কুল ওয়েবসাইট।',en:'School website.'},
+ {name:'MPL',cat:'অন্যান্য',cls:'c4',short:'MP',url:'https://mplbd.vercel.app/',maker:'DharaDev',ai:'',src:'https://dharadev.cu.ma/',bn:'ক্রিকেট লিগ।',en:'Cricket league.'},
+ {name:'ProApp',cat:'ব্যবসা',cls:'c1',short:'PA',url:'https://proappgmt.vercel.app/',maker:'DharaDev',ai:'',src:'https://dharadev.cu.ma/',bn:'গার্মেন্টস ব্যবস্থাপনা।',en:'Garment management.'},
+ {name:'Chattogram Tour 2026',cat:'অন্যান্য',cls:'c2',short:'CT',url:'https://chattogram-tour-2026.netlify.app/',maker:'DharaDev',ai:'',src:'https://dharadev.cu.ma/',bn:'ভ্রমণ গাইড।',en:'Travel guide.'},
+ {name:'Baitul Aman Jame Mosque',cat:'ইসলামিক',cls:'c3',short:'BA',url:'https://mosque-blue.vercel.app',maker:'DharaDev',ai:'',src:'https://dharadev.cu.ma/',bn:'মসজিদ ওয়েবসাইট।',en:'Mosque website.'},
+ {name:'Unseen Bangladesh',cat:'অন্যান্য',cls:'c4',short:'UB',url:'https://unseenbangladesh.com/',maker:'',ai:'',src:'https://unseenbangladesh.com/',bn:'বাংলাদেশ ভ্রমণ গাইড।',en:'Bangladesh travel guide.'},
+ {name:'Baper Rasta',cat:'গেম',cls:'c1',short:'BR',url:'https://baperrasta.com/',maker:'',ai:'',src:'https://baperrasta.com/',bn:'ব্রাউজার গেম।',en:'Browser game.'}
 ];
 function renderFound(){const g=document.getElementById('foundGrid');if(!g)return;
   g.innerHTML=CURATED.map((p,i)=>`<article class="card"><div class="cover ${p.cls}">${coverImg(p.url)}<span class="cat">${esc(catLabel(p.cat))}</span><span class="big">${esc(p.short)}</span></div>
   <div class="body"><h3>${esc(p.name)}</h3><p class="desc">${esc(LANG==='en'?p.en:p.bn)}</p>
   ${p.maker?`<span class="maker">${icon('user')}${esc(p.maker)}</span>`:''}
-  <div class="meta"><span class="tag">${esc(p.ai)}</span></div>
+  ${p.ai?`<div class="meta"><span class="tag">${esc(p.ai)}</span></div>`:''}
   <div class="foot"><a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">${t('live')}${icon('arrowUR')}</a><a class="visit" href="${esc(p.src)}" target="_blank" rel="noopener">${t('source')}${icon('external')}</a></div>
   <button class="prevbtn" data-found="${i}">${icon('eye')}${t('seePreview')}</button><div class="found-gal" id="foundGal${i}" hidden></div></div></article>`).join('');
   g.querySelectorAll('[data-found]').forEach(b=>b.onclick=()=>{const box=document.getElementById('foundGal'+b.dataset.found);const open=box.hidden;box.hidden=!open;if(open&&!box.innerHTML)box.innerHTML=gallery(CURATED[+b.dataset.found].url);b.innerHTML=icon(open?'chevUp':'eye')+(open?t('hidePreview'):t('seePreview'))})}
