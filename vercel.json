@@ -5,27 +5,27 @@
   "rewrites": [
     {
       "source": "/projects",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/found",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/how",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/submit",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/project/:id",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/maker/:id",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ],
   "headers": [
