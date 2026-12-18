@@ -272,7 +272,7 @@ async function loadComments(){
   list.innerHTML=(data&&data.length)?data.map(c=>{const nm=c.profiles?.name||'নির্মাতা';const mine=currentUser&&(c.user_id===currentUser.id||myProfile?.is_admin);
     return `<div class="cmt">${c.profiles?.avatar_url?`<img src="${esc(c.profiles.avatar_url)}" alt="">`:`<span class="ava">${esc(nm.slice(0,1))}</span>`}<div><b>${esc(nm)}</b><small>${new Date(c.created_at).toLocaleDateString('bn-BD')}</small><p>${esc(c.body)}</p>${mine?`<button class="del" data-del="${c.id}">মুছুন</button>`:''}</div></div>`}).join('')
     :'<p style="color:var(--muted)">এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্যটা আপনিই করুন!</p>';
-  list.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('মন্তব্যটা মুছে ফেলবেন?'))return;await sb.from('comments').delete().eq('id',b.dataset.del);await loadComments();render()});
+  list.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='নিশ্চিত মুছুন?';setTimeout(()=>{b.dataset.armed='';b.textContent='মুছুন'},3000);return}await sb.from('comments').delete().eq('id',b.dataset.del);await loadComments();render()});
   list.scrollTop=list.scrollHeight;
 }
 document.getElementById('cmtClose').onclick=closeComments;
