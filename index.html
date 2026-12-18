@@ -844,6 +844,7 @@ footer{border-top:1px solid var(--line)}
 @media(max-width:380px){.hero h1{font-size:31px}.logo{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.ai-track{animation:none}.reveal{opacity:1;transform:none}}
 
+@media(min-width:761px){.hero h1{white-space:nowrap;font-size:clamp(44px,5.2vw,68px)}.hbr{display:none}}
 </style>
 </head>
 <body>
@@ -862,7 +863,7 @@ footer{border-top:1px solid var(--line)}
   <div class="hero">
     <span class="hero-badge"><i></i><span data-i18n="pill">বাংলাদেশের Vibe Coder-দের জন্য</span></span>
 
-    <h1 id="heroTitle">AI দিয়ে <span class="g">বানাই</span>,<br>সবাইকে <span class="y">দেখাই</span></h1>
+    <h1 id="heroTitle">AI দিয়ে <span class="g">বানাই</span>, <br class="hbr">সবাইকে <span class="y">দেখাই</span></h1>
     <p data-i18n="heroP">বাংলাদেশে AI দিয়ে বানানো ওয়েবসাইট ও অ্যাপ।</p>
     <div class="cta">
       <a class="btn" href="/projects" data-route="/projects" data-i18n="seeProjects" data-ic="arrowDown">প্রজেক্ট দেখুন</a>
@@ -1062,7 +1063,7 @@ function applyLang(){
   document.documentElement.lang=LANG;
   document.querySelectorAll('[data-i18n]').forEach(el=>{const txt=t(el.dataset.i18n);el.innerHTML=el.dataset.ic?icon(el.dataset.ic)+'<span>'+txt+'</span>':txt});
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=t(el.dataset.i18nPh));
-  document.getElementById('heroTitle').innerHTML=LANG==='en'?'Built with AI,<br>shown to <span class="y">everyone</span>':'AI দিয়ে <span class="g">বানাই</span>,<br>সবাইকে <span class="y">দেখাই</span>';
+  document.getElementById('heroTitle').innerHTML=LANG==='en'?'Built with AI,<br>shown to <span class="y">everyone</span>':'AI দিয়ে <span class="g">বানাই</span>, <br class="hbr">সবাইকে <span class="y">দেখাই</span>';
   document.getElementById('langBtn').textContent=LANG==='en'?'বাং':'EN';
   document.querySelectorAll('#submitForm label').forEach(l=>{const n=l.childNodes[0];if(n&&n.nodeType===3){if(!l.dataset.bn)l.dataset.bn=n.textContent.trim();n.textContent=(LANG==='en'?(LABEL_EN[l.dataset.bn]||l.dataset.bn):l.dataset.bn)+' '}});
   document.querySelectorAll('#submitForm select option').forEach(o=>{if(!o.dataset.bn){o.dataset.bn=o.textContent;if(!o.hasAttribute('value'))o.value=o.textContent}o.textContent=catLabel(o.dataset.bn)});
