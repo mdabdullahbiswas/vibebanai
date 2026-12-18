@@ -156,11 +156,6 @@ img{max-width:100%}body{overflow-x:clip}
 .maker{display:flex;align-items:center;gap:7px;background:none;border:0;color:var(--muted);font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;padding:0;text-align:left}
 .maker img,.maker .ava{width:22px;height:22px;border-radius:50%}
 .maker .ava{background:rgba(46,229,157,.15);display:grid;place-items:center;color:var(--green);font-size:12px}
-.prof-head{display:flex;gap:13px;align-items:center;padding:16px 17px;border-bottom:1px solid var(--line)}
-.prof-head img,.prof-head .ava{width:58px;height:58px;border-radius:50%;border:2px solid var(--green)}
-.prof-head .ava{background:rgba(46,229,157,.15);display:grid;place-items:center;color:var(--green);font-size:24px;font-weight:800}
-.prof-head h3{font-size:19px;line-height:1.3}.prof-head small{color:var(--muted)}
-.prof-body{overflow-y:auto;padding:14px 17px;display:flex;flex-direction:column;gap:12px}
 .prof-stats{display:flex;gap:9px}.prof-stats .stat{flex:1;text-align:center;padding:8px}
 .socials{display:flex;gap:8px;flex-wrap:wrap}
 .socials a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--green)}
@@ -259,7 +254,7 @@ section{padding:20px 0}
 .sheet{max-width:100%;max-height:92dvh;border-radius:22px 22px 0 0;border-bottom:0}
 .sheet-head{padding:13px 15px}
 .sheet-head h3{font-size:16px;min-width:0;overflow-wrap:break-word}
-.det-body,.prof-body{padding:14px 15px}
+.det-body{padding:14px 15px}
 .det-body h3{font-size:21px;overflow-wrap:break-word}
 .gal{gap:9px;margin:0 -15px;padding:2px 15px 8px}
 .gal figure{flex-basis:82%}
@@ -276,9 +271,6 @@ section{padding:20px 0}
 .cmt-form{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
 .cmt-form input{font-size:16px;padding:10px 14px}
 .cmt-form .btn{padding:10px 15px!important;flex:0 0 auto}
-.prof-head{padding:14px 15px;gap:11px}
-.prof-head img,.prof-head .ava{width:50px;height:50px;flex:0 0 auto}
-.prof-head h3{font-size:17.5px;overflow-wrap:break-word}
 .prof-stats{gap:7px}.prof-stats .stat{padding:8px 4px}
 .prow{padding:10px 12px}
 .editform input,.editform textarea{font-size:16px}
@@ -414,8 +406,6 @@ body,header,.card,.stat,.step,.form,.weekly,.banner,.sheet,.chip,.tgl,.field inp
 .step .n .num{position:absolute;top:-7px;right:-7px;width:19px;height:19px;border-radius:50%;background:var(--gold);color:#241a02;font-size:11.5px;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg)}
 .empty .empty-ic{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;border:1px solid var(--line);background:rgba(46,229,157,.07);display:grid;place-items:center;color:var(--muted)}
 .empty .empty-ic .ic{width:26px;height:26px;vertical-align:0}
-.prof-head h3 .ic{width:17px;height:17px;color:var(--gold)}
-.prof-head small .ic{width:14px;height:14px;color:var(--green)}
 .prof-stats .stat b{display:flex;align-items:center;justify-content:center;gap:5px}
 .prof-stats .stat b .ic{width:17px;height:17px;color:var(--gold)}
 .prow .pv{display:inline-flex;align-items:center;gap:5px;color:#ff8fa5;font-weight:700;white-space:nowrap}
@@ -848,6 +838,52 @@ footer{border-top:1px solid var(--line)}
 .hero{padding-top:72px!important;padding-bottom:64px!important}.hero-badge{margin-bottom:28px!important}.hero h1{margin-bottom:40px!important}.ai-marquee{margin-top:0!important;margin-bottom:40px!important}.ai-track span{border-color:rgba(15,23,42,.07)!important;box-shadow:0 1px 2px rgba(15,23,42,.04)!important}.stats{gap:18px!important}.stat{border:1px solid rgba(15,23,42,.07)!important;box-shadow:0 1px 3px rgba(15,23,42,.05)!important;padding:26px 16px!important}#weeklySec{margin-top:56px!important}.weekly{border-color:rgba(217,119,6,.28)!important;padding:30px!important;box-shadow:0 1px 3px rgba(15,23,42,.05)!important}section{scroll-margin-top:84px}@media(max-width:560px){.hero{padding-top:48px!important;padding-bottom:44px!important}.hero h1{margin-bottom:30px!important}.ai-marquee{margin-bottom:30px!important}#weeklySec{margin-top:40px!important}.weekly{padding:22px!important}}
 .wrow{cursor:pointer;padding:16px 18px!important}.wrow b{font-size:18px}.wrow .wv{color:var(--muted)}.wrow:hover{transform:translateY(-1px)}
 .gal{flex:none!important;min-height:0}.gal figure{flex:0 0 86%!important}.gal figure.mob{flex-basis:48%!important}.gal img{height:240px!important;width:100%!important}.gal figure.mob img{height:280px!important}.sheet-body>*{flex-shrink:0}
+
+/* profile page */
+body.profile-view .hero,body.profile-view #weeklySec,body.profile-view #projects,body.profile-view #found,body.profile-view #how,body.profile-view #submit{display:none!important}
+#profilePage{display:none}body.profile-view #profilePage{display:block}
+.profile-shell{max-width:980px;margin:26px auto 8px}
+.profile-cover{height:158px;border-radius:26px;position:relative;overflow:hidden;background:linear-gradient(120deg,#065f46,#0fbf7f 55%,#d97706 130%);border:1px solid var(--line)}
+.profile-cover::before,.profile-cover::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.16)}
+.profile-cover::before{width:340px;height:340px;right:-90px;top:-190px}
+.profile-cover::after{width:200px;height:200px;left:8%;bottom:-150px;background:rgba(255,255,255,.10)}
+.profile-card{background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:0 26px 24px;margin:-52px 18px 0;position:relative;box-shadow:0 18px 44px rgba(0,0,0,.14)}
+.profile-top{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.profile-ava{width:108px;height:108px;border-radius:50%;border:5px solid var(--bg2);margin-top:-54px;object-fit:cover;background:var(--card2);flex:0 0 auto}
+.profile-ava-fallback{display:grid;place-items:center;color:var(--green);font-size:42px;font-weight:800}
+.profile-id{flex:1;min-width:200px;padding-top:14px}
+.profile-id h2{font-family:'Noto Serif Bengali',serif;font-size:30px;line-height:1.25;display:flex;align-items:center;gap:8px;flex-wrap:wrap;overflow-wrap:break-word}
+.profile-id h2 .ic{width:20px;height:20px;color:var(--gold)}
+.profile-district{color:var(--muted);display:flex;align-items:center;gap:5px;font-weight:600}
+.profile-district .ic{width:15px;height:15px;color:var(--green)}
+.profile-bio{color:var(--muted);margin-top:10px;max-width:640px;white-space:pre-line}
+.profile-actions{display:flex;gap:9px;flex-wrap:wrap;padding-top:14px}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.profile-stats .stat{text-align:center;padding:16px 8px;border-radius:18px}
+.profile-stats .stat b{font-size:26px;display:flex;align-items:center;justify-content:center;gap:6px}
+.profile-stats .stat b .ic{width:19px;height:19px;color:var(--gold)}
+.profile-card .socials{margin-top:16px}
+.profile-tabs{display:flex;gap:8px;margin:22px 18px 0;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.profile-tabs::-webkit-scrollbar{display:none}
+.profile-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);border-radius:999px;padding:10px 18px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.profile-tab.on{background:linear-gradient(135deg,var(--green),var(--green2));color:#04150c;border-color:transparent}
+.profile-panel{margin:14px 18px 0;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:22px}
+.profile-panel h3{font-family:'Noto Serif Bengali',serif;font-size:21px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.profile-panel h3 .ic{color:var(--green)}
+.profile-proj{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:12px;margin-top:10px;background:var(--card)}
+.profile-proj img{width:112px;height:70px;object-fit:cover;object-position:top;border-radius:12px;flex:0 0 auto;background:var(--card2)}
+.profile-proj .pp-main{flex:1;min-width:0}
+.profile-proj b{font-size:17px;display:block;overflow-wrap:break-word}
+.profile-proj small{color:var(--muted);display:block;font-size:13.5px}
+.profile-proj .pv{display:inline-flex;align-items:center;gap:5px;color:#ff5d7a;font-weight:700;white-space:nowrap}
+.profile-proj .pv .ic{width:16px;height:16px}.profile-proj .pv .ic path{fill:currentColor}
+.profile-panel .own-actions{margin:8px 0 4px}
+.profile-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.profile-edit-grid .full{grid-column:1/-1}
+.profile-panel .adminbox{display:block;margin-top:0}
+.profile-empty{text-align:center;color:var(--muted);padding:34px 14px}
+.profile-empty .btn{margin-top:14px}
+@media(max-width:640px){.profile-shell{margin-top:16px}.profile-cover{height:112px;border-radius:20px}.profile-card{margin:-40px 4px 0;padding:0 16px 18px;border-radius:20px}.profile-ava{width:82px;height:82px;margin-top:-41px;border-width:4px}.profile-id h2{font-size:24px}.profile-actions{width:100%}.profile-actions .btn{flex:1;justify-content:center}.profile-stats{gap:8px}.profile-stats .stat{padding:12px 4px}.profile-stats .stat b{font-size:21px}.profile-tabs{margin:18px 4px 0}.profile-panel{margin:12px 4px 0;padding:16px;border-radius:20px}.profile-proj img{width:76px;height:56px}.profile-edit-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -926,20 +962,15 @@ footer{border-top:1px solid var(--line)}
         <button class="btn" type="submit" id="submitBtn" style="margin-top:16px;width:100%;justify-content:center;padding:13px"></button>
         <div class="msg" id="formMsg"></div>
       </form>
-      <div class="adminbox" id="adminBox"><h3 data-i18n="pendingTitle" data-ic="shield">যাচাইয়ের অপেক্ষায়</h3><div id="pendingList"></div></div>
     </div>
   </section>
+  <section id="profilePage" aria-label="Profile"></section>
 </main>
 
 <div class="modal" id="cmtModal"><div class="sheet">
   <div class="sheet-head"><h3 id="cmtTitle">মন্তব্য</h3><button class="xbtn" id="cmtClose" aria-label="Close"></button></div>
   <div class="cmt-list" id="cmtList"></div>
   <form class="cmt-form" id="cmtForm"><input id="cmtInput" maxlength="1000" data-i18n-ph="cmtPh" placeholder="মন্তব্য লিখুন…" autocomplete="off"><button class="btn" type="submit" style="padding:10px 17px" data-i18n="send" data-ic="send">পাঠান</button></form>
-</div></div>
-
-<div class="modal" id="profModal"><div class="sheet">
-  <div class="sheet-head"><h3 data-i18n="makerProfile">নির্মাতার প্রোফাইল</h3><button class="xbtn" id="profClose" aria-label="Close"></button></div>
-  <div id="profContent" style="display:flex;flex-direction:column;min-height:0"></div>
 </div></div>
 
 <div class="modal" id="detModal"><div class="sheet">
@@ -1051,8 +1082,8 @@ function revealInit(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>
 
 let LANG=localStorage.getItem('vibebanai-lang')||'bn';
 const T={
-bn:{navProjects:'প্রজেক্ট',navFound:'অনলাইনে পাওয়া',navHow:'কীভাবে কাজ করে',navSubmit:'প্রজেক্ট জমা দিন',pill:'বাংলাদেশের Vibe Coder-দের জন্য',heroP:'বাংলাদেশে AI দিয়ে বানানো ওয়েবসাইট ও অ্যাপ।',seeProjects:'প্রজেক্ট দেখুন',submitMine:'প্রজেক্ট জমা দিন',statProjects:'প্রজেক্ট',statCats:'ক্যাটাগরি',statFound:'অনলাইনে পাওয়া',weekly:'সাপ্তাহিক সেরা',recent:'সাম্প্রতিক প্রজেক্ট',recentSub:'নির্মাতাদের লাইভ কাজ',searchPh:'প্রজেক্ট খুঁজুন…',empty:'কোনো প্রজেক্ট পাওয়া যায়নি।',foundTitle:'অনলাইনে পাওয়া',foundSub:'বাংলাদেশি ভাইব-কোডিং কাজ',how:'কীভাবে কাজ করে',howSub:'তিন ধাপে',s1t:'বানান',s1p:'যেকোনো AI দিয়ে বানান।',s2t:'জমা দিন',s2p:'লিংক ও তথ্য দিয়ে জমা দিন।',s3t:'Vibe পান',s3p:'Vibe, মন্তব্য ও সাপ্তাহিক ব্যাজ পান।',formTitle:'প্রজেক্ট জমা দিন',formSub:'যাচাইয়ের পর প্রকাশ হবে। Google লগইন লাগবে।',makerProfile:'নির্মাতার প্রোফাইল',detail:'প্রজেক্টের বিস্তারিত',cmtPh:'মন্তব্য লিখুন…',send:'পাঠান',footer:'AI দিয়ে বানাই, সবাইকে দেখাই',footExplore:'দেখুন',footJoin:'যোগ দিন',footHow:'কীভাবে',footMade:'বাংলাদেশে তৈরি',footTop:'উপরে যান',privacy:'গোপনীয়তা নীতি',pendingTitle:'যাচাইয়ের অপেক্ষায়',login:'Google দিয়ে লগইন',logout:'লগআউট',myProfile:'আমার প্রোফাইল',live:'লাইভ দেখুন',liveTag:'লাইভ আছে',aiMade:'AI দিয়ে বানানো',all:'সব',foundTag:'অনলাইনে পাওয়া',source:'সূত্র',maker:'নির্মাতা',share:'শেয়ার',comments:'মন্তব্য',story:'বানানোর গল্প',weeklyBadge:'সাপ্তাহিক সেরা',best:'সেরা',submitBtn:'প্রজেক্ট জমা দিন',previewNote:'রিয়েল প্রিভিউ · প্রতিদিন হালনাগাদ',prevDesktop:'ডেস্কটপ',prevMobile:'মোবাইল',prevFull:'পুরো পেজ',prevShot:'নির্মাতার ছবি',seePreview:'প্রিভিউ দেখুন',hidePreview:'প্রিভিউ লুকান',edit:'বদলান',del:'মুছুন',confirmDel:'নিশ্চিত মুছুন?',editProject:'প্রজেক্ট বদলান',save:'সেভ করুন',editNote:'বদলালে আবার যাচাইয়ের পর প্রকাশ হবে।',editShot:'নতুন স্ক্রিনশট (ঐচ্ছিক)',aiOtherPh:'AI-এর নাম লিখুন, যেমন: Windsurf',aiOtherReq:'অন্যান্য বেছে নিয়েছেন — AI-এর নামটা লিখুন।'},
-en:{navProjects:'Projects',navFound:'Found online',navHow:'How it works',navSubmit:'Submit project',pill:'For Bangladesh’s Vibe Coders',heroP:'Websites and apps built with AI in Bangladesh.',seeProjects:'See projects',submitMine:'Submit project',statProjects:'Projects',statCats:'Categories',statFound:'Found online',weekly:'Weekly Best',recent:'Recent projects',recentSub:'Live work by makers',searchPh:'Search projects…',empty:'No projects found.',foundTitle:'Found online',foundSub:'Bangladeshi vibe-coded work',how:'How it works',howSub:'In three steps',s1t:'Build',s1p:'Build with any AI.',s2t:'Submit',s2p:'Submit link and details.',s3t:'Get Vibes',s3p:'Get Vibes, comments, weekly badge.',formTitle:'Submit project',formSub:'Published after review. Google login required.',makerProfile:'Maker profile',detail:'Project details',cmtPh:'Write a comment…',send:'Send',footer:'Built with AI, shown to everyone',footExplore:'Explore',footJoin:'Join',footHow:'How it works',footMade:'Made in Bangladesh',footTop:'Back to top',privacy:'Privacy policy',pendingTitle:'Waiting for review',login:'Login with Google',logout:'Logout',myProfile:'My profile',live:'View live',liveTag:'Live',aiMade:'Built with AI',all:'All',foundTag:'Found online',source:'Source',maker:'Maker',share:'Share',comments:'Comments',story:'The story',weeklyBadge:'Weekly Best',best:'Best',submitBtn:'Submit project',previewNote:'Real previews · updated daily',prevDesktop:'Desktop',prevMobile:'Mobile',prevFull:'Full page',prevShot:'Maker’s image',seePreview:'See previews',hidePreview:'Hide previews',edit:'Edit',del:'Delete',confirmDel:'Confirm delete?',editProject:'Edit project',save:'Save',editNote:'After editing it will be published again after review.',editShot:'New screenshot (optional)',aiOtherPh:'Write the AI name, e.g. Windsurf',aiOtherReq:'You chose Other — please write the AI name.'}};
+bn:{navProjects:'প্রজেক্ট',navFound:'অনলাইনে পাওয়া',navHow:'কীভাবে কাজ করে',navSubmit:'প্রজেক্ট জমা দিন',pill:'বাংলাদেশের Vibe Coder-দের জন্য',heroP:'বাংলাদেশে AI দিয়ে বানানো ওয়েবসাইট ও অ্যাপ।',seeProjects:'প্রজেক্ট দেখুন',submitMine:'প্রজেক্ট জমা দিন',statProjects:'প্রজেক্ট',statCats:'ক্যাটাগরি',statFound:'অনলাইনে পাওয়া',weekly:'সাপ্তাহিক সেরা',recent:'সাম্প্রতিক প্রজেক্ট',recentSub:'নির্মাতাদের লাইভ কাজ',searchPh:'প্রজেক্ট খুঁজুন…',empty:'কোনো প্রজেক্ট পাওয়া যায়নি।',foundTitle:'অনলাইনে পাওয়া',foundSub:'বাংলাদেশি ভাইব-কোডিং কাজ',how:'কীভাবে কাজ করে',howSub:'তিন ধাপে',s1t:'বানান',s1p:'যেকোনো AI দিয়ে বানান।',s2t:'জমা দিন',s2p:'লিংক ও তথ্য দিয়ে জমা দিন।',s3t:'Vibe পান',s3p:'Vibe, মন্তব্য ও সাপ্তাহিক ব্যাজ পান।',formTitle:'প্রজেক্ট জমা দিন',formSub:'যাচাইয়ের পর প্রকাশ হবে। Google লগইন লাগবে।',makerProfile:'নির্মাতার প্রোফাইল',detail:'প্রজেক্টের বিস্তারিত',cmtPh:'মন্তব্য লিখুন…',send:'পাঠান',footer:'AI দিয়ে বানাই, সবাইকে দেখাই',footExplore:'দেখুন',footJoin:'যোগ দিন',footHow:'কীভাবে',footMade:'বাংলাদেশে তৈরি',footTop:'উপরে যান',privacy:'গোপনীয়তা নীতি',pendingTitle:'যাচাইয়ের অপেক্ষায়',login:'Google দিয়ে লগইন',logout:'লগআউট',myProfile:'আমার প্রোফাইল',live:'লাইভ দেখুন',liveTag:'লাইভ আছে',aiMade:'AI দিয়ে বানানো',all:'সব',foundTag:'অনলাইনে পাওয়া',source:'সূত্র',maker:'নির্মাতা',share:'শেয়ার',comments:'মন্তব্য',story:'বানানোর গল্প',weeklyBadge:'সাপ্তাহিক সেরা',best:'সেরা',submitBtn:'প্রজেক্ট জমা দিন',previewNote:'রিয়েল প্রিভিউ · প্রতিদিন হালনাগাদ',prevDesktop:'ডেস্কটপ',prevMobile:'মোবাইল',prevFull:'পুরো পেজ',prevShot:'নির্মাতার ছবি',seePreview:'প্রিভিউ দেখুন',hidePreview:'প্রিভিউ লুকান',edit:'বদলান',del:'মুছুন',confirmDel:'নিশ্চিত মুছুন?',editProject:'প্রজেক্ট বদলান',save:'সেভ করুন',editNote:'বদলালে আবার যাচাইয়ের পর প্রকাশ হবে।',editShot:'নতুন স্ক্রিনশট (ঐচ্ছিক)',aiOtherPh:'AI-এর নাম লিখুন, যেমন: Windsurf',aiOtherReq:'অন্যান্য বেছে নিয়েছেন — AI-এর নামটা লিখুন।',myProjects:'আমার প্রজেক্ট',makerProjects:'প্রজেক্ট',editProfile:'প্রোফাইল সাজান',totalVibe:'মোট Vibe',weeklyIn:'সাপ্তাহিক সেরায়',noProjects:'কোনো প্রজেক্ট নেই।',loginFirst:'প্রোফাইল দেখতে আগে লগইন করুন।',profName:'নাম',profDistrict:'জেলা / বিশ্ববিদ্যালয়',profBio:'পরিচিতি',profWebsite:'ওয়েবসাইট লিংক',profNotFound:'প্রোফাইল পাওয়া যায়নি।',loading:'লোড হচ্ছে…'},
+en:{navProjects:'Projects',navFound:'Found online',navHow:'How it works',navSubmit:'Submit project',pill:'For Bangladesh’s Vibe Coders',heroP:'Websites and apps built with AI in Bangladesh.',seeProjects:'See projects',submitMine:'Submit project',statProjects:'Projects',statCats:'Categories',statFound:'Found online',weekly:'Weekly Best',recent:'Recent projects',recentSub:'Live work by makers',searchPh:'Search projects…',empty:'No projects found.',foundTitle:'Found online',foundSub:'Bangladeshi vibe-coded work',how:'How it works',howSub:'In three steps',s1t:'Build',s1p:'Build with any AI.',s2t:'Submit',s2p:'Submit link and details.',s3t:'Get Vibes',s3p:'Get Vibes, comments, weekly badge.',formTitle:'Submit project',formSub:'Published after review. Google login required.',makerProfile:'Maker profile',detail:'Project details',cmtPh:'Write a comment…',send:'Send',footer:'Built with AI, shown to everyone',footExplore:'Explore',footJoin:'Join',footHow:'How it works',footMade:'Made in Bangladesh',footTop:'Back to top',privacy:'Privacy policy',pendingTitle:'Waiting for review',login:'Login with Google',logout:'Logout',myProfile:'My profile',live:'View live',liveTag:'Live',aiMade:'Built with AI',all:'All',foundTag:'Found online',source:'Source',maker:'Maker',share:'Share',comments:'Comments',story:'The story',weeklyBadge:'Weekly Best',best:'Best',submitBtn:'Submit project',previewNote:'Real previews · updated daily',prevDesktop:'Desktop',prevMobile:'Mobile',prevFull:'Full page',prevShot:'Maker’s image',seePreview:'See previews',hidePreview:'Hide previews',edit:'Edit',del:'Delete',confirmDel:'Confirm delete?',editProject:'Edit project',save:'Save',editNote:'After editing it will be published again after review.',editShot:'New screenshot (optional)',aiOtherPh:'Write the AI name, e.g. Windsurf',aiOtherReq:'You chose Other — please write the AI name.',myProjects:'My projects',makerProjects:'Projects',editProfile:'Edit profile',totalVibe:'Total Vibe',weeklyIn:'In weekly best',noProjects:'No projects yet.',loginFirst:'Login to see your profile.',profName:'Name',profDistrict:'District / University',profBio:'Bio',profWebsite:'Website link',profNotFound:'Profile not found.',loading:'Loading…'}};
 const CAT_EN={'সব':'All','শিক্ষা':'Education','ব্যবসা':'Business','টুলস':'Tools','গেম':'Game','ইসলামিক':'Islamic','স্বাস্থ্য':'Health','ই-কমার্স':'E-commerce','ভ্রমণ':'Travel','নিরাপত্তা':'Security','অন্যান্য':'Other','বেছে নিন':'Choose','Backend নেই':'No backend','সম্পূর্ণ ফ্রি':'Completely free','পেইড':'Paid','নিজের জন্য':'For myself','ব্যবসার জন্য':'For business','সবার ব্যবহারের জন্য':'For everyone','Google Sheet':'Google Sheet'};
 const LABEL_EN={'প্রজেক্টের নাম *':'Project name *','ক্যাটাগরি *':'Category *','এক লাইনে কী *':'In one line *','লাইভ লিংক *':'Live link *','GitHub লিংক':'GitHub link','কোন AI?':'Which AI?','কত দিন?':'Days taken?','Backend':'Backend?','খরচ':'Cost','মাসে খরচ (৳)':'Monthly cost (BDT)','কার জন্য?':'For whom?','স্ক্রিনশট':'Screenshot','বানানোর গল্প':'The story'};
 const t=k=>(T[LANG]&&T[LANG][k])||T.bn[k]||k;
@@ -1072,22 +1103,24 @@ function applyLang(){
   if(typeof renderChips==='function')renderChips();
   if(typeof render==='function')render();
   renderFound();revealInit();if(typeof updateTitle==='function')updateTitle();
+  if(document.body.classList.contains('profile-view')&&profileId&&sb)openProfile(profileId,{push:false});
 }
 function applyTheme(){const th=document.documentElement.dataset.theme||'light';document.getElementById('themeBtn').innerHTML=icon(th==='dark'?'sun':'moon');document.querySelector('meta[name=theme-color]').content=th==='dark'?'#07130d':'#f3f8f4'}
 document.getElementById('themeBtn').onclick=()=>{const th=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=th;localStorage.setItem('vibebanai-theme',th);applyTheme()};
 document.getElementById('langBtn').onclick=()=>{LANG=LANG==='bn'?'en':'bn';localStorage.setItem('vibebanai-lang',LANG);applyLang();refreshAuth()};
 
-/* ---- clean-URL router: / /projects /found /how /submit /project/:id /maker/:id ---- */
+/* ---- clean-URL router: / /projects /found /how /submit /profile /project/:id /maker/:id ---- */
 const SECTION_ROUTES={'/':null,'/projects':'projects','/found':'found','/how':'how','/submit':'submit'};
 const ROUTE_TITLES={
- bn:{'/':'VibeBanai — AI দিয়ে বানাই, সবাইকে দেখাই','/projects':'প্রজেক্ট — VibeBanai','/found':'অনলাইনে পাওয়া — VibeBanai','/how':'কীভাবে কাজ করে — VibeBanai','/submit':'প্রজেক্ট জমা দিন — VibeBanai'},
- en:{'/':'VibeBanai — Built with AI, shown to everyone','/projects':'Projects — VibeBanai','/found':'Found online — VibeBanai','/how':'How it works — VibeBanai','/submit':'Submit project — VibeBanai'}};
-let pendingRoute=null,detailId=null,profileId=null,profileName=null,detailPushed=false,profilePushed=false;
+ bn:{'/':'VibeBanai — AI দিয়ে বানাই, সবাইকে দেখাই','/projects':'প্রজেক্ট — VibeBanai','/found':'অনলাইনে পাওয়া — VibeBanai','/how':'কীভাবে কাজ করে — VibeBanai','/submit':'প্রজেক্ট জমা দিন — VibeBanai','/profile':'আমার প্রোফাইল — VibeBanai'},
+ en:{'/':'VibeBanai — Built with AI, shown to everyone','/projects':'Projects — VibeBanai','/found':'Found online — VibeBanai','/how':'How it works — VibeBanai','/submit':'Submit project — VibeBanai','/profile':'My profile — VibeBanai'}};
+let pendingRoute=null,detailId=null,profileId=null,profileName=null,detailPushed=false,authChecked=false;
 const normPath=p=>{p=decodeURIComponent(p||'/');return p.length>1?p.replace(/\/+$/,''):p};
 function parseRoute(){
   const path=normPath(location.pathname);
   let m=path.match(/^\/project\/([\w-]+)$/);if(m)return{name:'project',id:m[1],path};
   m=path.match(/^\/maker\/([\w-]+)$/);if(m)return{name:'maker',id:m[1],path};
+  if(path==='/profile')return{name:'profile',path};
   if(path in SECTION_ROUTES)return{name:path==='/'?'home':path.slice(1),path};
   return{name:'home',path:'/'};
 }
@@ -1114,24 +1147,28 @@ function scrollToRoute(path,smooth){
 }
 function applyRoute(r,opts={}){
   if(r.name==='project'){
-    closeProfile({silent:true});
     if(dbProjects.some(p=>p.id===r.id))openDetail(r.id,{push:false});
     else pendingRoute=r;
     return;
   }
-  if(r.name==='maker'){
-    closeDetail({silent:true});
-    if(sb)openProfile(r.id,{push:false});else pendingRoute=r;
+  if(r.name==='maker'||r.name==='profile'){
+    closeDetail({silent:true});document.body.style.overflow='';
+    if(r.name==='profile'){
+      if(currentUser)openProfile(currentUser.id,{push:false});
+      else if(authChecked)showProfileLogin();
+      else{pendingRoute=r;showProfileLoading()}
+    }
+    else if(sb)openProfile(r.id,{push:false});else{pendingRoute=r;showProfileLoading()}
     return;
   }
-  closeDetail({fromPop:true});closeProfile({fromPop:true});
+  closeDetail({fromPop:true});hideProfilePage();
   document.body.style.overflow='';
   setActiveNav(r.path);updateTitle();
   scrollToRoute(r.path,!!opts.smooth);
 }
 function navigate(path){
   path=normPath(path);
-  if(!(path in SECTION_ROUTES))return;
+  if(!(path in SECTION_ROUTES)&&path!=='/profile')return;
   if(normPath(location.pathname)!==path)history.pushState({vb:path},'',path);
   applyRoute(parseRoute(),{smooth:true});
 }
@@ -1152,7 +1189,7 @@ function initRouter(){
   });
   window.addEventListener('popstate',()=>applyRoute(parseRoute(),{fromPop:true}),{passive:true});
   const r=parseRoute();
-  if(r.name==='project'||r.name==='maker'){pendingRoute=r;setActiveNav(null);updateTitle()}
+  if(r.name==='project'||r.name==='maker'||r.name==='profile'){pendingRoute=r;setActiveNav(null);updateTitle();if(r.name!=='project')showProfileLoading()}
   else{setActiveNav(r.path);updateTitle();
     if(r.path!=='/')requestAnimationFrame(()=>setTimeout(()=>scrollToRoute(r.path,false),60));}
 }
@@ -1244,19 +1281,19 @@ async function loadWeekly(){
 async function refreshAuth(){
   const slot=document.getElementById('authSlot');
   if(!sb)return;
-  const {data:{user}}=await sb.auth.getUser();currentUser=user;
+  const {data:{user}}=await sb.auth.getUser();currentUser=user;authChecked=true;
   if(user){const {data:vs}=await sb.from('votes').select('project_id').eq('user_id',user.id);myVotes=new Set((vs||[]).map(v=>v.project_id))}else myVotes=new Set();
   render();
   if(user){
     const {data:prof}=await sb.from('profiles').select('*').eq('id',user.id).single();myProfile=prof;
     slot.innerHTML=`<span class="userchip"><button class="btn ghost" id="myProfBtn" style="padding:8px 13px">${prof?.avatar_url?`<img src="${esc(prof.avatar_url)}" alt="" width="24" height="24" decoding="async" style="width:24px;height:24px;border-radius:50%">`:icon('user')}<span class="auth-txt">${t('myProfile')}</span></button><button class="btn ghost" id="logoutBtn" style="padding:8px 14px">${icon('logout')}<span>${t('logout')}</span></button></span>`;
-    document.getElementById('myProfBtn').onclick=()=>openProfile(user.id);
+    document.getElementById('myProfBtn').onclick=()=>navigate('/profile');
     document.getElementById('logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
-    if(prof?.is_admin)loadPending();
   }else{
     slot.innerHTML=`<button class="btn ghost" id="loginBtn" style="padding:8px 16px">${brand('google')}<span>${t('login')}</span></button>`;
     document.getElementById('loginBtn').onclick=login;
   }
+  if(pendingRoute&&pendingRoute.name==='profile'){const r=pendingRoute;pendingRoute=null;applyRoute(r,{fromPop:true})}
 }
 async function login(){
   if(!sb){alert('লগইন ব্যবস্থা এখনো চালু হয়নি, একটু পরে আবার চেষ্টা করুন।');return}
@@ -1318,10 +1355,10 @@ async function deleteProject(id,btn){
  btn.disabled=true;
  const {error}=await sb.from('projects').delete().eq('id',id);
  if(error){btn.disabled=false;btn.dataset.armed='';btn.innerHTML=icon('trash')+t('del');alert((LANG==='en'?'Delete failed: ':'মোছা হয়নি: ')+error.message);return}
- const wasProfile=profileId;
+ const wasProfile=document.body.classList.contains('profile-view')?profileId:null;
  closeDetail({silent:true});document.getElementById('detModal').classList.remove('open');detailId=null;
  await loadDbProjects();
- if(wasProfile&&document.getElementById('profModal').classList.contains('open'))openProfile(wasProfile,{push:false});
+ if(wasProfile)openProfile(wasProfile,{push:false});
  else{document.body.style.overflow='';history.pushState({vb:'projects'},'','/projects');applyRoute({name:'projects'},{fromPop:true})}
 }
 function openEditProject(id){
@@ -1370,9 +1407,9 @@ function openEditProject(id){
    registerAiTool(aiSel.custom);
    closeEditProject();await loadDbProjects();
    if(myProfile?.is_admin){if(document.getElementById('detModal').classList.contains('open'))openDetail(id,{push:false});
-    else if(profileId&&document.getElementById('profModal').classList.contains('open'))openProfile(profileId,{push:false})}
+    else if(profileId&&document.body.classList.contains('profile-view'))openProfile(profileId,{push:false})}
    else{closeDetail({silent:true});document.getElementById('detModal').classList.remove('open');detailId=null;
-    if(profileId&&document.getElementById('profModal').classList.contains('open'))openProfile(profileId,{push:false});
+    if(profileId&&document.body.classList.contains('profile-view'))openProfile(profileId,{push:false});
     else{document.body.style.overflow='';history.pushState({vb:'projects'},'','/projects');applyRoute({name:'projects'},{fromPop:true})}
     alert(t('editNote'))}
   }catch(err){msg.textContent=(LANG==='en'?'Save failed: ':'সেভ হয়নি: ')+(err.message||err);msg.className='msg err'}
@@ -1380,73 +1417,114 @@ function openEditProject(id){
  });
 }
 function closeEditProject(){document.getElementById('editModal').classList.remove('open');
- if(!document.getElementById('detModal').classList.contains('open')&&!document.getElementById('profModal').classList.contains('open'))document.body.style.overflow=''}
+ if(!document.getElementById('detModal').classList.contains('open'))document.body.style.overflow=''}
 document.getElementById('editClose').onclick=closeEditProject;
 document.getElementById('editModal').addEventListener('click',e=>{if(e.target.id==='editModal')closeEditProject()});
+function showProfileLoading(){
+  document.body.classList.add('profile-view');
+  document.getElementById('profilePage').innerHTML='<div class="profile-shell"><div class="profile-panel profile-empty">'+esc(t('loading'))+'</div></div>';
+}
+function showProfileLogin(){
+  profileId=null;profileName=null;document.body.classList.add('profile-view');setActiveNav(null);updateTitle();
+  document.getElementById('profilePage').innerHTML='<div class="profile-shell"><div class="profile-panel profile-empty"><p>'+esc(t('loginFirst'))+'</p><button class="btn" id="profLoginBtn">'+brand('google')+esc(t('login'))+'</button></div></div>';
+  document.getElementById('profLoginBtn').onclick=login;
+  window.scrollTo({top:0});
+}
+function hideProfilePage(){
+  document.body.classList.remove('profile-view');
+  profileId=null;profileName=null;
+}
 async function openProfile(ownerId,opts={}){
-  if(opts.push!==false&&location.pathname!=='/maker/'+ownerId){history.pushState({vb:'maker',id:ownerId},'','/maker/'+ownerId);profilePushed=true}
-  else if(opts.push===false)profilePushed=false;
+  const isMe=currentUser&&currentUser.id===ownerId;
+  const target=isMe?'/profile':'/maker/'+ownerId;
+  if(opts.push!==false&&location.pathname!==target)history.pushState({vb:isMe?'profile':'maker',id:ownerId},'',target);
   profileId=ownerId;setActiveNav(null);
-  const modal=document.getElementById('profModal'),box=document.getElementById('profContent');
-  modal.classList.add('open');document.body.style.overflow='hidden';
-  box.innerHTML='<p style="padding:17px;color:var(--muted)">লোড হচ্ছে…</p>';
+  document.body.classList.add('profile-view');document.body.style.overflow='';
+  const page=document.getElementById('profilePage');
+  if(!page.dataset.for||page.dataset.for!==ownerId)showProfileLoading();
+  if(opts.scroll!==false&&opts.push!==false)window.scrollTo({top:0});
+  if(!sb){pendingRoute={name:isMe?'profile':'maker',id:ownerId,path:target};return}
   const {data:prof}=await sb.from('profiles').select('*').eq('id',ownerId).single();
-  if(!prof){box.innerHTML='<p style="padding:17px;color:#ff8fa5">প্রোফাইল পাওয়া যায়নি।</p>';return}
-  profileName=prof.name||null;
+  if(profileId!==ownerId)return;
+  if(!prof){page.innerHTML='<div class="profile-shell"><div class="profile-panel profile-empty">'+esc(t('profNotFound'))+'</div></div>';return}
+  profileName=prof.name||null;page.dataset.for=ownerId;
   const mine=dbProjects.filter(p=>p.owner===ownerId);
-  const totalVotes=mine.reduce((s,p)=>s+(p.voteCount||0),0);
+  const totalVotes=mine.reduce((sum,p)=>sum+(p.voteCount||0),0);
   const weeklyMine=weeklyTop.filter(w=>w.owner===ownerId);
   const soc=prof.socials||{};
-  const socLinks=[['facebook','Facebook'],['github','GitHub'],['youtube','YouTube'],['website','ওয়েবসাইট']]
+  const socLinks=[['facebook','Facebook'],['github','GitHub'],['youtube','YouTube'],['website',LANG==='en'?'Website':'ওয়েবসাইট']]
     .filter(([k])=>soc[k]).map(([k,label])=>`<a href="${esc(soc[k])}" target="_blank" rel="noopener">${k==='website'?icon('globe'):brand(k)}${label}</a>`).join('');
-  const isMe=currentUser&&currentUser.id===ownerId;
-  box.innerHTML=`
-   <div class="prof-head">${prof.avatar_url?`<img src="${esc(prof.avatar_url)}" alt="" width="58" height="58" decoding="async">`:`<span class="ava">${esc((prof.name||'ন').slice(0,1))}</span>`}
-     <div><h3>${esc(prof.name||'নির্মাতা')}${prof.is_admin?' '+icon('shield'):''}</h3><small>${prof.district?icon('pin')+' '+esc(prof.district):''}</small></div></div>
-   <div class="prof-body">
-     ${prof.bio?`<p>${esc(prof.bio)}</p>`:''}
-     <div class="prof-stats">
-       <div class="stat"><b>${mine.length}</b><small>প্রজেক্ট</small></div>
-       <div class="stat"><b>${totalVotes}</b><small>মোট Vibe</small></div>
-       <div class="stat"><b>${weeklyMine.length?icon('trophy')+weeklyMine.length:'—'}</b><small>সাপ্তাহিক সেরায়</small></div>
-     </div>
-     ${socLinks?`<div class="socials">${socLinks}</div>`:''}
-     <div>${mine.length?mine.map(p=>`<div style="margin-top:8px"><a class="prow" href="/project/${p.id}" data-proj-link="${p.id}"><b>${esc(p.name)}<small>${esc(catLabel(p.cat))} · ${esc(p.desc)}</small></b><span class="pv">${icon('heart')}${p.voteCount??0}</span></a>${ownBtns(p)}</div>`).join(''):'<p style="color:var(--muted)">কোনো প্রজেক্ট নেই।</p>'}</div>
-     ${isMe?`<button class="btn ghost" id="editProfBtn" style="justify-content:center">${icon('pencil')}প্রোফাইল সাজান</button><div id="editProfBox"></div>`:''}
+  const isAdmin=isMe&&myProfile?.is_admin;
+  let tab=opts.tab||page.dataset.tab||'projects';if(!isMe||(tab==='admin'&&!isAdmin))tab='projects';
+  page.innerHTML=`
+   <div class="profile-shell">
+    <div class="profile-cover" aria-hidden="true"></div>
+    <div class="profile-card">
+      <div class="profile-top">
+        ${prof.avatar_url?`<img class="profile-ava" src="${esc(prof.avatar_url)}" alt="" width="108" height="108" decoding="async">`:`<span class="profile-ava profile-ava-fallback">${esc((prof.name||'ন').slice(0,1))}</span>`}
+        <div class="profile-id">
+          <h2>${esc(prof.name||'নির্মাতা')}${prof.is_admin?icon('shield'):''}</h2>
+          ${prof.district?`<span class="profile-district">${icon('pin')}${esc(prof.district)}</span>`:''}
+        </div>
+        ${isMe?`<div class="profile-actions"><a class="btn" href="/submit" data-route="/submit">${icon('rocket')}${t('navSubmit')}</a><button class="btn ghost" id="profLogoutBtn">${icon('logout')}${t('logout')}</button></div>`:''}
+      </div>
+      ${prof.bio?`<p class="profile-bio">${esc(prof.bio)}</p>`:''}
+      <div class="profile-stats">
+        <div class="stat"><b>${mine.length}</b><small>${t('statProjects')}</small></div>
+        <div class="stat"><b>${totalVotes}</b><small>${t('totalVibe')}</small></div>
+        <div class="stat"><b>${weeklyMine.length?icon('trophy')+weeklyMine.length:'—'}</b><small>${t('weeklyIn')}</small></div>
+      </div>
+      ${socLinks?`<div class="socials">${socLinks}</div>`:''}
+    </div>
+    ${isMe?`<div class="profile-tabs" role="tablist">
+      <button class="profile-tab ${tab==='projects'?'on':''}" data-prof-tab="projects" role="tab">${icon('grid')}${t('myProjects')}</button>
+      <button class="profile-tab ${tab==='edit'?'on':''}" data-prof-tab="edit" role="tab">${icon('pencil')}${t('editProfile')}</button>
+      ${isAdmin?`<button class="profile-tab ${tab==='admin'?'on':''}" data-prof-tab="admin" role="tab">${icon('shield')}${t('pendingTitle')}</button>`:''}
+    </div>`:''}
+    <div id="profilePanel"></div>
    </div>`;
-  if(isMe)document.getElementById('editProfBtn').onclick=()=>showEditProfile(prof);
-  box.querySelectorAll('[data-proj-link]').forEach(a=>a.onclick=e=>{e.preventDefault();closeProfile({silent:true});openDetail(a.dataset.projLink)});bindOwnBtns(box);
+  const panel=document.getElementById('profilePanel');
+  const renderPanel=name=>{
+    page.dataset.tab=name;
+    page.querySelectorAll('[data-prof-tab]').forEach(b=>b.classList.toggle('on',b.dataset.profTab===name));
+    if(name==='edit'&&isMe){panel.innerHTML=`<div class="profile-panel"><h3>${icon('pencil')}${t('editProfile')}</h3><div id="editProfBox"></div></div>`;showEditProfile(prof);return}
+    if(name==='admin'&&isAdmin){panel.innerHTML=`<div class="profile-panel"><div class="adminbox" id="adminBox"><h3>${icon('shield')}${t('pendingTitle')}</h3><div id="pendingList"></div></div></div>`;loadPending();return}
+    panel.innerHTML=`<div class="profile-panel"><h3>${icon('grid')}${isMe?t('myProjects'):t('makerProjects')}</h3>
+      ${mine.length?mine.map(p=>`<div><a class="profile-proj" href="/project/${p.id}" data-proj-link="${p.id}"><img src="${esc(p.shot||prevUrl(p.url,480,300))}" alt="" width="112" height="70" loading="lazy" decoding="async" onerror="this.remove()"><span class="pp-main"><b>${esc(p.name)}</b><small>${esc(catLabel(p.cat))} · ${esc(p.desc)}</small></span><span class="pv">${icon('heart')}${p.voteCount??0}</span></a>${isMe?ownBtns(p):''}</div>`).join('')
+      :`<div class="profile-empty"><p>${t('noProjects')}</p>${isMe?`<a class="btn" href="/submit" data-route="/submit">${icon('rocket')}${t('navSubmit')}</a>`:''}</div>`}
+    </div>`;
+    panel.querySelectorAll('[data-proj-link]').forEach(a=>a.onclick=e=>{e.preventDefault();openDetail(a.dataset.projLink)});
+    bindOwnBtns(panel);
+  };
+  page.querySelectorAll('[data-prof-tab]').forEach(b=>b.onclick=()=>renderPanel(b.dataset.profTab));
+  renderPanel(isMe?tab:'projects');
+  if(isMe)document.getElementById('profLogoutBtn').onclick=async()=>{await sb.auth.signOut();location.href='/'};
   updateTitle();
 }
 function showEditProfile(prof){
   const soc=prof.socials||{};
   document.getElementById('editProfBox').innerHTML=`
-   <form class="editform" id="editProfForm" style="margin-top:12px">
-     <label>নাম<input name="name" maxlength="60" value="${esc(prof.name||'')}"></label>
-     <label>জেলা / বিশ্ববিদ্যালয়<input name="district" maxlength="80" placeholder="যেমন: ঢাকা" value="${esc(prof.district||'')}"></label>
-     <label>পরিচিতি<textarea name="bio" rows="2" maxlength="300" placeholder="সংক্ষেপে পরিচিতি…">${esc(prof.bio||'')}</textarea></label>
-     <label>Facebook লিংক<input name="facebook" type="url" placeholder="https://facebook.com/..." value="${esc(soc.facebook||'')}"></label>
-     <label>GitHub লিংক<input name="github" type="url" placeholder="https://github.com/..." value="${esc(soc.github||'')}"></label>
-     <label>YouTube লিংক<input name="youtube" type="url" placeholder="https://youtube.com/..." value="${esc(soc.youtube||'')}"></label>
-     <button class="btn" type="submit" style="justify-content:center">${icon('check')}সেভ করুন</button>
+   <form class="editform" id="editProfForm">
+     <div class="profile-edit-grid">
+     <label>${t('profName')}<input name="name" maxlength="60" value="${esc(prof.name||'')}"></label>
+     <label>${t('profDistrict')}<input name="district" maxlength="80" placeholder="${LANG==='en'?'e.g. Dhaka':'যেমন: ঢাকা'}" value="${esc(prof.district||'')}"></label>
+     <label class="full">${t('profBio')}<textarea name="bio" rows="3" maxlength="300" placeholder="${LANG==='en'?'Short bio…':'সংক্ষেপে পরিচিতি…'}" >${esc(prof.bio||'')}</textarea></label>
+     <label>Facebook<input name="facebook" type="url" placeholder="https://facebook.com/..." value="${esc(soc.facebook||'')}"></label>
+     <label>GitHub<input name="github" type="url" placeholder="https://github.com/..." value="${esc(soc.github||'')}"></label>
+     <label>YouTube<input name="youtube" type="url" placeholder="https://youtube.com/..." value="${esc(soc.youtube||'')}"></label>
+     <label>${t('profWebsite')}<input name="website" type="url" placeholder="https://..." value="${esc(soc.website||'')}"></label>
+     </div>
+     <button class="btn" type="submit" style="justify-content:center">${icon('check')}${t('save')}</button>
      <div class="msg" id="profMsg"></div>
    </form>`;
   document.getElementById('editProfForm').addEventListener('submit',async e=>{
     e.preventDefault();const f=new FormData(e.target),msg=document.getElementById('profMsg');
-    const socials={};['facebook','github','youtube'].forEach(k=>{const v=f.get(k).trim();if(v)socials[k]=v});
+    const socials={};['facebook','github','youtube','website'].forEach(k=>{const v=f.get(k).trim();if(v)socials[k]=v});
     const {error}=await sb.from('profiles').update({name:f.get('name').trim()||prof.name,district:f.get('district').trim()||null,bio:f.get('bio').trim()||null,socials}).eq('id',currentUser.id);
-    if(error){msg.textContent='সেভ হয়নি: '+error.message;msg.className='msg err';return}
-    await refreshAuth();await loadDbProjects();openProfile(currentUser.id);
+    if(error){msg.textContent=(LANG==='en'?'Save failed: ':'সেভ হয়নি: ')+error.message;msg.className='msg err';return}
+    await refreshAuth();await loadDbProjects();openProfile(currentUser.id,{push:false,tab:'edit',scroll:false});
   });
 }
-function closeProfile(opts={}){const m=document.getElementById('profModal');if(!m.classList.contains('open'))return;m.classList.remove('open');profileId=null;profileName=null;
-  if(opts.silent)return;
-  if(!document.getElementById('detModal').classList.contains('open'))document.body.style.overflow='';
-  if(opts.fromPop){updateTitle();return}
-  if(profilePushed){profilePushed=false;history.back()}
-  else{history.pushState({vb:'projects'},'','/projects');applyRoute({name:'projects'},{fromPop:true})}}
-document.getElementById('profClose').onclick=closeProfile;
-document.getElementById('profModal').addEventListener('click',e=>{if(e.target.id==='profModal')closeProfile()});
 function openDetail(id,opts={}){
   const p=dbProjects.find(x=>x.id===id);if(!p)return;
   const modal=document.getElementById('detModal'),box=document.getElementById('detContent');
@@ -1514,12 +1592,13 @@ document.getElementById('detClose').onclick=closeDetail;
 document.getElementById('detModal').addEventListener('click',e=>{if(e.target.id==='detModal')closeDetail()});
 async function loadPending(){
   const box=document.getElementById('adminBox'),list=document.getElementById('pendingList');
+  if(!box||!list)return;
   const {data}=await sb.from('projects').select('*').eq('status','pending').order('created_at');
   box.style.display='block';
-  list.innerHTML=(data&&data.length)?data.map(p=>`<div class="pending"><b>${p.name}<small>${p.category} · <a href="${p.live_url}" target="_blank" rel="noopener" style="color:var(--green)">${p.live_url}</a></small></b>
-    <button class="approve" data-id="${p.id}">${icon('check')}প্রকাশ করুন</button><button class="reject" data-id="${p.id}">${icon('x')}বাদ দিন</button></div>`).join('')
-    :'<p style="color:var(--muted)">এখন কোনো প্রজেক্ট যাচাইয়ের অপেক্ষায় নেই।</p>';
-  list.querySelectorAll('.approve').forEach(b=>b.onclick=async()=>{await sb.from('projects').update({status:'approved',approved_at:new Date().toISOString()}).eq('id',b.dataset.id);loadPending();loadDbProjects()});
+  list.innerHTML=(data&&data.length)?data.map(p=>`<div class="pending"><b>${esc(p.name)}<small>${esc(p.category)} · <a href="${esc(p.live_url)}" target="_blank" rel="noopener" style="color:var(--green)">${esc(p.live_url)}</a></small></b>
+    <button class="approve" data-id="${p.id}">${icon('check')}${LANG==='en'?'Publish':'প্রকাশ করুন'}</button><button class="reject" data-id="${p.id}">${icon('x')}${LANG==='en'?'Reject':'বাদ দিন'}</button></div>`).join('')
+    :'<p style="color:var(--muted)">'+(LANG==='en'?'Nothing waiting for review.':'এখন কোনো প্রজেক্ট যাচাইয়ের অপেক্ষায় নেই।')+'</p>';
+  list.querySelectorAll('.approve').forEach(b=>b.onclick=async()=>{await sb.from('projects').update({status:'approved',approved_at:new Date().toISOString()}).eq('id',b.dataset.id);await loadDbProjects();if(document.body.classList.contains('profile-view')&&profileId)openProfile(profileId,{push:false,tab:'admin',scroll:false});else loadPending()});
   list.querySelectorAll('.reject').forEach(b=>b.onclick=async()=>{await sb.from('projects').update({status:'rejected'}).eq('id',b.dataset.id);loadPending()});
 }
 document.getElementById('submitForm').addEventListener('submit',async e=>{
