@@ -890,25 +890,22 @@ body.profile-view .hero,body.profile-view #weeklySec,body.profile-view #projects
 .profile-tab:hover{color:var(--text)}
 .profile-tab.on{color:var(--green)}
 .profile-tab.on::after{background:var(--green)}
-.profile-panel{margin:18px 0 0}
-.profile-panel h3{font-size:19px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.profile-panel h3 .ic{color:var(--green)}
-.profile-proj{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px;background:var(--bg2);box-shadow:0 1px 3px rgba(15,23,42,.05);transition:transform .18s,box-shadow .18s}
-.profile-proj:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(15,23,42,.10)}
-.profile-proj img{width:168px;height:105px;object-fit:cover;object-position:top;border-radius:12px;flex:0 0 auto;background:var(--card2);border:1px solid var(--line)}
-.profile-proj .pp-main{flex:1;min-width:0}
-.profile-proj b{font-size:17.5px;display:block;overflow-wrap:break-word}
-.profile-proj small{color:var(--muted);display:block;font-size:13.5px;margin-top:3px;line-height:1.55}
-.profile-proj .pv{display:inline-flex;align-items:center;gap:5px;color:#ff5d7a;font-weight:700;white-space:nowrap;margin-top:8px}
-.profile-proj .pv .ic{width:16px;height:16px}.profile-proj .pv .ic path{fill:currentColor}
-.pp-actions{display:flex;flex-direction:column;gap:8px;flex:0 0 auto}
-.pp-actions .btn{padding:8px 14px;font-size:13.5px;justify-content:center}
+.profile-panel{margin:20px 0 0}
+.profile-list{display:grid;gap:14px}
+.profile-proj{display:grid;grid-template-columns:248px 1fr auto;gap:18px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:14px;background:var(--bg2);box-shadow:0 1px 3px rgba(15,23,42,.05);transition:transform .18s,box-shadow .18s}
+.profile-proj:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,23,42,.10)}
+.pp-preview{min-width:0}.pp-preview .browser{border-radius:13px;box-shadow:0 8px 22px rgba(15,23,42,.12)}.pp-preview .chrome{height:28px;padding:0 10px;gap:8px}.pp-preview .dots{gap:5px}.pp-preview .dots i{width:8px;height:8px}.pp-preview .chrome .sp{width:34px}.pp-preview .urlpill{height:19px;font-size:10.5px;padding:0 9px}.pp-preview .viewport{aspect-ratio:16/10;background:linear-gradient(135deg,#047857,#059669 55%,#D97706)}.pp-preview .viewport .big{font-size:34px;font-weight:800;color:rgba(255,255,255,.92);letter-spacing:.02em}
+.pp-main{min-width:0}.pp-main a{text-decoration:none;color:inherit}.pp-main b{font-size:19px;font-weight:800;line-height:1.3;display:block;overflow-wrap:break-word}.pp-main a:hover b{color:var(--green)}
+.pp-desc{color:var(--muted);font-size:14px;line-height:1.6;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pp-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.pp-cat{font-size:12px;font-weight:700;color:var(--green);background:rgba(5,150,105,.10);border:1px solid rgba(5,150,105,.18);padding:3px 10px;border-radius:999px}
+.profile-proj .pv{display:inline-flex;align-items:center;gap:5px;color:#e11d48;font-weight:800;font-size:13.5px;white-space:nowrap}.profile-proj .pv .ic{width:15px;height:15px}.profile-proj .pv .ic path{fill:currentColor}
+.pp-actions{display:flex;flex-direction:row;gap:8px;align-items:center;align-self:center}.pp-actions .btn{padding:8px 13px;font-size:13px;border-radius:999px;justify-content:center;white-space:nowrap}
 .profile-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .profile-edit-grid .full{grid-column:1/-1}
 .profile-panel .adminbox{display:block;margin-top:0}
 .profile-empty{text-align:center;color:var(--muted);padding:34px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:20px}
 .profile-empty .btn{margin-top:14px}
-@media(max-width:640px){.profile-shell{margin-top:16px}.profile-card{padding:0 16px 18px;border-radius:0 0 18px 18px}.profile-ava{width:80px;height:80px;margin-top:-40px}.profile-id h2{font-size:23px}.profile-actions{width:100%}.profile-actions .btn{flex:1;justify-content:center}.profile-card .socials{margin-left:0}.profile-proj{flex-wrap:wrap}.profile-proj img{width:100%;height:150px}.pp-actions{flex-direction:row;width:100%}.pp-actions .btn{flex:1}.profile-edit-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.profile-shell{margin-top:16px}.profile-card{padding:0 16px 18px;border-radius:0 0 18px 18px}.profile-ava{width:80px;height:80px;margin-top:-40px}.profile-id h2{font-size:23px}.profile-actions{width:100%}.profile-actions .btn{flex:1;justify-content:center}.profile-card .socials{margin-left:0}.profile-proj{grid-template-columns:1fr;gap:13px;padding:12px}.pp-preview .viewport{aspect-ratio:16/9}.pp-actions{width:100%}.pp-actions .btn{flex:1;padding:10px 13px}.profile-tabs{margin-top:16px}.profile-panel{margin-top:16px}.profile-edit-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1514,8 +1511,8 @@ async function openProfile(ownerId,opts={}){
     page.querySelectorAll('[data-prof-tab]').forEach(b=>b.classList.toggle('on',b.dataset.profTab===name));
     if(name==='edit'&&isMe){panel.innerHTML=`<div class="profile-panel"><h3>${icon('pencil')}${t('editProfile')}</h3><div id="editProfBox"></div></div>`;showEditProfile(prof);return}
     if(name==='admin'&&isAdmin){panel.innerHTML=`<div class="profile-panel"><div class="adminbox" id="adminBox"><h3>${icon('shield')}${t('pendingTitle')}</h3><div id="pendingList"></div></div></div>`;loadPending();return}
-    panel.innerHTML=`<div class="profile-panel"><h3>${icon('grid')}${isMe?t('myProjects'):t('makerProjects')}</h3>
-      ${mine.length?mine.map(p=>`<div class="profile-proj"><img src="${esc(p.shot||prevUrl(p.url,640,400))}" alt="" width="168" height="105" loading="lazy" decoding="async" onerror="this.remove()"><span class="pp-main"><a href="/project/${p.id}" data-proj-link="${p.id}"><b>${esc(p.name)}</b></a><small>${esc(catLabel(p.cat))} · ${esc(p.desc)}</small><span class="pv">${icon('heart')}${p.voteCount??0}</span></span>${isMe?`<span class="pp-actions">${ownBtns(p)}</span>`:''}</div>`).join('')
+    panel.innerHTML=`<div class="profile-panel">
+      ${mine.length?`<div class="profile-list">${mine.map(p=>`<div class="profile-proj"><div class="pp-preview">${browserFrame(p.url,`<img class="shot" src="${esc(p.shot||prevUrl(p.url,800,500))}" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()"><span class="big">${esc((p.short||p.name||'VB').slice(0,2))}</span>`)}</div><div class="pp-main"><a href="/project/${p.id}" data-proj-link="${p.id}"><b>${esc(p.name)}</b></a><p class="pp-desc">${esc(p.desc)}</p><div class="pp-meta"><span class="pp-cat">${esc(catLabel(p.cat))}</span><span class="pv">${icon('heart')}${p.voteCount??0}</span></div></div>${isMe?`<div class="pp-actions">${ownBtns(p)}</div>`:''}</div>`).join('')}</div>`
       :`<div class="profile-empty"><p>${t('noProjects')}</p>${isMe?`<a class="btn" href="/submit" data-route="/submit">${icon('rocket')}${t('navSubmit')}</a>`:''}</div>`}
     </div>`;
     panel.querySelectorAll('[data-proj-link]').forEach(a=>a.onclick=e=>{e.preventDefault();openDetail(a.dataset.projLink)});
