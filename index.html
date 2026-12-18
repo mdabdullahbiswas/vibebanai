@@ -575,6 +575,37 @@ footer .wrap{position:relative;z-index:1}
 @media(max-width:560px){.checks label.ai-chip{padding:9px 15px;font-size:14px}.ai-other input{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.checks label.ai-chip,.ai-tick,.ai-other{transition:none}}
 .cat-tag{background:rgba(46,229,157,.16);font-weight:700}.best-tag{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#f2c94c,#e8a91c);color:#3a2a00;border-color:transparent;font-weight:800}.best-tag .ic{width:14px;height:14px}
+
+/* hero v2 reference-led: Linear glow+grid, Stripe mesh, Framer floating cards/marquee, Vercel stats bar */
+.hero{margin:22px 0 8px;padding:58px 24px 34px;border:1px solid var(--line);border-radius:30px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 55% 70% at 18% 0%,rgba(46,229,157,.20),transparent 65%),radial-gradient(ellipse 50% 65% at 84% 8%,rgba(242,201,76,.16),transparent 65%),radial-gradient(ellipse 70% 60% at 50% 115%,rgba(46,229,157,.12),transparent 70%),linear-gradient(180deg,var(--card2),var(--card));box-shadow:0 24px 60px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.10)}
+[data-theme=light] .hero{background:radial-gradient(ellipse 55% 70% at 18% 0%,rgba(46,229,157,.24),transparent 65%),radial-gradient(ellipse 50% 65% at 84% 8%,rgba(242,201,76,.22),transparent 65%),radial-gradient(ellipse 70% 60% at 50% 115%,rgba(46,229,157,.14),transparent 70%),linear-gradient(180deg,#fff,#eef7f0);box-shadow:0 24px 55px rgba(6,95,70,.13),inset 0 1px 0 #fff}
+.hero::before{inset:0;height:auto;background-image:linear-gradient(rgba(46,229,157,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(46,229,157,.09) 1px,transparent 1px);background-size:42px 42px;filter:none;-webkit-mask-image:radial-gradient(ellipse 75% 80% at 50% 35%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 75% 80% at 50% 35%,#000 30%,transparent 78%);z-index:-1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;border:1px solid rgba(46,229,157,.4);background:rgba(46,229,157,.10);backdrop-filter:blur(8px);font-size:13.5px;font-weight:700;color:var(--green)}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(46,229,157,.55);animation:pulseDot 2s infinite}
+@keyframes pulseDot{70%{box-shadow:0 0 0 8px rgba(46,229,157,0)}100%{box-shadow:0 0 0 0 rgba(46,229,157,0)}}
+.hero h1{font-size:clamp(40px,6.2vw,68px);line-height:1.16;margin:18px auto 12px}
+.hero h1 .g{background:linear-gradient(120deg,var(--green),#7bf0bd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .y{background:linear-gradient(120deg,var(--gold),#e8a91c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .cta .btn{padding:14px 26px;font-size:16px;border-radius:999px}
+.float-card{position:absolute;top:64px;width:196px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 22px 44px rgba(0,0,0,.28);z-index:0;opacity:.92;pointer-events:none}
+.float-card .fc-bar{display:flex;gap:5px;padding:8px 10px;background:rgba(127,180,150,.14)}
+.float-card .fc-bar i{width:8px;height:8px;border-radius:50%}
+.float-card img{display:block;width:100%;height:118px;object-fit:cover;object-position:top}
+.float-l{left:26px;transform:rotate(-5deg);animation:floaty 7s ease-in-out infinite}
+.float-r{right:26px;top:118px;transform:rotate(5deg);animation:floaty 8s ease-in-out infinite reverse}
+@keyframes floaty{50%{translate:0 -10px}}
+@media(max-width:1080px){.float-card{display:none}}
+.ai-marquee{margin:24px auto 0;max-width:640px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.ai-track{display:flex;gap:9px;width:max-content;animation:marquee 26s linear infinite}
+.ai-marquee:hover .ai-track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.ai-track span{flex:0 0 auto;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(127,180,150,.10);backdrop-filter:blur(6px);font-size:13.5px;font-weight:600;color:var(--muted)}
+.stats{display:flex;max-width:560px;margin:22px auto 0;padding:6px;border-radius:20px;border:1px solid var(--line);background:rgba(127,180,150,.08);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+.stat{flex:1;padding:12px 6px;border:0;background:none;box-shadow:none}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{font-size:27px}
+@media(max-width:560px){.hero{margin:14px 0 4px;padding:34px 16px 24px;border-radius:24px}.hero h1{font-size:34px}.hero .cta .btn{padding:12px 10px;font-size:14.5px}.stat b{font-size:22px}.ai-marquee{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.float-card,.ai-track,.hero-badge i{animation:none}}
 </style>
 </head>
 <body>
@@ -591,13 +622,16 @@ footer .wrap{position:relative;z-index:1}
 
 <main class="wrap">
   <div class="hero">
+    <span class="hero-badge"><i></i><span data-i18n="pill">বাংলাদেশের Vibe Coder-দের ঘর</span></span>
+    <div class="float-card float-l" aria-hidden="true"><div class="fc-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><img src="https://image.thum.io/get/width/480/crop/300/maxAge/86400/https://dcucore.vercel.app" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>
+    <div class="float-card float-r" aria-hidden="true"><div class="fc-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><img src="https://image.thum.io/get/width/480/crop/300/maxAge/86400/https://unseenbangladesh.com" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>
     <h1 id="heroTitle">AI দিয়ে <span class="g">বানাই</span>,<br>সবাইকে <span class="y">দেখাই</span></h1>
     <p data-i18n="heroP">বাংলাদেশে AI দিয়ে বানানো ওয়েবসাইট ও অ্যাপ।</p>
     <div class="cta">
       <a class="btn" href="/projects" data-route="/projects" data-i18n="seeProjects" data-ic="arrowDown">প্রজেক্ট দেখুন</a>
       <a class="btn ghost" href="/submit" data-route="/submit" data-i18n="submitMine" data-ic="rocket">প্রজেক্ট জমা দিন</a>
     </div>
-    <div class="ai-row" aria-label="AI tools"><span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>Lovable</span><span>Cursor</span><span>Antigravity</span></div>
+    <div class="ai-marquee" aria-label="AI tools"><div class="ai-track"><span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>Lovable</span><span>Cursor</span><span>Antigravity</span><span>v0</span><span>Bolt</span><span>Replit</span><span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>Lovable</span><span>Cursor</span><span>Antigravity</span><span>v0</span><span>Bolt</span><span>Replit</span></div></div>
     <div class="stats">
       <div class="stat"><b id="statProjects">0</b><small data-i18n="statProjects">প্রজেক্ট</small></div>
       <div class="stat"><b id="statCats">0</b><small data-i18n="statCats">ক্যাটাগরি</small></div>
