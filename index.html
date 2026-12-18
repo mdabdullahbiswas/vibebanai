@@ -1613,17 +1613,10 @@ async function loadAiTools(){
 }
 renderAiChecks([]);
 
-const PROJECTS=[
- {name:"DCUCore",cat:"শিক্ষা",desc:"ঢাকা সেন্ট্রাল বিশ্ববিদ্যালয়ের শিক্ষার্থীদের জন্য ফ্রি টুলস — কভার পেজ, লাইব্রেরি, ক্যালেন্ডারসহ অনেক কিছু।",url:"https://dcucore.vercel.app",cls:"c1",short:"DCU"},
- {name:"MyHayat",cat:"ইসলামিক",desc:"নামাজের সময়, হিসাব-নিকাশ আর দৈনন্দিন জীবনের দরকারি সবকিছু এক অ্যাপে।",url:"https://myhayat.vercel.app",cls:"c2",short:"Hayat"},
- {name:"Rail Matrix BD",cat:"টুলস",desc:"বাংলাদেশ রেলওয়ের পুরো রুটের আসন এক নজরে — কোথায় সিট আছে, ভাড়া কত, সব দেখা যায়।",url:"https://rail-matrix-bd.vercel.app",cls:"c3",short:"Rail"},
- {name:"Theft Security",cat:"নিরাপত্তা",desc:"হারানো ফোন ও IMEI নম্বরের রেজিস্ট্রি — চুরি যাওয়া ফোন খুঁজে পেতে সাহায্য করে।",url:"https://thiefsecuritybd.cu.ma",cls:"c4",short:"Safe"}
-];
 const grid=document.getElementById('grid'),chipsEl=document.getElementById('chips'),q=document.getElementById('q'),empty=document.getElementById('empty');
-const cats=["সব",...new Set(PROJECTS.map(p=>p.cat))];
 let activeCat="সব";
 const vibes=JSON.parse(localStorage.getItem('vibebanai-vibes')||'{}');
-function allProjects(){return dbLoaded?dbProjects:PROJECTS}
+function allProjects(){return dbProjects}
 function updateStats(){const all=dbLoaded?dbProjects:[];document.getElementById('statProjects').textContent=all.length;document.getElementById('statCats').textContent=new Set(all.map(p=>p.cat)).size;const sf=document.getElementById('statFound');if(sf)sf.textContent=(typeof CURATED!=='undefined'?CURATED.length:0)} updateStats();
 
 function renderChips(){chipsEl.innerHTML='';const cats=["সব",...new Set(allProjects().map(p=>p.cat))];cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===activeCat?' on':'');b.textContent=catLabel(c);b.onclick=()=>{activeCat=c;renderChips();render()};chipsEl.appendChild(b)})} renderChips();
