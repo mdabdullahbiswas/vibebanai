@@ -452,9 +452,18 @@ function openDetail(id){
   document.getElementById('detVote').onclick=async e=>{await toggleVote(p.id,e.currentTarget);openDetail(p.id)};
   document.getElementById('detCmt').onclick=()=>{closeDetail();openComments(p.id,p.name)};
   document.getElementById('detShare').onclick=async e=>{
-    const url=location.origin+location.pathname+'?project='+p.id;
-    if(navigator.share){try{await navigator.share({title:p.name+' — VibeBanai',text:p.desc,url})}catch(_){}}
-    else{try{await navigator.clipboard.writeText(url);e.currentTarget.textContent='✅ লিংক কপি হয়েছে'}catch(_){prompt('লিংকটা কপি করুন:',url)}}
+    const url=location.origin+location.pathname+'?project='+p.id,btn=e.currentTarget;
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:p.name+' — VibeBanai',text:p.desc,url});return}catch(_){}}
+    let ok=false;
+    try{await navigator.clipboard.writeText(url);ok=true}catch(_){
+      const ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);ta.select();
+      try{ok=document.execCommand('copy')}catch(__){}ta.remove();
+    }
+    btn.textContent=ok?'✅ লিংক কপি হয়েছে':'🔗 নিচের লিংকটা কপি করুন';
+    let m=document.getElementById('shareMsg');
+    if(!m){m=document.createElement('input');m.id='shareMsg';m.readOnly=true;m.style.cssText='width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--green);padding:10px 13px;font-size:13.5px';btn.closest('.det-body').appendChild(m)}
+    m.value=url;m.select();
+    setTimeout(()=>{btn.textContent='🔗 শেয়ার'},4000);
   };
 }
 function closeDetail(){document.getElementById('detModal').classList.remove('open');document.body.style.overflow='';history.replaceState(null,'',location.pathname)}
