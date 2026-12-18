@@ -846,6 +846,7 @@ footer{border-top:1px solid var(--line)}
 
 @media(min-width:761px){.hero h1{white-space:nowrap;font-size:clamp(44px,5.2vw,68px)}.hbr{display:none}}
 .hero{padding-top:72px!important;padding-bottom:64px!important}.hero-badge{margin-bottom:28px!important}.hero h1{margin-bottom:40px!important}.ai-marquee{margin-top:0!important;margin-bottom:40px!important}.ai-track span{border-color:rgba(15,23,42,.07)!important;box-shadow:0 1px 2px rgba(15,23,42,.04)!important}.stats{gap:18px!important}.stat{border:1px solid rgba(15,23,42,.07)!important;box-shadow:0 1px 3px rgba(15,23,42,.05)!important;padding:26px 16px!important}#weeklySec{margin-top:56px!important}.weekly{border-color:rgba(217,119,6,.28)!important;padding:30px!important;box-shadow:0 1px 3px rgba(15,23,42,.05)!important}section{scroll-margin-top:84px}@media(max-width:560px){.hero{padding-top:48px!important;padding-bottom:44px!important}.hero h1{margin-bottom:30px!important}.ai-marquee{margin-bottom:30px!important}#weeklySec{margin-top:40px!important}.weekly{padding:22px!important}}
+.wrow{cursor:pointer;padding:16px 18px!important}.wrow b{font-size:18px}.wrow .wv{color:var(--muted)}.wrow:hover{transform:translateY(-1px)}
 </style>
 </head>
 <body>
@@ -1236,7 +1237,7 @@ async function loadWeekly(){
   const fmt=d=>d.toLocaleDateString(LANG==='en'?'en-GB':'bn-BD',{timeZone:'Asia/Dhaka',day:'numeric',month:'long'});
   document.getElementById('weeklySub').textContent=fmt(start)+' – '+fmt(end);
   document.getElementById('weeklyList').innerHTML=weeklyTop.map((p,i)=>
-    `<a class="wrow" href="/project/${p.id}" data-proj-link="${p.id}"><span class="rank r${i+1}" aria-label="${i+1}">${icon('medal')}</span><b>${esc(p.name)}<small>${esc(catLabel(p.cat))} · ${esc(p.desc)}</small></b><span class="wv">${icon('heart')}${p.weekVotes}</span></a>`).join('');
+    `<a class="wrow" href="/project/${p.id}" data-proj-link="${p.id}"><span class="rank r${i+1}" aria-label="${i+1}">${icon('medal')}</span><b>${esc(p.name)}</b><span class="wv">${icon('arrowUR')}</span></a>`).join('');
   document.querySelectorAll('#weeklyList [data-proj-link]').forEach(a=>a.onclick=e=>{e.preventDefault();openDetail(a.dataset.projLink)});
 }
 async function refreshAuth(){
