@@ -513,6 +513,47 @@ footer .wrap{position:relative;z-index:1}
 #editModal{z-index:120}.edit-body{overflow-y:auto;padding:16px 17px}
 .edit-body .checks{display:flex;flex-wrap:wrap;gap:7px}
 @media(max-width:560px){.editform input,.editform textarea,.editform select{font-size:16px}.edit-body{padding:14px}}
+
+/* ===== showcase cards v2 — reference-led (Product Hunt 5:3 real UI, Behance/Dribbble 4:3 focal cover, Awwwards editorial whitespace, Mobbin padded screenshot card, Framer browser chrome, Webflow lift+zoom) ===== */
+.grid{gap:26px}
+.card{border-radius:24px;padding:14px 14px 6px;overflow:hidden;background:linear-gradient(180deg,var(--card2),var(--card));box-shadow:0 2px 6px rgba(0,0,0,.14),0 18px 44px rgba(0,0,0,.20);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s}
+[data-theme=light] .card{background:linear-gradient(180deg,#fff,#f4faf5);box-shadow:0 2px 6px rgba(6,95,70,.05),0 20px 44px rgba(6,95,70,.11)}
+.card:hover{transform:translateY(-5px);border-color:rgba(46,229,157,.5);box-shadow:0 4px 10px rgba(0,0,0,.16),0 30px 64px rgba(0,0,0,.30)}
+[data-theme=light] .card:hover{box-shadow:0 4px 10px rgba(6,95,70,.07),0 30px 60px rgba(6,95,70,.17)}
+.cover{height:auto;aspect-ratio:auto;display:block;position:relative;overflow:visible;background:none!important;animation:none}
+.cover::after{display:none}
+.browser{border:1px solid rgba(46,229,157,.24);border-radius:16px;overflow:hidden;background:#0a1c12;box-shadow:0 14px 36px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.10)}
+[data-theme=light] .browser{background:#eef5f0;border-color:rgba(6,95,70,.20);box-shadow:0 14px 34px rgba(6,95,70,.16),inset 0 1px 0 #fff}
+.chrome{height:38px;display:flex;align-items:center;gap:12px;padding:0 14px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border-bottom:1px solid rgba(46,229,157,.18)}
+[data-theme=light] .chrome{background:linear-gradient(180deg,#fff,#edf5ef);border-bottom-color:rgba(6,95,70,.14)}
+.dots{display:flex;gap:7px;flex:0 0 auto}.dots i{width:11px;height:11px;border-radius:50%;display:block;box-shadow:inset 0 1px 1px rgba(255,255,255,.55)}
+.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.urlpill{flex:1;min-width:0;max-width:340px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:6px;height:24px;padding:0 14px;border-radius:999px;background:rgba(0,0,0,.30);border:1px solid rgba(255,255,255,.08);color:#b9d6c5;font-family:Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-theme=light] .urlpill{background:rgba(6,95,70,.08);border-color:rgba(6,95,70,.10);color:#41634f}
+.urlpill .ic{width:11px;height:11px;flex:0 0 auto;opacity:.75}
+.chrome .sp{width:47px;flex:0 0 auto}
+.viewport{position:relative;aspect-ratio:8/5;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--card2),var(--card))}
+.viewport img.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;z-index:1;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.card:hover .viewport img.shot{transform:scale(1.045)}
+.viewport::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(180deg,transparent,rgba(2,12,7,.34));z-index:1;pointer-events:none}
+.viewport .big{position:relative;z-index:0}
+.viewport .cat{top:12px;left:12px;z-index:2}
+.viewport .badge{top:12px;right:12px;z-index:2}
+.card .body{padding:18px 8px 14px;gap:7px}
+.card h3{font-size:21px;line-height:1.3;font-weight:700}
+.card .desc{font-size:15px;line-height:1.6;min-height:3.2em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+.maker{font-size:13.5px;margin-top:2px}
+.meta{margin-top:3px}
+.card .foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);align-items:center;gap:8px}
+.card .foot .visit{flex:0 0 auto;padding:10px 20px;border-radius:999px;font-size:14.5px}
+.card .foot .vibe,.card .foot .cmtbtn{padding:9px 15px;border-radius:999px;font-size:14px}
+.card .foot .prevbtn{margin-left:auto}
+.prevbtn{align-self:flex-start;margin:10px 0 4px;padding:8px 16px}
+@media(min-width:761px){.wrap{max-width:1280px}.cover{height:auto}.card .body{padding:20px 10px 16px}.card h3{font-size:22px}.card .desc{font-size:15.5px}}
+@media(max-width:760px){.grid{gap:20px}.card{padding:11px 11px 4px;border-radius:20px}.browser{border-radius:14px}.chrome{height:34px;padding:0 11px;gap:9px}.dots i{width:10px;height:10px}.chrome .sp{width:41px}.urlpill{font-size:11.5px;height:22px}.card .body{padding:15px 5px 12px}.card h3{font-size:19px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr;gap:18px}.cover{height:auto}.card:hover{transform:none}.card:hover .viewport img.shot{transform:none}.card .foot{flex-wrap:nowrap}.card .foot .visit{flex:0 0 auto;padding:10px 18px;font-size:14.5px}.card .foot .vibe,.card .foot .cmtbtn{flex:0 0 auto;padding:9px 14px}.card .foot a.visit:nth-of-type(2){padding:10px 16px}}
+@media(max-width:380px){.cover{height:auto}.urlpill{max-width:190px}.card .foot .visit{padding:10px 14px}.card .foot .vibe,.card .foot .cmtbtn{padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){.card:hover,.card:hover .viewport img.shot{transform:none}}
 </style>
 </head>
 <body>
@@ -690,7 +731,8 @@ upload:'<path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M3 15v4a2 2 0 0 0 2 2h14a2
 grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
 logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
 chevUp:'<path d="m18 15-6-6-6 6"/>',
-trash:'<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/>'
+trash:'<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/>',
+lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
 };
 const icon=n=>n==='flag'
  ?'<svg class="flag-ic" viewBox="0 0 30 22" aria-hidden="true"><rect width="30" height="22" rx="3" fill="#006a4e"/><circle cx="13.5" cy="11" r="6.5" fill="#f42a41"/></svg>'
@@ -857,7 +899,7 @@ const CURATED=[
  {name:'DCU Get Together',cat:'শিক্ষা',cls:'c4',short:'DG',url:'https://dcu-get-together.onrender.com/',maker:'',ai:'',src:'https://dcu-get-together.onrender.com/',bn:'DCU গেট-টুগেদার।',en:'DCU get-together.'}
 ];
 function renderFound(){const g=document.getElementById('foundGrid');if(!g)return;
-  g.innerHTML=CURATED.map((p,i)=>`<article class="card"><div class="cover ${p.cls}">${coverImg(p.url)}<span class="cat">${esc(catLabel(p.cat))}</span><span class="big">${esc(p.short)}</span></div>
+  g.innerHTML=CURATED.map((p,i)=>`<article class="card"><div class="cover ${p.cls}">${browserFrame(p.url,coverImg(p.url)+`<span class="cat">${esc(catLabel(p.cat))}</span><span class="big">${esc(p.short)}</span>`)}</div>
   <div class="body"><h3>${esc(p.name)}</h3><p class="desc">${esc(LANG==='en'?p.en:p.bn)}</p>
   ${p.maker?`<span class="maker">${icon('user')}${esc(p.maker)}</span>`:''}
   ${p.ai?`<div class="meta"><span class="tag">${esc(p.ai)}</span></div>`:''}
@@ -868,6 +910,8 @@ function renderFound(){const g=document.getElementById('foundGrid');if(!g)return
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const prevUrl=(url,w,crop)=>'https://image.thum.io/get/width/'+w+(crop?'/crop/'+crop:'/fullpage')+'/maxAge/86400/'+url;
 const coverImg=(url,shot,eager)=>`<img class="shot" src="${esc(shot||prevUrl(url,1280,800))}" alt="Project preview" width="1280" height="800" decoding="async" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} onerror="this.remove()">`;
+const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return String(u||'').replace(/^https?:\/\//,'').split('/')[0]}};
+const browserFrame=(url,inner)=>`<div class="browser"><div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="urlpill">${icon('lock')}${esc(hostOf(url))}</span><span class="sp"></span></div><div class="viewport">${inner}</div></div>`;
 function gallery(url,shot){const items=[...(shot?[[shot,t('prevShot'),'','image',900,600]]:[]),[prevUrl(url,1200,750),t('prevDesktop'),'','monitor',1200,750],[prevUrl(url,390,700),t('prevMobile'),'mob','phone',390,700],[prevUrl(url,900,0),t('prevFull'),'','file',900,1200]];
   return `<div class="gal">${items.map(([src,label,cls,ic,w,h])=>`<figure class="${cls}"><a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(label)}" width="${w}" height="${h}" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"></a><figcaption>${icon(ic)}${label}</figcaption></figure>`).join('')}</div><p class="prev-note" style="margin:0">${icon('camera')}${t('previewNote')}</p>`}
 async function loadDbProjects(){
@@ -1238,7 +1282,7 @@ function render(){
   const term=q.value.trim().toLowerCase();
   const list=allProjects().filter(p=>(activeCat==="সব"||p.cat===activeCat)&&(!term||(p.name+' '+p.cat+' '+p.desc).toLowerCase().includes(term)));
   grid.innerHTML=list.map((p,i)=>`<article class="card">
-    <div class="cover ${p.cls}" ${p.id?`data-detail="${p.id}"`:''}>${coverImg(p.url,p.shot,i===0)}<span class="cat">${esc(catLabel(p.cat))}</span>${weeklyTop.some(w=>w.id===p.id)?`<span class="badge">${icon('trophy')}${t('best')} ${weeklyTop.findIndex(w=>w.id===p.id)+1}</span>`:''}<span class="big">${esc(p.short)}</span></div>
+    <div class="cover ${p.cls}" ${p.id?`data-detail="${p.id}"`:''}>${browserFrame(p.url,coverImg(p.url,p.shot,i===0)+`<span class="cat">${esc(catLabel(p.cat))}</span>${weeklyTop.some(w=>w.id===p.id)?`<span class="badge">${icon('trophy')}${t('best')} ${weeklyTop.findIndex(w=>w.id===p.id)+1}</span>`:''}<span class="big">${esc(p.short)}</span>`)}</div>
     <div class="body"><h3>${p.id?`<a href="/project/${p.id}" data-proj-link="${p.id}">${esc(p.name)}</a>`:esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p>
     ${p.maker?`<button class="maker" data-maker="${p.owner}">${p.maker.avatar_url?`<img src="${esc(p.maker.avatar_url)}" alt="" width="22" height="22" loading="lazy" decoding="async">`:`<span class="ava">${esc((p.maker.name||'ন').slice(0,1))}</span>`}${esc(p.maker.name||'নির্মাতা')}${p.maker.district?' · '+esc(p.maker.district):''}</button>`:''}
     <div class="meta"><span class="tag">${p.ai&&p.ai.length?esc(p.ai.join(', ')):t('aiMade')}</span><span class="tag gold">${t('liveTag')}</span></div>
