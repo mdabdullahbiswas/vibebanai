@@ -843,8 +843,30 @@ footer{border-top:1px solid var(--line)}
 body.profile-view .hero,body.profile-view #weeklySec,body.profile-view #projects,body.profile-view #found,body.profile-view #how,body.profile-view #submit{display:none!important}
 #profilePage{display:none}body.profile-view #profilePage{display:block}
 .profile-shell{max-width:920px;margin:28px auto 8px}
-.profile-cover{height:132px;border-radius:24px 24px 0 0;position:relative;overflow:hidden;background:radial-gradient(600px 220px at 85% -40%,rgba(217,119,6,.35),transparent 60%),radial-gradient(700px 260px at 10% 120%,rgba(16,185,129,.5),transparent 60%),linear-gradient(115deg,#052e22,#065f46 55%,#0a7a5c);border:1px solid var(--line);border-bottom:0}
-.profile-cover::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(180deg,#000,transparent 90%)}
+.profile-cover{height:196px;border-radius:24px 24px 0 0;position:relative;overflow:hidden;border:1px solid var(--line);border-bottom:0;background:radial-gradient(560px 240px at 88% -30%,rgba(217,119,6,.38),transparent 62%),radial-gradient(720px 300px at 8% 130%,rgba(16,185,129,.55),transparent 62%),linear-gradient(115deg,#04241b,#065f46 58%,#0a7a5c)}
+.profile-cover::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 92%);mask-image:linear-gradient(180deg,#000,transparent 92%)}
+.profile-cover::after{content:"";position:absolute;inset:auto 0 0;height:64px;background:linear-gradient(180deg,transparent,var(--bg2));z-index:3;pointer-events:none}
+.cover-collage{position:absolute;inset:0;z-index:1}
+.cover-shot{position:absolute;width:272px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.38))}
+.cover-shot .browser{border-radius:12px;border-color:rgba(255,255,255,.22)}
+.cover-shot .chrome{height:23px;padding:0 10px;gap:8px}
+.cover-shot .dots{gap:5px}.cover-shot .dots i{width:7px;height:7px}
+.cover-shot .chrome .sp{width:31px}
+.cover-shot .urlpill{height:16px;font-size:9.5px;padding:0 9px;max-width:170px}
+.cover-shot .urlpill .ic{width:8px;height:8px}
+.cover-shot .viewport{aspect-ratio:16/10}
+.cover-shot:nth-child(1){right:34px;top:26px;transform:rotate(2.5deg);z-index:3}
+.cover-shot:nth-child(2){right:238px;top:52px;width:238px;transform:rotate(-3.5deg);z-index:2;opacity:.96}
+.cover-shot:nth-child(3){right:420px;top:20px;width:208px;transform:rotate(4deg);z-index:1;opacity:.88}
+.cover-collage.n1 .cover-shot{right:56px;top:22px;width:300px;transform:rotate(2deg)}
+.cover-collage.n2 .cover-shot:nth-child(1){right:44px}
+.cover-collage.n2 .cover-shot:nth-child(2){right:282px;top:44px}
+.cover-pills{position:absolute;right:28px;top:50%;transform:translateY(-58%);z-index:2;display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-end;max-width:430px}
+.cover-pills span{padding:8px 17px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);color:#ecfdf5;font-size:14px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.cover-pills span:nth-child(odd){transform:translateY(7px) rotate(-1.5deg)}
+.cover-pills span:nth-child(even){transform:rotate(1.5deg)}
+@media(max-width:640px){.profile-cover{height:148px;border-radius:18px 18px 0 0}.cover-shot{width:196px}.cover-shot:nth-child(1){right:14px;top:20px}.cover-shot:nth-child(2){right:172px;top:42px;width:172px}.cover-shot:nth-child(3){display:none}.cover-collage.n1 .cover-shot{right:22px;width:216px}.cover-collage.n2 .cover-shot:nth-child(2){right:186px}.cover-pills{right:16px;max-width:250px}.cover-pills span{padding:6px 13px;font-size:12.5px}}
+@media(prefers-reduced-motion:no-preference){.cover-shot{animation:coverFloat 7s ease-in-out infinite}.cover-shot:nth-child(2){animation-delay:-2.4s}.cover-shot:nth-child(3){animation-delay:-4.6s}@keyframes coverFloat{0%,100%{margin-top:0}50%{margin-top:-6px}}}
 .profile-card{background:var(--bg2);border:1px solid var(--line);border-radius:0 0 24px 24px;padding:0 28px 22px;position:relative;box-shadow:0 10px 30px rgba(15,23,42,.07)}
 .profile-top{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
 .profile-ava{width:104px;height:104px;border-radius:50%;border:4px solid var(--bg2);box-shadow:0 0 0 2px rgba(5,150,105,.35),0 8px 20px rgba(15,23,42,.18);margin-top:-52px;object-fit:cover;background:var(--card2);flex:0 0 auto;position:relative;z-index:1}
@@ -888,7 +910,7 @@ body.profile-view .hero,body.profile-view #weeklySec,body.profile-view #projects
 .profile-panel .adminbox{display:block;margin-top:0}
 .profile-empty{text-align:center;color:var(--muted);padding:34px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:20px}
 .profile-empty .btn{margin-top:14px}
-@media(max-width:640px){.profile-shell{margin-top:16px}.profile-cover{height:96px;border-radius:18px 18px 0 0}.profile-card{padding:0 16px 18px;border-radius:0 0 18px 18px}.profile-ava{width:80px;height:80px;margin-top:-40px}.profile-id h2{font-size:23px}.profile-actions{width:100%}.profile-actions .btn{flex:1;justify-content:center}.profile-card .socials{margin-left:0}.profile-proj{flex-wrap:wrap}.profile-proj img{width:100%;height:150px}.pp-actions{flex-direction:row;width:100%}.pp-actions .btn{flex:1}.profile-edit-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.profile-shell{margin-top:16px}.profile-card{padding:0 16px 18px;border-radius:0 0 18px 18px}.profile-ava{width:80px;height:80px;margin-top:-40px}.profile-id h2{font-size:23px}.profile-actions{width:100%}.profile-actions .btn{flex:1;justify-content:center}.profile-card .socials{margin-left:0}.profile-proj{flex-wrap:wrap}.profile-proj img{width:100%;height:150px}.pp-actions{flex-direction:row;width:100%}.pp-actions .btn{flex:1}.profile-edit-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1461,9 +1483,14 @@ async function openProfile(ownerId,opts={}){
     .filter(([k])=>soc[k]).map(([k,label])=>`<a href="${esc(soc[k])}" target="_blank" rel="noopener">${k==='website'?icon('globe'):brand(k)}${label}</a>`).join('');
   const isAdmin=isMe&&myProfile?.is_admin;
   let tab=opts.tab||page.dataset.tab||'projects';if(!isMe||(tab==='admin'&&!isAdmin))tab='projects';
+  const coverProjects=mine.slice(0,3);
+  const coverAi=[...new Set(mine.flatMap(p=>p.ai||[]))].slice(0,6);
+  const coverHTML=coverProjects.length
+    ?`<div class="cover-collage n${coverProjects.length}">${coverProjects.map(p=>`<div class="cover-shot">${browserFrame(p.url,`<img class="shot" src="${esc(p.shot||prevUrl(p.url,640,400))}" alt="" width="640" height="400" loading="lazy" decoding="async" onerror="this.remove()">`)}</div>`).join('')}</div>`
+    :`<div class="cover-pills">${(coverAi.length?coverAi:['Claude','ChatGPT','Gemini','Lovable','Cursor']).map(a=>`<span>${esc(a)}</span>`).join('')}</div>`;
   page.innerHTML=`
    <div class="profile-shell">
-    <div class="profile-cover" aria-hidden="true"></div>
+    <div class="profile-cover" aria-hidden="true">${coverHTML}</div>
     <div class="profile-card">
       <div class="profile-top">
         ${prof.avatar_url?`<img class="profile-ava" src="${esc(prof.avatar_url)}" alt="" width="108" height="108" decoding="async">`:`<span class="profile-ava profile-ava-fallback">${esc((prof.name||'ন').slice(0,1))}</span>`}
