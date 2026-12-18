@@ -651,7 +651,7 @@ footer .wrap{position:relative;z-index:1}
 const SUPABASE_URL="https://lqjxluewhrobxotmfkpr.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_D0TaRJASdcmHpC7-ED73AQ_ehL7I_4R";
 let sb=null;/* created in initSb() after the deferred Supabase script loads */
-let currentUser=null,myProfile=null,dbProjects=[],myVotes=new Set(),cmtProject=null,weeklyTop=[];
+let currentUser=null,myProfile=null,dbProjects=[],dbLoaded=false,myVotes=new Set(),cmtProject=null,weeklyTop=[];
 
 
 /* ---- one consistent icon set: 24 viewBox, stroke 1.8, round caps ---- */
@@ -872,9 +872,10 @@ async function loadDbProjects(){
   if(!sb)return;
   const {data,error}=await sb.from('projects').select('*,votes(count),comments(count),profiles!projects_owner_fkey(name,avatar_url,district,bio,socials)').eq('status','approved').order('approved_at',{ascending:false,nullsFirst:false});
   if(error){console.warn(error);return}
+  dbLoaded=true;
   dbProjects=(data||[]).map((p,i)=>({id:p.id,name:p.name,cat:p.category,desc:p.tagline,url:p.live_url,shot:p.screenshot_url,ai:p.ai_tools||[],cls:'c'+(i%4+1),short:p.name.slice(0,6),voteCount:p.votes?.[0]?.count??0,cmtCount:p.comments?.[0]?.count??0,owner:p.owner,maker:p.profiles,story:p.story,github:p.github_url,days:p.days,backend:p.backend,costType:p.cost_type,costMonthly:p.cost_monthly,audience:p.audience,created:p.approved_at||p.created_at,db:true}));
   await loadWeekly();
-  updateStats();render();
+  updateStats();if(typeof renderChips==='function')renderChips();render();
   if(pendingRoute){const r=pendingRoute;pendingRoute=null;applyRoute(r,{fromPop:true})}
 }
 function weekStartDhaka(){
@@ -1227,10 +1228,10 @@ const grid=document.getElementById('grid'),chipsEl=document.getElementById('chip
 const cats=["সব",...new Set(PROJECTS.map(p=>p.cat))];
 let activeCat="সব";
 const vibes=JSON.parse(localStorage.getItem('vibebanai-vibes')||'{}');
-function allProjects(){const urls=new Set(dbProjects.map(p=>p.url.toLowerCase()));return [...dbProjects,...PROJECTS.filter(p=>!urls.has(p.url.toLowerCase()))]}
+function allProjects(){return dbLoaded?dbProjects:PROJECTS}
 function updateStats(){const all=allProjects();document.getElementById('statProjects').textContent=all.length;document.getElementById('statCats').textContent=new Set(all.map(p=>p.cat)).size;const sf=document.getElementById('statFound');if(sf)sf.textContent=(typeof CURATED!=='undefined'?CURATED.length:0)} updateStats();
 
-function renderChips(){chipsEl.innerHTML='';cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===activeCat?' on':'');b.textContent=catLabel(c);b.onclick=()=>{activeCat=c;renderChips();render()};chipsEl.appendChild(b)})} renderChips();
+function renderChips(){chipsEl.innerHTML='';const cats=["সব",...new Set(allProjects().map(p=>p.cat))];cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===activeCat?' on':'');b.textContent=catLabel(c);b.onclick=()=>{activeCat=c;renderChips();render()};chipsEl.appendChild(b)})} renderChips();
 function render(){
   const term=q.value.trim().toLowerCase();
   const list=allProjects().filter(p=>(activeCat==="সব"||p.cat===activeCat)&&(!term||(p.name+' '+p.cat+' '+p.desc).toLowerCase().includes(term)));
