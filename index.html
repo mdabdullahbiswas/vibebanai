@@ -1205,6 +1205,17 @@ const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){re
 const browserFrame=(url,inner)=>`<div class="browser"><div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="urlpill">${icon('lock')}${esc(hostOf(url))}</span><span class="sp"></span></div><div class="viewport">${inner}</div></div>`;
 function gallery(url,shot){const desk=[prevUrl(url,1200,750),t('prevDesktop'),'','monitor',1200,750],mob=[prevUrl(url,390,700),t('prevMobile'),'mob','phone',390,700];const isMob=matchMedia('(max-width:760px)').matches;const items=isMob?[mob,desk]:[desk,mob];
   return `<div class="gal">${items.map(([src,label,cls,ic,w,h])=>`<figure class="${cls}"><a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(label)}" width="${w}" height="${h}" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"></a><figcaption>${icon(ic)}${label}</figcaption></figure>`).join('')}</div><p class="prev-note" style="margin:0">${icon('camera')}${t('previewNote')}</p>`}
+async function loadDbProjects(){
+  if(!sb)return;
+  const {data,error}=await sb.from('projects').select('*,votes(count),comments(count),profiles!projects_owner_fkey(name,avatar_url,district,bio,socials)').eq('status','approved').order('approved_at',{ascending:false,nullsFirst:false});
+  if(error){console.warn(error);return}
+  dbLoaded=true;
+  dbProjects=(data||[]).map((p,i)=>({id:p.id,name:p.name,cat:p.category,desc:p.tagline,url:p.live_url,shot:p.screenshot_url,ai:p.ai_tools||[],cls:'c'+(i%4+1),short:p.name.slice(0,6),voteCount:p.votes?.[0]?.count??0,cmtCount:p.comments?.[0]?.count??0,owner:p.owner,maker:p.profiles,story:p.story,github:p.github_url,days:p.days,backend:p.backend,costType:p.cost_type,costMonthly:p.cost_monthly,audience:p.audience,created:p.approved_at||p.created_at,db:true}));
+  mergeAiOptions(dbProjects.flatMap(p=>p.ai||[]));loadAiTools();
+  await loadWeekly();
+  updateStats();if(typeof renderChips==='function')renderChips();render();
+  if(pendingRoute){const r=pendingRoute;pendingRoute=null;applyRoute(r,{fromPop:true})}
+}
 function weekStartDhaka(){
   const now=new Date();
   const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'}).formatToParts(now);
