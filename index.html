@@ -654,7 +654,7 @@ footer .wrap{position:relative;z-index:1}
 [data-theme=dark] .hero .stat small{color:#CBD5E1}
 @media(max-width:560px){.hero{padding:38px 16px 26px;border-radius:24px}.hero h1{font-size:36px;line-height:1.22}.hero p{font-size:15px}.hero .cta{flex-wrap:nowrap}.hero .cta .btn{flex:1;justify-content:center;padding:13px 8px;font-size:14.5px;white-space:nowrap}.ai-marquee{max-width:100%}.stats{max-width:100%}.hero .stat{padding:12px 4px 10px}.hero .stat b{font-size:23px}}
 @media(max-width:380px){.hero h1{font-size:32px}.hero .cta .btn{font-size:13.5px}}
-[data-theme=light] header .btn{color:#fff!important}
+[data-theme=light] header a.btn{color:#fff!important}[data-theme=light] #loginBtn{color:#111827!important;background:#fff}
 
 /* v4: premium dark editorial (user spec) — default dark, light preserved */
 html[data-theme=dark]{--bg:#0B0F17;--bg2:#0E1420;--card:#121826;--card2:#161E30;--line:rgba(255,255,255,.08);--text:#F1F5F9;--muted:#94A3B8;--green:#10B981;--green2:#059669;--gold:#F59E0B;--shadow:0 24px 60px rgba(0,0,0,.45);--shadow-sm:0 12px 32px rgba(0,0,0,.35);--ring:0 0 0 3px rgba(16,185,129,.35)}
@@ -1636,7 +1636,7 @@ const cats=["সব",...new Set(PROJECTS.map(p=>p.cat))];
 let activeCat="সব";
 const vibes=JSON.parse(localStorage.getItem('vibebanai-vibes')||'{}');
 function allProjects(){return dbLoaded?dbProjects:PROJECTS}
-function updateStats(){const all=allProjects();document.getElementById('statProjects').textContent=all.length;document.getElementById('statCats').textContent=new Set(all.map(p=>p.cat)).size;const sf=document.getElementById('statFound');if(sf)sf.textContent=(typeof CURATED!=='undefined'?CURATED.length:0)} updateStats();
+function updateStats(){const all=dbLoaded?dbProjects:[];document.getElementById('statProjects').textContent=all.length;document.getElementById('statCats').textContent=new Set(all.map(p=>p.cat)).size;const sf=document.getElementById('statFound');if(sf)sf.textContent=(typeof CURATED!=='undefined'?CURATED.length:0)} updateStats();
 
 function renderChips(){chipsEl.innerHTML='';const cats=["সব",...new Set(allProjects().map(p=>p.cat))];cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===activeCat?' on':'');b.textContent=catLabel(c);b.onclick=()=>{activeCat=c;renderChips();render()};chipsEl.appendChild(b)})} renderChips();
 function render(){
