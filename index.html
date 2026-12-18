@@ -441,6 +441,70 @@ body,header,.card,.stat,.step,.form,.weekly,.banner,.sheet,.chip,.tgl,.field inp
 @keyframes sheetUp{from{opacity:0;transform:translateY(46px) scale(.985)}to{opacity:1;transform:none}}
 @media(max-width:560px){.card:hover .cover img.shot{transform:none}.wrow .rank{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+/* ===== premium footer ===== */
+footer{position:relative;margin-top:34px;padding:0;color:var(--muted);font-size:14px;text-align:left;overflow:hidden;
+ background:linear-gradient(180deg,rgba(46,229,157,.07),rgba(11,31,21,.72) 42%,rgba(4,18,11,.92));
+ border-top:1px solid rgba(46,229,157,.28)}
+footer::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;
+ background:linear-gradient(90deg,transparent,var(--green) 28%,var(--gold) 52%,var(--green) 76%,transparent);
+ box-shadow:0 2px 18px rgba(46,229,157,.55)}
+footer::after{content:"";position:absolute;inset:-120px 8% auto;height:230px;pointer-events:none;
+ background:radial-gradient(closest-side,rgba(46,229,157,.15),transparent);filter:blur(10px)}
+footer .wrap{position:relative;z-index:1}
+[data-theme=light] footer{background:linear-gradient(180deg,rgba(46,229,157,.10),#eef7f0 45%,#e2f1e7);border-top-color:rgba(6,95,70,.30)}
+[data-theme=light] footer::after{background:radial-gradient(closest-side,rgba(15,191,127,.18),transparent)}
+.foot-top{display:grid;grid-template-columns:minmax(220px,1.5fr) 1fr 1fr;gap:30px;padding:38px 0 28px}
+.foot-brand .logo{justify-content:flex-start;margin:0 0 9px;font-size:21px}
+.foot-brand p{max-width:300px;color:var(--muted);font-size:14.5px;line-height:1.5}
+.foot-social{display:flex;gap:10px;margin-top:16px}
+.foot-social a{position:relative;overflow:hidden;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+ border:1px solid var(--line);background:rgba(46,229,157,.06);backdrop-filter:blur(8px);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10),var(--shadow-sm);transition:transform .18s,border-color .18s,box-shadow .18s}
+.foot-social a .brand{width:21px;height:21px;vertical-align:0}
+.foot-social a::after{content:"";position:absolute;top:0;bottom:0;left:-80%;width:45%;pointer-events:none;
+ background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .5s ease}
+.foot-social a:hover{transform:translateY(-3px);border-color:rgba(46,229,157,.55);box-shadow:0 12px 26px rgba(46,229,157,.24)}
+.foot-social a:hover::after{left:130%}
+.foot-social a:active{transform:scale(.95)}
+[data-theme=light] .foot-social a{background:rgba(255,255,255,.72)}
+.foot-col h4{font-family:Inter,'Hind Siliguri',sans-serif;font-size:12px;font-weight:800;letter-spacing:.18em;
+ text-transform:uppercase;color:var(--gold);margin:3px 0 13px}
+.foot-col a{display:flex;align-items:center;gap:9px;width:fit-content;max-width:100%;padding:6px 10px 6px 7px;margin:0 0 3px -7px;
+ border-radius:999px;color:var(--muted);font-weight:600;font-size:14.5px;white-space:nowrap;
+ transition:transform .18s,color .18s,background .18s}
+.foot-col a .ic{width:17px;height:17px;color:var(--green);transition:transform .18s}
+.foot-col a:hover{color:var(--text);background:rgba(46,229,157,.10);transform:translateX(4px)}
+.foot-col a:hover .ic{transform:scale(1.14)}
+.foot-col a.on{color:var(--green);background:rgba(46,229,157,.13)}
+.foot-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+ border-top:1px solid var(--line);padding:16px 0 calc(18px + env(safe-area-inset-bottom))}
+.copy{display:inline-flex;align-items:center;gap:7px;font-size:13px;opacity:.9;flex-wrap:wrap}
+.copy .flag-ic{width:19px;height:14px}
+.foot-top-btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:7px;
+ font-family:inherit;font-size:13.5px;font-weight:700;color:var(--green);cursor:pointer;
+ border:1px solid rgba(46,229,157,.4);border-radius:999px;padding:8px 15px;
+ background:rgba(46,229,157,.07);backdrop-filter:blur(8px);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10),var(--shadow-sm);transition:transform .18s,box-shadow .18s,background .18s}
+.foot-top-btn .ic{width:16px;height:16px;vertical-align:0;transition:transform .18s}
+.foot-top-btn::after{content:"";position:absolute;top:0;bottom:0;left:-80%;width:45%;pointer-events:none;
+ background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .5s ease}
+.foot-top-btn:hover{transform:translateY(-2px);background:rgba(46,229,157,.14);box-shadow:0 12px 26px rgba(46,229,157,.24)}
+.foot-top-btn:hover::after{left:130%}
+.foot-top-btn:hover .ic{transform:translateY(-2px)}
+.foot-top-btn:active{transform:scale(.96)}
+@media(max-width:560px){
+ footer{margin-top:26px}
+ .foot-top{grid-template-columns:1fr 1fr;gap:24px 14px;padding:30px 0 22px}
+ .foot-brand{grid-column:1/-1;text-align:center}
+ .foot-brand .logo{justify-content:center}
+ .foot-brand p{margin:0 auto}
+ .foot-social{justify-content:center}
+ .foot-col h4{margin-bottom:9px}
+ .foot-col a{font-size:14px;padding:5px 8px 5px 6px}
+ .foot-bottom{justify-content:center;text-align:center}
+ .copy{justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -544,10 +608,31 @@ body,header,.card,.stat,.step,.form,.weekly,.banner,.sheet,.chip,.tgl,.field inp
 </div></div>
 
 <footer><div class="wrap">
-  <div class="logo">Vibe<b>Banai</b></div>
-  <span data-i18n="footer">AI দিয়ে বানাই, সবাইকে দেখাই</span>
-  <div class="foot-links"><a href="/projects" data-route="/projects" data-i18n="navProjects" data-ic="grid">প্রজেক্ট</a><a href="/found" data-route="/found" data-i18n="navFound" data-ic="globe">অনলাইনে পাওয়া</a><a href="/how" data-route="/how" data-i18n="navHow" data-ic="code">কীভাবে কাজ করে</a><a href="/submit" data-route="/submit" data-i18n="navSubmit" data-ic="rocket">প্রজেক্ট জমা দিন</a><a href="https://www.facebook.com/vibebanai" target="_blank" rel="noopener" id="footFb">Facebook</a><a href="/privacy" data-i18n="privacy" data-ic="shield">গোপনীয়তা নীতি</a></div>
-  <div class="copy">© 2026 VibeBanai</div>
+  <div class="foot-top">
+    <div class="foot-brand">
+      <a class="logo" href="/" data-route="/"><span class="mark"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 12l22 42L54 12H43L32 34 21 12z" fill="#2ee59d"/><circle cx="32" cy="56" r="5" fill="#f2c94c"/></svg></span><span style="color:var(--text)">Vibe<b>Banai</b></span></a>
+      <p data-i18n="footer">AI দিয়ে বানাই, সবাইকে দেখাই</p>
+      <div class="foot-social">
+        <a href="https://www.facebook.com/vibebanai" target="_blank" rel="noopener" id="footFb" aria-label="Facebook" title="Facebook"></a>
+        <a href="https://github.com/mdabdullahbiswas/vibebanai" target="_blank" rel="noopener" id="footGh" aria-label="GitHub" title="GitHub"></a>
+      </div>
+    </div>
+    <nav class="foot-col" aria-label="Explore">
+      <h4 data-i18n="footExplore">দেখুন</h4>
+      <a href="/projects" data-route="/projects" data-i18n="navProjects" data-ic="grid">প্রজেক্ট</a>
+      <a href="/found" data-route="/found" data-i18n="navFound" data-ic="globe">অনলাইনে পাওয়া</a>
+      <a href="/how" data-route="/how" data-i18n="footHow" data-ic="code">কীভাবে</a>
+    </nav>
+    <nav class="foot-col" aria-label="Join">
+      <h4 data-i18n="footJoin">যোগ দিন</h4>
+      <a href="/submit" data-route="/submit" data-i18n="navSubmit" data-ic="rocket">প্রজেক্ট জমা দিন</a>
+      <a href="/privacy" data-i18n="privacy" data-ic="shield">গোপনীয়তা নীতি</a>
+    </nav>
+  </div>
+  <div class="foot-bottom">
+    <span class="copy">© 2026 VibeBanai <span aria-hidden="true">·</span> <span id="footFlag"></span><span data-i18n="footMade">বাংলাদেশে তৈরি</span></span>
+    <button class="foot-top-btn" id="footTop" type="button" data-i18n="footTop" data-ic="chevUp">উপরে যান</button>
+  </div>
 </div></footer>
 
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -609,7 +694,10 @@ function paintStaticIcons(){
   document.querySelectorAll('[data-step-ic]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.stepIc)));
   const si=document.getElementById('searchIc');if(si)si.innerHTML=icon('search');
   const ei=document.getElementById('emptyIc');if(ei)ei.innerHTML=icon('search');
-  const fb=document.getElementById('footFb');if(fb)fb.innerHTML=brand('facebook')+'Facebook';
+  const fb=document.getElementById('footFb');if(fb)fb.innerHTML=brand('facebook');
+  const gh=document.getElementById('footGh');if(gh)gh.innerHTML=brand('github');
+  const ff=document.getElementById('footFlag');if(ff)ff.innerHTML=icon('flag');
+  const ft=document.getElementById('footTop');if(ft)ft.onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
 /* scroll reveal */
 const revealIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revealIO.unobserve(e.target)}}),{threshold:.12}):null;
@@ -617,8 +705,8 @@ function revealInit(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>
 
 let LANG=localStorage.getItem('vibebanai-lang')||'bn';
 const T={
-bn:{navProjects:'প্রজেক্ট',navFound:'অনলাইনে পাওয়া',navHow:'কীভাবে কাজ করে',navSubmit:'প্রজেক্ট জমা দিন',pill:'বাংলাদেশের Vibe Coder-দের ঘর',heroP:'বাংলাদেশে AI দিয়ে বানানো ওয়েবসাইট ও অ্যাপ।',seeProjects:'প্রজেক্ট দেখুন',submitMine:'প্রজেক্ট জমা দিন',statProjects:'প্রজেক্ট',statCats:'ক্যাটাগরি',statFound:'অনলাইনে পাওয়া',weekly:'সাপ্তাহিক সেরা',recent:'সাম্প্রতিক প্রজেক্ট',recentSub:'নির্মাতাদের লাইভ কাজ',searchPh:'প্রজেক্ট খুঁজুন…',empty:'কোনো প্রজেক্ট পাওয়া যায়নি।',foundTitle:'অনলাইনে পাওয়া',foundSub:'বাংলাদেশি ভাইব-কোডিং কাজ',how:'কীভাবে কাজ করে',howSub:'তিন ধাপে',s1t:'বানান',s1p:'যেকোনো AI দিয়ে বানান।',s2t:'জমা দিন',s2p:'লিংক ও তথ্য দিয়ে জমা দিন।',s3t:'Vibe পান',s3p:'Vibe, মন্তব্য ও সাপ্তাহিক ব্যাজ পান।',formTitle:'প্রজেক্ট জমা দিন',formSub:'যাচাইয়ের পর প্রকাশ হবে। Google লগইন লাগবে।',makerProfile:'নির্মাতার প্রোফাইল',detail:'প্রজেক্টের বিস্তারিত',cmtPh:'মন্তব্য লিখুন…',send:'পাঠান',footer:'AI দিয়ে বানাই, সবাইকে দেখাই',privacy:'গোপনীয়তা নীতি',pendingTitle:'যাচাইয়ের অপেক্ষায়',login:'Google দিয়ে লগইন',logout:'লগআউট',myProfile:'আমার প্রোফাইল',live:'লাইভ দেখুন',liveTag:'লাইভ আছে',aiMade:'AI দিয়ে বানানো',all:'সব',foundTag:'অনলাইনে পাওয়া',source:'সূত্র',maker:'নির্মাতা',share:'শেয়ার',comments:'মন্তব্য',story:'বানানোর গল্প',weeklyBadge:'সাপ্তাহিক সেরা',best:'সেরা',submitBtn:'প্রজেক্ট জমা দিন',previewNote:'রিয়েল প্রিভিউ · প্রতিদিন হালনাগাদ',prevDesktop:'ডেস্কটপ',prevMobile:'মোবাইল',prevFull:'পুরো পেজ',prevShot:'নির্মাতার ছবি',seePreview:'প্রিভিউ দেখুন',hidePreview:'প্রিভিউ লুকান'},
-en:{navProjects:'Projects',navFound:'Found online',navHow:'How it works',navSubmit:'Submit project',pill:'Home of Bangladesh’s Vibe Coders',heroP:'Websites and apps built with AI in Bangladesh.',seeProjects:'See projects',submitMine:'Submit project',statProjects:'Projects',statCats:'Categories',statFound:'Found online',weekly:'Weekly Best',recent:'Recent projects',recentSub:'Live work by makers',searchPh:'Search projects…',empty:'No projects found.',foundTitle:'Found online',foundSub:'Bangladeshi vibe-coded work',how:'How it works',howSub:'In three steps',s1t:'Build',s1p:'Build with any AI.',s2t:'Submit',s2p:'Submit link and details.',s3t:'Get Vibes',s3p:'Get Vibes, comments, weekly badge.',formTitle:'Submit project',formSub:'Published after review. Google login required.',makerProfile:'Maker profile',detail:'Project details',cmtPh:'Write a comment…',send:'Send',footer:'Built with AI, shown to everyone',privacy:'Privacy policy',pendingTitle:'Waiting for review',login:'Login with Google',logout:'Logout',myProfile:'My profile',live:'View live',liveTag:'Live',aiMade:'Built with AI',all:'All',foundTag:'Found online',source:'Source',maker:'Maker',share:'Share',comments:'Comments',story:'The story',weeklyBadge:'Weekly Best',best:'Best',submitBtn:'Submit project',previewNote:'Real previews · updated daily',prevDesktop:'Desktop',prevMobile:'Mobile',prevFull:'Full page',prevShot:'Maker’s image',seePreview:'See previews',hidePreview:'Hide previews'}};
+bn:{navProjects:'প্রজেক্ট',navFound:'অনলাইনে পাওয়া',navHow:'কীভাবে কাজ করে',navSubmit:'প্রজেক্ট জমা দিন',pill:'বাংলাদেশের Vibe Coder-দের ঘর',heroP:'বাংলাদেশে AI দিয়ে বানানো ওয়েবসাইট ও অ্যাপ।',seeProjects:'প্রজেক্ট দেখুন',submitMine:'প্রজেক্ট জমা দিন',statProjects:'প্রজেক্ট',statCats:'ক্যাটাগরি',statFound:'অনলাইনে পাওয়া',weekly:'সাপ্তাহিক সেরা',recent:'সাম্প্রতিক প্রজেক্ট',recentSub:'নির্মাতাদের লাইভ কাজ',searchPh:'প্রজেক্ট খুঁজুন…',empty:'কোনো প্রজেক্ট পাওয়া যায়নি।',foundTitle:'অনলাইনে পাওয়া',foundSub:'বাংলাদেশি ভাইব-কোডিং কাজ',how:'কীভাবে কাজ করে',howSub:'তিন ধাপে',s1t:'বানান',s1p:'যেকোনো AI দিয়ে বানান।',s2t:'জমা দিন',s2p:'লিংক ও তথ্য দিয়ে জমা দিন।',s3t:'Vibe পান',s3p:'Vibe, মন্তব্য ও সাপ্তাহিক ব্যাজ পান।',formTitle:'প্রজেক্ট জমা দিন',formSub:'যাচাইয়ের পর প্রকাশ হবে। Google লগইন লাগবে।',makerProfile:'নির্মাতার প্রোফাইল',detail:'প্রজেক্টের বিস্তারিত',cmtPh:'মন্তব্য লিখুন…',send:'পাঠান',footer:'AI দিয়ে বানাই, সবাইকে দেখাই',footExplore:'দেখুন',footJoin:'যোগ দিন',footHow:'কীভাবে',footMade:'বাংলাদেশে তৈরি',footTop:'উপরে যান',privacy:'গোপনীয়তা নীতি',pendingTitle:'যাচাইয়ের অপেক্ষায়',login:'Google দিয়ে লগইন',logout:'লগআউট',myProfile:'আমার প্রোফাইল',live:'লাইভ দেখুন',liveTag:'লাইভ আছে',aiMade:'AI দিয়ে বানানো',all:'সব',foundTag:'অনলাইনে পাওয়া',source:'সূত্র',maker:'নির্মাতা',share:'শেয়ার',comments:'মন্তব্য',story:'বানানোর গল্প',weeklyBadge:'সাপ্তাহিক সেরা',best:'সেরা',submitBtn:'প্রজেক্ট জমা দিন',previewNote:'রিয়েল প্রিভিউ · প্রতিদিন হালনাগাদ',prevDesktop:'ডেস্কটপ',prevMobile:'মোবাইল',prevFull:'পুরো পেজ',prevShot:'নির্মাতার ছবি',seePreview:'প্রিভিউ দেখুন',hidePreview:'প্রিভিউ লুকান'},
+en:{navProjects:'Projects',navFound:'Found online',navHow:'How it works',navSubmit:'Submit project',pill:'Home of Bangladesh’s Vibe Coders',heroP:'Websites and apps built with AI in Bangladesh.',seeProjects:'See projects',submitMine:'Submit project',statProjects:'Projects',statCats:'Categories',statFound:'Found online',weekly:'Weekly Best',recent:'Recent projects',recentSub:'Live work by makers',searchPh:'Search projects…',empty:'No projects found.',foundTitle:'Found online',foundSub:'Bangladeshi vibe-coded work',how:'How it works',howSub:'In three steps',s1t:'Build',s1p:'Build with any AI.',s2t:'Submit',s2p:'Submit link and details.',s3t:'Get Vibes',s3p:'Get Vibes, comments, weekly badge.',formTitle:'Submit project',formSub:'Published after review. Google login required.',makerProfile:'Maker profile',detail:'Project details',cmtPh:'Write a comment…',send:'Send',footer:'Built with AI, shown to everyone',footExplore:'Explore',footJoin:'Join',footHow:'How it works',footMade:'Made in Bangladesh',footTop:'Back to top',privacy:'Privacy policy',pendingTitle:'Waiting for review',login:'Login with Google',logout:'Logout',myProfile:'My profile',live:'View live',liveTag:'Live',aiMade:'Built with AI',all:'All',foundTag:'Found online',source:'Source',maker:'Maker',share:'Share',comments:'Comments',story:'The story',weeklyBadge:'Weekly Best',best:'Best',submitBtn:'Submit project',previewNote:'Real previews · updated daily',prevDesktop:'Desktop',prevMobile:'Mobile',prevFull:'Full page',prevShot:'Maker’s image',seePreview:'See previews',hidePreview:'Hide previews'}};
 const CAT_EN={'সব':'All','শিক্ষা':'Education','ব্যবসা':'Business','টুলস':'Tools','গেম':'Game','ইসলামিক':'Islamic','স্বাস্থ্য':'Health','ই-কমার্স':'E-commerce','ভ্রমণ':'Travel','নিরাপত্তা':'Security','অন্যান্য':'Other','বেছে নিন':'Choose','Backend নেই':'No backend','সম্পূর্ণ ফ্রি':'Completely free','পেইড':'Paid','নিজের জন্য':'For myself','ব্যবসার জন্য':'For business','সবার ব্যবহারের জন্য':'For everyone','Google Sheet':'Google Sheet'};
 const LABEL_EN={'প্রজেক্টের নাম *':'Project name *','ক্যাটাগরি *':'Category *','এক লাইনে কী *':'In one line *','লাইভ লিংক *':'Live link *','GitHub লিংক':'GitHub link','কোন AI?':'Which AI?','কত দিন?':'Days taken?','Backend':'Backend?','খরচ':'Cost','মাসে খরচ (৳)':'Monthly cost (BDT)','কার জন্য?':'For whom?','স্ক্রিনশট':'Screenshot','বানানোর গল্প':'The story'};
 const t=k=>(T[LANG]&&T[LANG][k])||T.bn[k]||k;
