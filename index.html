@@ -844,27 +844,20 @@ body.profile-view .hero,body.profile-view #weeklySec,body.profile-view #projects
 #profilePage{display:none}body.profile-view #profilePage{display:block}
 .profile-shell{max-width:920px;margin:28px auto 8px}
 /* profile cover — light mint editorial, same headline treatment as homepage hero */
-.profile-cover{height:238px;border-radius:24px 24px 0 0;position:relative;z-index:0;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 24px 58px;background:radial-gradient(ellipse 52% 70% at 28% 8%,rgba(5,150,105,.17),transparent 68%),radial-gradient(ellipse 48% 65% at 74% 12%,rgba(217,119,6,.15),transparent 68%),linear-gradient(180deg,#F8FAFC,#EFFAF3 55%,#FDF6E9)}
+.profile-cover{height:190px;border-radius:24px 24px 0 0;position:relative;z-index:0;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 24px 52px;background:radial-gradient(ellipse 52% 70% at 28% 8%,rgba(5,150,105,.17),transparent 68%),radial-gradient(ellipse 48% 65% at 74% 12%,rgba(217,119,6,.15),transparent 68%),linear-gradient(180deg,#F8FAFC,#EFFAF3 55%,#FDF6E9)}
 .profile-cover::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(15,23,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.045) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:radial-gradient(ellipse 85% 90% at 50% 40%,#000,transparent 92%);mask-image:radial-gradient(ellipse 85% 90% at 50% 40%,#000,transparent 92%)}
 .profile-cover::after{content:"";position:absolute;inset:auto 0 0;height:34px;background:linear-gradient(180deg,transparent,var(--bg2));z-index:1;pointer-events:none}
-.cover-badge{position:relative;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid rgba(5,150,105,.28);background:rgba(255,255,255,.78);backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(15,23,42,.06);font-family:'Hind Siliguri',Inter,system-ui,sans-serif;font-size:13px;font-weight:700;color:#047857}
-.cover-badge i{width:8px;height:8px;border-radius:50%;background:#059669;flex:0 0 auto}
-.cover-badge svg{flex:0 0 auto}
-.cover-headline{position:relative;z-index:3;margin:16px auto 0;max-width:820px;font-family:'Noto Serif Bengali','Hind Siliguri',serif;font-weight:800;font-size:clamp(34px,5.4vw,52px);line-height:1.2;letter-spacing:-.01em;color:#111827;text-wrap:balance}
+.cover-headline{position:relative;z-index:3;margin:0 auto;max-width:840px;font-family:'Noto Serif Bengali','Hind Siliguri',serif;font-weight:800;font-size:clamp(38px,5.8vw,58px);line-height:1.2;letter-spacing:-.01em;color:#111827;text-wrap:balance}
 .cover-headline .g{color:#059669}
 .cover-headline .y{color:#D97706}
-.cover-tools{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
-.cover-tools span{padding:5px 13px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(15,23,42,.08);backdrop-filter:blur(8px);box-shadow:0 1px 2px rgba(15,23,42,.04);color:#475569;font-family:'Hind Siliguri',Inter,system-ui,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.cover-br{display:none}
 [data-theme=dark] .profile-cover{background:radial-gradient(ellipse 52% 70% at 28% 8%,rgba(16,185,129,.20),transparent 68%),radial-gradient(ellipse 48% 65% at 74% 12%,rgba(245,158,11,.14),transparent 68%),linear-gradient(180deg,#101713,#0B100E)}
 [data-theme=dark] .profile-cover::before{background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px)}
-[data-theme=dark] .cover-badge{background:rgba(18,24,38,.72);border-color:rgba(16,185,129,.38);color:#6EE7B7;box-shadow:none}
-[data-theme=dark] .cover-badge i{background:#10B981}
 [data-theme=dark] .cover-headline{color:#F3F7F4}
 [data-theme=dark] .cover-headline .g{color:#10B981}
 [data-theme=dark] .cover-headline .y{color:#F59E0B}
-[data-theme=dark] .cover-tools span{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10);color:#B9C8BE;box-shadow:none}
-@media(max-width:640px){.profile-cover{height:auto;min-height:0;border-radius:18px 18px 0 0;padding:22px 18px 54px;overflow:hidden}.cover-badge{font-size:12px;padding:5px 11px}.cover-headline{font-size:30px;line-height:1.3;margin-top:12px;max-width:320px}.cover-tools{display:none}}
-@media(max-width:380px){.cover-headline{font-size:27px;max-width:290px}}
+@media(max-width:640px){.profile-cover{height:auto;min-height:168px;border-radius:18px 18px 0 0;padding:28px 18px 52px;overflow:hidden}.cover-headline{font-size:32px;line-height:1.32;max-width:340px}.cover-br{display:block}}
+@media(max-width:380px){.cover-headline{font-size:29px;max-width:305px}}
 .profile-card{background:var(--bg2);border:1px solid var(--line);border-radius:0 0 24px 24px;padding:0 28px 22px;position:relative;z-index:3;box-shadow:0 10px 30px rgba(15,23,42,.07)}
 .profile-top{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;position:relative;z-index:5}
 .profile-ava-wrap{width:112px;height:112px;border-radius:50%;background:var(--bg2);border:5px solid var(--bg2);box-shadow:0 0 0 2px rgba(5,150,105,.45),0 10px 24px rgba(15,23,42,.20);margin-top:-56px;flex:0 0 auto;position:relative;z-index:10;overflow:hidden;isolation:isolate}
@@ -1481,7 +1474,7 @@ async function openProfile(ownerId,opts={}){
   let tab=opts.tab||page.dataset.tab||'projects';if(!isMe||(tab==='admin'&&!isAdmin))tab='projects';
   page.innerHTML=`
    <div class="profile-shell">
-    <div class="profile-cover" aria-hidden="true"><span class="cover-badge"><i></i><svg width="15" height="15" viewBox="0 0 64 64"><path d="M10 12l22 42L54 12H43L32 34 21 12z" fill="#059669"/><circle cx="32" cy="56" r="5" fill="#D97706"/></svg>VibeBanai</span><div class="cover-headline">AI দিয়ে <span class="g">বানাই</span>, সবাইকে <span class="y">দেখাই</span></div><div class="cover-tools"><span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>Lovable</span></div></div>
+    <div class="profile-cover" aria-hidden="true"><div class="cover-headline">AI দিয়ে <span class="g">বানাই</span>,<br class="cover-br"> সবাইকে <span class="y">দেখাই</span></div></div>
     <div class="profile-card">
       <div class="profile-top">
         <span class="profile-ava-wrap">${prof.avatar_url?`<img src="${esc(prof.avatar_url)}" alt="" width="112" height="112" decoding="async">`:`<span class="profile-ava-fallback">${esc((prof.name||'ন').slice(0,1))}</span>`}</span>
