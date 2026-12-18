@@ -187,7 +187,12 @@ footer .logo{justify-content:center;margin-bottom:8px;font-size:18px}
   AI দিয়ে বানাই, সবাইকে দেখাই · বাংলাদেশের Vibe Coder-দের জন্য তৈরি<br><a href="/privacy" style="color:var(--green)">গোপনীয়তা নীতি</a>
 </div></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+const SUPABASE_URL="https://lqjxluewhrobxotmfkpr.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_D0TaRJASdcmHpC7-ED73AQ_ehL7I_4R";
+const sb=(SUPABASE_URL.startsWith("http")&&window.supabase)?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+let currentUser=null,myProfile=null,dbProjects=[];
 async function loadDbProjects(){
   if(!sb)return;
   const {data,error}=await sb.from('projects').select('*,votes(count)').eq('status','approved').order('created_at',{ascending:false});
@@ -211,7 +216,8 @@ async function refreshAuth(){
 }
 async function login(){
   if(!sb){alert('লগইন ব্যবস্থা এখনো চালু হয়নি, একটু পরে আবার চেষ্টা করুন।');return}
-  await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+  if(error)alert('লগইন হয়নি: '+error.message);
 }
 async function loadPending(){
   const box=document.getElementById('adminBox'),list=document.getElementById('pendingList');
@@ -256,12 +262,6 @@ document.getElementById('submitForm').addEventListener('submit',async e=>{
   }finally{btn.disabled=false;btn.textContent='প্রজেক্ট জমা দিন 🚀'}
 });
 if(sb){sb.auth.onAuthStateChange(()=>refreshAuth());refreshAuth();loadDbProjects()}
-</script>
-<script>
-const SUPABASE_URL="https://lqjxluewhrobxotmfkpr.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_D0TaRJASdcmHpC7-ED73AQ_ehL7I_4R";
-const sb=(SUPABASE_URL.startsWith("http")&&window.supabase)?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
-let currentUser=null,myProfile=null,dbProjects=[];
 const AI_TOOLS=["Claude","ChatGPT","Gemini","Lovable","Cursor","Antigravity","v0","Bolt","Replit","অন্যান্য"];
 document.getElementById('aiChecks').innerHTML=AI_TOOLS.map(t=>`<label><input type="checkbox" value="${t}"> ${t}</label>`).join('');
 
