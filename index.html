@@ -1240,7 +1240,11 @@ const CURATED=[
  {name:'Baper Rasta',cat:'গেম',cls:'c1',short:'BR',url:'https://baperrasta.com/',maker:'',ai:'',src:'https://baperrasta.com/',bn:'ব্রাউজার গেম।',en:'Browser game.'},
  {name:'বনপথ',cat:'অন্যান্য',cls:'c2',short:'BP',url:'https://bonopoth.imranex.workers.dev/',maker:'',ai:'',src:'https://bonopoth.imranex.workers.dev/',bn:'সুন্দরবন অভিযান।',en:'Sundarbans adventure.'},
  {name:'DCU Student Network',cat:'শিক্ষা',cls:'c3',short:'DN',url:'https://dcu-student-network.vercel.app/',maker:'',ai:'',src:'https://dcu-student-network.vercel.app/',bn:'DCU শিক্ষার্থী কমিউনিটি।',en:'DCU student community.'},
- {name:'DCU Get Together',cat:'শিক্ষা',cls:'c4',short:'DG',url:'https://dcu-get-together.onrender.com/',maker:'',ai:'',src:'https://dcu-get-together.onrender.com/',bn:'DCU গেট-টুগেদার।',en:'DCU get-together.'}
+ {name:'DCU Get Together',cat:'শিক্ষা',cls:'c4',short:'DG',url:'https://dcu-get-together.onrender.com/',maker:'',ai:'',src:'https://dcu-get-together.onrender.com/',bn:'DCU গেট-টুগেদার।',en:'DCU get-together.'},
+ {name:'GO কাপ্তাই',cat:'গেম',cls:'c5',short:'GK',url:'https://gokaptai.com/',maker:'',ai:'',src:'https://gokaptai.com/',bn:'কাপ্তাই লেকে ফ্রি 3D নৌকার গেম।',en:'Free 3D boat game on Kaptai Lake.'},
+ {name:'Lumen Academy',cat:'শিক্ষা',cls:'c1',short:'LA',url:'https://lumentech-orcin.vercel.app/',maker:'',ai:'',src:'https://vibedprojects.com/projects/commons/lumentech-orcin',bn:'বাংলাদেশিদের GRE ও IELTS প্রস্তুতি।',en:'GRE and IELTS prep for Bangladesh.'},
+ {name:'RescuePlate',cat:'টুলস',cls:'c2',short:'RP',url:'https://rescueplate.imrann.my.id',maker:'Mohammad Nizam Uddin Imran',ai:'',src:'https://www.imrann.my.id/blog/rescueplate',bn:'বেঁচে যাওয়া খাবার NGO-তে পৌঁছানো।',en:'Surplus food to NGOs before it expires.'},
+ {name:'AmarCV',cat:'টুলস',cls:'c3',short:'AC',url:'https://www.amarcv.app/',maker:'',ai:'Replit, Claude Code',src:'https://www.linkedin.com/posts/sifath_my-vibe-coded-saas-just-hit-10k-users-last-activity-7402968178907344896-0eqh',bn:'AI দিয়ে CV বানানো।',en:'AI CV builder for Bangladesh.'}
 ];
 function renderFound(){const g=document.getElementById('foundGrid');if(!g)return;
   g.innerHTML=CURATED.map((p,i)=>`<article class="card"><div class="cover ${p.cls}">${browserFrame(p.url,coverImg(p.url)+`<span class="big">${esc(p.short)}</span>`)}</div>
