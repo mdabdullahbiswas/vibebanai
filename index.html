@@ -57,6 +57,7 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rg
 .stat b{display:block;font-family:Inter,sans-serif;font-size:20px;color:var(--green)}
 .stat small{color:var(--muted);font-size:13px}
 section{padding:26px 0;scroll-margin-top:72px}
+.card{scroll-margin-top:84px}.card.hl{border-color:var(--green)!important;box-shadow:0 0 0 3px var(--green),0 18px 44px rgba(6,95,70,.22)!important}
 .nav nav a.on{color:var(--green);background:rgba(46,229,157,.14)}
 .foot-links a.on{color:var(--green);border-color:rgba(46,229,157,.55)}
 .card h3 a{color:inherit}
@@ -1135,6 +1136,9 @@ function parseRoute(){
   const path=normPath(location.pathname);
   let m=path.match(/^\/project\/([\w-]+)$/);if(m)return{name:'project',id:m[1],path};
   m=path.match(/^\/maker\/([\w-]+)$/);if(m)return{name:'maker',id:m[1],path};
+  m=path.match(/^\/found\/([\w-]+)$/);if(m)return{name:'found',slug:m[1].toLowerCase(),path:'/found'};
+  const site=new URLSearchParams(location.search).get('site');
+  if(site&&(path==='/'||path==='/found'))return{name:'found',slug:site.toLowerCase(),path:'/found'};
   if(path==='/profile')return{name:'profile',path};
   if(path in SECTION_ROUTES)return{name:path==='/'?'home':path.slice(1),path};
   return{name:'home',path:'/'};
@@ -1150,6 +1154,7 @@ function updateTitle(){
   if(detailId){const p=dbProjects.find(x=>x.id===detailId);if(p){document.title=p.name+' — VibeBanai';return}}
   if(profileId){document.title=(profileName||(LANG==='en'?'Maker profile':'নির্মাতার প্রোফাইল'))+' — VibeBanai';return}
   const r=parseRoute();
+  if(r.name==='found'&&r.slug){const p=CURATED.find(x=>x.slug===r.slug);if(p){document.title=p.name+' — VibeBanai';return}}
   document.title=(ROUTE_TITLES[LANG]||ROUTE_TITLES.bn)[r.path]||ROUTE_TITLES.bn['/'];
 }
 function scrollToRoute(path,smooth){
@@ -1159,6 +1164,17 @@ function scrollToRoute(path,smooth){
   const el=document.getElementById(id);if(!el)return;
   const y=el.getBoundingClientRect().top+window.scrollY-64;
   window.scrollTo({top:Math.max(0,y),behavior:smooth&&!reduce?'smooth':'auto'});
+}
+let hlTimer=null;
+function scrollToFound(slug,smooth){
+  const el=document.getElementById('found-'+slug);
+  if(!el){scrollToRoute('/found',smooth);return}
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const y=el.getBoundingClientRect().top+window.scrollY-76;
+  window.scrollTo({top:Math.max(0,y),behavior:smooth&&!reduce?'smooth':'auto'});
+  document.querySelectorAll('.card.hl').forEach(c=>c.classList.remove('hl'));
+  el.classList.add('hl');
+  clearTimeout(hlTimer);hlTimer=setTimeout(()=>el.classList.remove('hl'),2800);
 }
 function applyRoute(r,opts={}){
   if(r.name==='project'){
@@ -1179,7 +1195,8 @@ function applyRoute(r,opts={}){
   closeDetail({fromPop:true});hideProfilePage();
   document.body.style.overflow='';
   setActiveNav(r.path);updateTitle();
-  scrollToRoute(r.path,!!opts.smooth);
+  if(r.name==='found'&&r.slug)scrollToFound(r.slug,!!opts.smooth);
+  else scrollToRoute(r.path,!!opts.smooth);
 }
 function navigate(path){
   path=normPath(path);
@@ -1190,7 +1207,10 @@ function navigate(path){
 function initRouter(){
   if('scrollRestoration' in history)history.scrollRestoration='manual';
   /* old links: ?project=<id> and #section -> clean path (auth params untouched) */
-  const q=new URLSearchParams(location.search),oldPid=q.get('project');
+  const q=new URLSearchParams(location.search),oldPid=q.get('project'),siteSlug=q.get('site');
+  if(siteSlug&&!q.get('code')&&!q.get('state')&&(normPath(location.pathname)==='/'||normPath(location.pathname)==='/found')){
+    history.replaceState({vb:'found',slug:siteSlug.toLowerCase()},'','/found/'+encodeURIComponent(siteSlug.toLowerCase()));
+  }
   if(oldPid){history.replaceState({vb:'project',id:oldPid},'','/project/'+encodeURIComponent(oldPid))}
   else if(/^#(projects|found|how|submit)$/.test(location.hash)){
     history.replaceState(null,'','/'+location.hash.slice(1));
@@ -1206,7 +1226,8 @@ function initRouter(){
   const r=parseRoute();
   if(r.name==='project'||r.name==='maker'||r.name==='profile'){pendingRoute=r;setActiveNav(null);updateTitle();if(r.name!=='project')showProfileLoading()}
   else{setActiveNav(r.path);updateTitle();
-    if(r.path!=='/')requestAnimationFrame(()=>setTimeout(()=>scrollToRoute(r.path,false),60));}
+    if(r.name==='found'&&r.slug)requestAnimationFrame(()=>setTimeout(()=>scrollToFound(r.slug,false),60));
+    else if(r.path!=='/')requestAnimationFrame(()=>setTimeout(()=>scrollToRoute(r.path,false),60));}
 }
 
 const CURATED=[
@@ -1257,8 +1278,10 @@ const CURATED=[
  {name:'ARCHIVE SHOP',cat:'ই-কমার্স',cls:'c2',short:'AS',url:'https://archive-shop-store.lovable.app',maker:'',ai:'Lovable',src:'https://madewithlovable.com/projects/archive-shop',bn:'শিক্ষামূলক বইয়ের অনলাইন দোকান।',en:'Online shop for educational books.'},
  {name:'1BD',cat:'অন্যান্য',cls:'c3',short:'1B',url:'https://onebd.lovable.app/',maker:'',ai:'Lovable',src:'https://onebd.lovable.app/',bn:'বাংলাদেশের AI সংবাদ সংগ্রাহক।',en:'Bangladesh AI news aggregator.'}
 ];
+const slugify=(name,i)=>{const s=String(name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return s||'site-'+(i+1)};
+{const seen={};CURATED.forEach((p,i)=>{let s=slugify(p.name,i);if(seen[s])s=s+'-'+(i+1);seen[s]=1;p.slug=s})}
 function renderFound(){const g=document.getElementById('foundGrid');if(!g)return;
-  g.innerHTML=CURATED.map((p,i)=>`<article class="card"><div class="cover ${p.cls}">${browserFrame(p.url,coverImg(p.url,null,false,p.ms)+`<span class="big">${esc(p.short)}</span>`)}</div>
+  g.innerHTML=CURATED.map((p,i)=>`<article class="card" id="found-${p.slug}" data-slug="${p.slug}"><div class="cover ${p.cls}">${browserFrame(p.url,coverImg(p.url,null,false,p.ms)+`<span class="big">${esc(p.short)}</span>`)}</div>
   <div class="body"><h3>${esc(p.name)}</h3><p class="desc">${esc(LANG==='en'?p.en:p.bn)}</p>
   ${p.maker?`<span class="maker">${icon('user')}${esc(p.maker)}</span>`:''}
   <div class="meta"><span class="tag cat-tag">${esc(catLabel(p.cat))}</span>${p.ai?`<span class="tag">${esc(p.ai)}</span>`:''}</div>
