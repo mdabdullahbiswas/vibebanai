@@ -901,6 +901,26 @@ body.profile-view .hero,body.profile-view #weeklySec,body.profile-view #projects
 .profile-empty{text-align:center;color:var(--muted);padding:34px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:20px}
 .profile-empty .btn{margin-top:14px}
 @media(max-width:640px){.profile-shell{margin-top:16px}.profile-card{padding:0 16px 18px;border-radius:0 0 18px 18px}.profile-top{gap:12px}.profile-ava-wrap{width:90px;height:90px;margin-top:-45px;border-width:4px}.profile-id{flex:1 1 160px;min-width:0;padding-top:12px}.profile-id h2{font-size:22px;overflow-wrap:anywhere}.profile-meta{gap:12px}.profile-stats{gap:14px;row-gap:8px}.profile-actions{width:100%}.profile-actions .btn{flex:1;justify-content:center}.profile-card .socials{margin-left:0}.profile-proj{grid-template-columns:1fr;gap:13px;padding:12px}.pp-preview .viewport{aspect-ratio:16/9}.pp-actions{width:100%}.pp-actions .btn{flex:1;padding:10px 13px}.profile-tabs{margin-top:16px}.profile-panel{margin-top:16px}.profile-edit-grid{grid-template-columns:1fr}}
+/* mobile side-scroll fix: hero was 100vw (includes scrollbar) inside padded .wrap; nowrap rows could exceed 360px */
+html,body{overflow-x:clip;max-width:100%}
+body{position:relative}
+.wrap,main,section,header,footer,.profile-shell{max-width:100%;min-width:0}
+.hero{width:auto;max-width:none;margin-left:-32px;margin-right:-32px}
+img,video,iframe,svg{max-width:100%}
+.grid>* ,.steps>* ,.fgrid>* ,.foot-top>*{min-width:0}
+.card,.browser,.viewport,.sheet{max-width:100%;min-width:0}
+.chips,.ai-marquee,.profile-tabs{max-width:100%}
+input,textarea,select{max-width:100%;min-width:0}
+.card h3,.card .desc,.sec-head h2,.hero h1{overflow-wrap:break-word}
+@media(max-width:760px){.hero{margin-left:-16px;margin-right:-16px}}
+@media(max-width:560px){
+ .nav{gap:6px}.logo{min-width:0}.nav nav{flex:1 1 auto;justify-content:flex-end;min-width:0}
+ .card .foot{flex-wrap:wrap}.card .foot .visit,.card .foot .vibe,.card .foot .cmtbtn,.card .foot .prevbtn{flex:1 1 auto;min-width:0;justify-content:center;text-align:center}
+ .stats{width:100%}.hero .stat{padding:14px 2px 11px!important}
+ .sheet{width:calc(100vw - 16px)}
+ .foot-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .steps{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
