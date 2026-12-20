@@ -1185,16 +1185,30 @@ function scrollToRoute(path,smooth){
   const y=el.getBoundingClientRect().top+window.scrollY-64;
   window.scrollTo({top:Math.max(0,y),behavior:smooth&&!reduce?'smooth':'auto'});
 }
-let hlTimer=null;
+let hlTimer=null,foundScrollTimers=[];
 function scrollToFound(slug,smooth){
   const el=document.getElementById('found-'+slug);
   if(!el){scrollToRoute('/found',smooth);return}
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const y=el.getBoundingClientRect().top+window.scrollY-76;
-  window.scrollTo({top:Math.max(0,y),behavior:smooth&&!reduce?'smooth':'auto'});
+  foundScrollTimers.forEach(clearTimeout);foundScrollTimers=[];
+  let userMoved=false;
+  const cancel=()=>{userMoved=true;foundScrollTimers.forEach(clearTimeout);foundScrollTimers=[]};
+  ['wheel','touchmove','keydown'].forEach(ev=>addEventListener(ev,cancel,{passive:true,once:true}));
+  const go=(instant)=>{
+    if(userMoved)return;
+    const header=document.querySelector('header');
+    const offset=(header?header.getBoundingClientRect().height:64)+12;
+    const y=el.getBoundingClientRect().top+window.scrollY-offset;
+    window.scrollTo({top:Math.max(0,y),behavior:instant||reduce?'auto':'smooth'});
+  };
+  go(!smooth);
+  /* Showcase cards, fonts and preview images load after first paint and push
+     the found grid down, so re-aim until layout settles (cancelled by user). */
+  [150,450,900,1600,2600].forEach(ms=>foundScrollTimers.push(setTimeout(()=>go(true),ms)));
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>go(true));
   document.querySelectorAll('.card.hl').forEach(c=>c.classList.remove('hl'));
   el.classList.add('hl');
-  clearTimeout(hlTimer);hlTimer=setTimeout(()=>el.classList.remove('hl'),2800);
+  clearTimeout(hlTimer);hlTimer=setTimeout(()=>el.classList.remove('hl'),3200);
 }
 function applyRoute(r,opts={}){
   if(r.name==='project'){
@@ -1287,16 +1301,17 @@ const CURATED=[
  {name:'AmarCV',cat:'টুলস',cls:'c3',short:'AC',url:'https://www.amarcv.app/',maker:'',ai:'Replit, Claude Code',src:'https://www.linkedin.com/posts/sifath_my-vibe-coded-saas-just-hit-10k-users-last-activity-7402968178907344896-0eqh',bn:'AI দিয়ে CV বানানো।',en:'AI CV builder for Bangladesh.'},
  {name:'CloudCamp Bangladesh',cat:'অন্যান্য',cls:'c4',short:'CC',url:'https://cloudcampbd.com/',maker:'Alid Hasan Akash',ai:'Lovable',src:'https://contra.com/aaaaalid/work',bn:'বাংলাদেশে AI হ্যাকাথন ও বিল্ডার কমিউনিটি।',en:'AI hackathons and builder community in Bangladesh.'},
  {name:'Solustation',cat:'ব্যবসা',cls:'c1',short:'So',url:'https://solustation.site/',maker:'Syed Talha Islam',ai:'',src:'https://solustation.site/',bn:'ঢাকার সফটওয়্যার ও AI কোম্পানি।',en:'Software and AI company in Dhaka.'},
- {name:'Kutub Bahar',cat:'অন্যান্য',cls:'c2',short:'KB',url:'https://kutubbahar2018-cpu.github.io/kutubuddinbahar.github.io/',maker:'Md Kutub Uddin Bahar',ai:'Claude',src:'https://kutubbahar2018-cpu.github.io/kutubuddinbahar.github.io/',bn:'ঢাকা বিশ্ববিদ্যালয়ের শিক্ষার্থীর পোর্টফোলিও।',en:'Portfolio of a University of Dhaka student.'},
- {name:'MindPulse',cat:'অন্যান্য',cls:'c3',short:'MP',url:'https://mindpulsecare.lovable.app',maker:'Sanimul Rahat',ai:'Lovable',src:'https://contra.com/sanimul_rahat_72428/work',bn:'ঢাকায় থেরাপি ও মানসিক যত্নের বুকিং।',en:'Therapy and cognitive-care booking in Dhaka.'},
- {name:'Toufik Aziz Tuhin',cat:'অন্যান্য',cls:'c4',short:'TA',url:'https://toufik-aziz-tuhin.lovable.app/',maker:'MD Toufik Aziz Tuhin',ai:'Lovable',src:'https://toufik-aziz-tuhin.lovable.app/',bn:'ঢাকার AI ডেভেলপারের পোর্টফোলিও।',en:'Portfolio of an AI developer in Dhaka.'},
+ {name:'Kutub Bahar',ms:1,cat:'অন্যান্য',cls:'c2',short:'KB',url:'https://kutubbahar2018-cpu.github.io/kutubuddinbahar.github.io/',maker:'Md Kutub Uddin Bahar',ai:'Claude',src:'https://kutubbahar2018-cpu.github.io/kutubuddinbahar.github.io/',bn:'ঢাকা বিশ্ববিদ্যালয়ের শিক্ষার্থীর পোর্টফোলিও।',en:'Portfolio of a University of Dhaka student.'},
+ {name:'MindPulse',ms:1,cat:'অন্যান্য',cls:'c3',short:'MP',url:'https://mindpulsecare.lovable.app',maker:'Sanimul Rahat',ai:'Lovable',src:'https://contra.com/sanimul_rahat_72428/work',bn:'ঢাকায় থেরাপি ও মানসিক যত্নের বুকিং।',en:'Therapy and cognitive-care booking in Dhaka.'},
+ {name:'Toufik Aziz Tuhin',ms:1,cat:'অন্যান্য',cls:'c4',short:'TA',url:'https://toufik-aziz-tuhin.lovable.app/',maker:'MD Toufik Aziz Tuhin',ai:'Lovable',src:'https://toufik-aziz-tuhin.lovable.app/',bn:'ঢাকার AI ডেভেলপারের পোর্টফোলিও।',en:'Portfolio of an AI developer in Dhaka.'},
  {name:'Traveling Bangladesh',cat:'অন্যান্য',cls:'c1',short:'TB',url:'https://travelingbangladesh.lovable.app/',maker:'',ai:'Lovable',src:'https://travelingbangladesh.lovable.app/',bn:'৬৪ জেলার ভ্রমণ গাইড।',en:'Travel guide to all 64 districts.'},
  {name:'MCP BANGLADESH',cat:'টুলস',cls:'c2',short:'MC',url:'https://mcp-bangladesh.lovable.app/',maker:'MCP BANGLADESH',ai:'Lovable',src:'https://mcp-bangladesh.lovable.app/more',bn:'বাংলাদেশে তৈরি AI ও ডেভেলপার টুলস।',en:'AI and developer tools made in Bangladesh.'},
  {name:'OnceCard',cat:'ব্যবসা',cls:'c3',short:'OC',url:'https://oncecard.lovable.app/',maker:'OnceCard',ai:'Lovable',src:'https://oncecard.lovable.app/about',bn:'ট্যাপ করলেই তথ্য খোলে এমন NFC কার্ড।',en:'NFC business cards that open with a tap.'},
- {name:'SJC Academic Tracker',cat:'শিক্ষা',cls:'c4',short:'SJ',url:'https://sjc-result-tracker-by-shahariar.lovable.app/',maker:'Shahariar',ai:'Lovable',src:'https://sjc-result-tracker-by-shahariar.lovable.app/',bn:'সেন্ট জোসেফ কলেজের রেজাল্ট ট্র্যাকার।',en:'Result tracker for St. Joseph college students.'},
+ {name:'SJC Academic Tracker',ms:1,cat:'শিক্ষা',cls:'c4',short:'SJ',url:'https://sjc-result-tracker-by-shahariar.lovable.app/',maker:'Shahariar',ai:'Lovable',src:'https://sjc-result-tracker-by-shahariar.lovable.app/',bn:'সেন্ট জোসেফ কলেজের রেজাল্ট ট্র্যাকার।',en:'Result tracker for St. Joseph college students.'},
  {name:'Smart School BD',cat:'শিক্ষা',cls:'c1',short:'SS',url:'https://smart-school-bd.lovable.app/',maker:'',ai:'Lovable',src:'https://smart-school-bd.lovable.app/',bn:'বাংলাদেশের স্কুলের ম্যানেজমেন্ট সফটওয়্যার।',en:'School management software for Bangladesh.'},
  {name:'ARCHIVE SHOP',cat:'ই-কমার্স',cls:'c2',short:'AS',url:'https://archive-shop-store.lovable.app',maker:'',ai:'Lovable',src:'https://madewithlovable.com/projects/archive-shop',bn:'শিক্ষামূলক বইয়ের অনলাইন দোকান।',en:'Online shop for educational books.'},
- {name:'1BD',cat:'অন্যান্য',cls:'c3',short:'1B',url:'https://onebd.lovable.app/',maker:'',ai:'Lovable',src:'https://onebd.lovable.app/',bn:'বাংলাদেশের AI সংবাদ সংগ্রাহক।',en:'Bangladesh AI news aggregator.'}
+ {name:'1BD',cat:'অন্যান্য',cls:'c3',short:'1B',url:'https://onebd.lovable.app/',maker:'',ai:'Lovable',src:'https://onebd.lovable.app/',bn:'বাংলাদেশের AI সংবাদ সংগ্রাহক।',en:'Bangladesh AI news aggregator.'},
+ {name:'Chakri Radar',cat:'টুলস',cls:'c4',short:'CR',url:'https://chakriradar.com/',maker:'Arina Afrin Arni',ai:'',src:'https://chakriradar.com/',bn:'চাকরির বিজ্ঞপ্তি ও আবেদনকারীর PDF টুলস।',en:'Job circulars and applicant PDF tools.'}
 ];
 const slugify=(name,i)=>{const s=String(name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return s||'site-'+(i+1)};
 {const seen={};CURATED.forEach((p,i)=>{let s=slugify(p.name,i);if(seen[s])s=s+'-'+(i+1);seen[s]=1;p.slug=s})}
