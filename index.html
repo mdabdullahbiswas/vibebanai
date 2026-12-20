@@ -1311,7 +1311,8 @@ const CURATED=[
  {name:'Smart School BD',cat:'শিক্ষা',cls:'c1',short:'SS',url:'https://smart-school-bd.lovable.app/',maker:'',ai:'Lovable',src:'https://smart-school-bd.lovable.app/',bn:'বাংলাদেশের স্কুলের ম্যানেজমেন্ট সফটওয়্যার।',en:'School management software for Bangladesh.'},
  {name:'ARCHIVE SHOP',cat:'ই-কমার্স',cls:'c2',short:'AS',url:'https://archive-shop-store.lovable.app',maker:'',ai:'Lovable',src:'https://madewithlovable.com/projects/archive-shop',bn:'শিক্ষামূলক বইয়ের অনলাইন দোকান।',en:'Online shop for educational books.'},
  {name:'1BD',cat:'অন্যান্য',cls:'c3',short:'1B',url:'https://onebd.lovable.app/',maker:'',ai:'Lovable',src:'https://onebd.lovable.app/',bn:'বাংলাদেশের AI সংবাদ সংগ্রাহক।',en:'Bangladesh AI news aggregator.'},
- {name:'Chakri Radar',cat:'টুলস',cls:'c4',short:'CR',url:'https://chakriradar.com/',maker:'Arina Afrin Arni',ai:'',src:'https://chakriradar.com/',bn:'চাকরির বিজ্ঞপ্তি ও আবেদনকারীর PDF টুলস।',en:'Job circulars and applicant PDF tools.'}
+ {name:'Chakri Radar',cat:'টুলস',cls:'c4',short:'CR',url:'https://chakriradar.com/',maker:'Arina Afrin Arni',ai:'',src:'https://chakriradar.com/',bn:'চাকরির বিজ্ঞপ্তি ও আবেদনকারীর PDF টুলস।',en:'Job circulars and applicant PDF tools.'},
+ {name:'Digify Haat',cat:'ই-কমার্স',cls:'c1',short:'DH',url:'https://digifyhaat.com/',maker:'',ai:'',src:'https://digifyhaat.com/',bn:'ডিজিটাল পণ্যের অনলাইন দোকান।',en:'Online shop for digital products.'}
 ];
 const slugify=(name,i)=>{const s=String(name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return s||'site-'+(i+1)};
 {const seen={};CURATED.forEach((p,i)=>{let s=slugify(p.name,i);if(seen[s])s=s+'-'+(i+1);seen[s]=1;p.slug=s})}
