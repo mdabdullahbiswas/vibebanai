@@ -1315,7 +1315,8 @@ const CURATED=[
  {name:'Digify Haat',ms:1,cat:'ই-কমার্স',cls:'c1',short:'DH',url:'https://digifyhaat.com/',maker:'',ai:'',src:'https://digifyhaat.com/',bn:'ডিজিটাল পণ্যের অনলাইন দোকান।',en:'Online shop for digital products.'},
  {name:'Najjo AI',cat:'টুলস',cls:'c2',short:'NA',url:'https://najjo-ai.lovable.app/',maker:'',ai:'Lovable',src:'https://najjo-ai.lovable.app/',bn:'বাংলায় আইনি প্রশ্নের উত্তর ও আইনজীবী খোঁজা।',en:'Legal answers in Bangla and advocate matching.'},
  {name:'DIU BBA Archive',cat:'শিক্ষা',cls:'c3',short:'DB',url:'https://www.bba-archive.com/',maker:'Mohammad Nizam Uddin Imran',ai:'',src:'https://www.imrann.my.id/projects',bn:'DIU BBA শিক্ষার্থীদের প্রশ্ন, নোট ও রুটিন।',en:'Past papers, notes and routines for DIU BBA students.'},
- {name:'Webkaku',cat:'ব্যবসা',cls:'c4',short:'WK',url:'https://chalo-banai-site.lovable.app/',maker:'',ai:'Lovable',src:'https://chalo-banai-site.lovable.app/',bn:'বাংলাদেশি ডিজিটাল স্টুডিওর ওয়েবসাইট।',en:'Website of a Bangladeshi digital studio.'}
+ {name:'Webkaku',cat:'ব্যবসা',cls:'c4',short:'WK',url:'https://chalo-banai-site.lovable.app/',maker:'',ai:'Lovable',src:'https://chalo-banai-site.lovable.app/',bn:'বাংলাদেশি ডিজিটাল স্টুডিওর ওয়েবসাইট।',en:'Website of a Bangladeshi digital studio.'},
+ {name:'MasterKhata',cat:'ব্যবসা',cls:'c5',short:'MK',url:'https://masterkhata.vercel.app/',maker:'',ai:'',src:'https://masterkhata.vercel.app/',bn:'মোবাইল/গ্যাজেট দোকানের ইনভেন্টরি ও হিসাবের অ্যাপ।',en:'Inventory and accounts app for mobile and gadget shops.'}
 ];
 const slugify=(name,i)=>{const s=String(name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return s||'site-'+(i+1)};
 {const seen={};CURATED.forEach((p,i)=>{let s=slugify(p.name,i);if(seen[s])s=s+'-'+(i+1);seen[s]=1;p.slug=s})}
