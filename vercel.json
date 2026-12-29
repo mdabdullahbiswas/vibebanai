@@ -34,6 +34,10 @@
     {
       "source": "/maker/:id",
       "destination": "/"
+    },
+    {
+      "source": "/guides",
+      "destination": "/"
     }
   ],
   "headers": [
@@ -141,6 +145,15 @@
     },
     {
       "source": "/maker/:id",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/guides",
       "headers": [
         {
           "key": "Cache-Control",

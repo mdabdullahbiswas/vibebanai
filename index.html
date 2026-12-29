@@ -921,6 +921,34 @@ input,textarea,select{max-width:100%;min-width:0}
  .foot-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .steps{grid-template-columns:minmax(0,1fr)}
 }
+
+/* guides / ai filter / notifications / report / similar / weekly pack */
+.ai-filter{display:flex;align-items:center;gap:8px;margin:2px 0 14px;flex-wrap:wrap}
+.ai-filter label{font-size:13.5px;font-weight:700;color:var(--muted)}
+.ai-filter select{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:14px;max-width:70vw}
+.ai-filter .clear-ai{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:13.5px;cursor:pointer}
+.guides{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.guide{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 18px;min-width:0}
+.guide summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;gap:9px;align-items:center}
+.guide summary::-webkit-details-marker{display:none}
+.guide .gbody{color:var(--muted);font-size:14.5px;line-height:1.65;margin-top:10px}
+.guide .gbody b{color:var(--text)}
+.guide .gbody ol,.guide .gbody ul{margin:6px 0 6px 18px;padding:0}
+@media(max-width:700px){.guides{grid-template-columns:minmax(0,1fr)}}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mini-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.mini-btn:hover{color:var(--green2);border-color:var(--green2)}
+.similar{margin-top:6px}
+.similar h4{margin:0 0 8px;font-size:14.5px}
+.similar .sim-row{display:flex;gap:8px;flex-wrap:wrap}
+.weekly-pack{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.notif-wrap{position:relative;display:inline-flex}
+.notif-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#e11d48;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.notif-item{display:flex;gap:10px;width:100%;text-align:left;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit;cursor:pointer;margin-bottom:8px;min-width:0}
+.notif-item small{color:var(--muted);display:block}
+.report-reasons{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.report-reasons label{display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px 13px;cursor:pointer;font-size:14.5px}
+#reportText{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);padding:11px 13px;font:inherit;font-size:14px;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -930,7 +958,8 @@ input,textarea,select{max-width:100%;min-width:0}
     <a href="/projects" class="hide" data-route="/projects" data-i18n="navProjects">প্রজেক্ট</a>
     <a href="/found" class="hide" data-route="/found" data-i18n="navFound">অনলাইনে পাওয়া</a>
     <a href="/how" class="hide" data-route="/how" data-i18n="navHow">কীভাবে কাজ করে</a>
-    <button class="tgl" id="themeBtn" aria-label="Theme"></button><button class="tgl" id="langBtn" aria-label="Language / ভাষা">EN</button><span id="authSlot"><button class="btn ghost" id="loginBtn" style="padding:8px 16px"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A11 11 0 0 0 2.18 7.06l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg><span>Google দিয়ে লগইন</span></button></span>
+    <a href="/guides" class="hide" data-route="/guides" data-i18n="navGuides">গাইড</a>
+    <button class="tgl" id="themeBtn" aria-label="Theme"></button><button class="tgl" id="langBtn" aria-label="Language / ভাষা">EN</button><span id="notifSlot"></span><span id="authSlot"><button class="btn ghost" id="loginBtn" style="padding:8px 16px"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A11 11 0 0 0 2.18 7.06l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg><span>Google দিয়ে লগইন</span></button></span>
     <a href="/submit" data-route="/submit" class="btn" style="padding:8px 16px" data-i18n="navSubmit" data-ic="rocket">প্রজেক্ট জমা দিন</a>
   </nav>
 </div></header>
@@ -950,13 +979,14 @@ input,textarea,select{max-width:100%;min-width:0}
 
   <section id="weeklySec" style="display:none;padding-bottom:2px"><div class="weekly" id="weeklyBox">
     <h2 data-i18n="weekly" data-ic="trophy">সাপ্তাহিক সেরা</h2><p class="sub" id="weeklySub"></p>
-    <div id="weeklyList"></div>
+    <div id="weeklyList"></div><div class="weekly-pack" id="weeklyPack"></div>
   </div></section>
 
   <section id="projects">
     <div class="sec-head reveal"><div><span class="eyebrow">Showcase</span><h2 data-i18n="recent">সাম্প্রতিক প্রজেক্ট</h2><p data-i18n="recentSub">নির্মাতাদের লাইভ কাজ</p></div></div>
 <div class="search"><span class="search-ic" id="searchIc"></span><input id="q" type="search" aria-label="Search projects" data-i18n-ph="searchPh" placeholder="প্রজেক্ট খুঁজুন…"></div>
     <div class="chips" id="chips"></div>
+    <div class="ai-filter"><label for="aiFilter" data-i18n="aiFilter">AI অনুযায়ী</label><select id="aiFilter"></select><button class="clear-ai" id="clearAi" type="button" hidden data-i18n="clearFilter">ফিল্টার মুছুন</button></div>
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty"><span class="empty-ic" id="emptyIc"></span><p data-i18n="empty">কোনো প্রজেক্ট পাওয়া যায়নি।</p></div>
   </section>
@@ -972,6 +1002,37 @@ input,textarea,select{max-width:100%;min-width:0}
       <div class="step reveal"><div class="n" data-step-ic="code"><span class="num">১</span></div><h3 data-i18n="s1t">বানান</h3><p data-i18n="s1p">যেকোনো AI দিয়ে বানান।</p></div>
       <div class="step reveal"><div class="n" data-step-ic="upload"><span class="num">২</span></div><h3 data-i18n="s2t">জমা দিন</h3><p data-i18n="s2p">লিংক ও তথ্য দিয়ে জমা দিন।</p></div>
       <div class="step reveal"><div class="n" data-step-ic="heart"><span class="num">৩</span></div><h3 data-i18n="s3t">Vibe পান</h3><p data-i18n="s3p">Vibe, মন্তব্য ও সাপ্তাহিক ব্যাজ পান।</p></div>
+    </div>
+  </section>
+
+
+  <section id="guides">
+    <div class="sec-head reveal"><div><span class="eyebrow">Learn</span><h2 data-i18n="guidesTitle">গাইড</h2><p data-i18n="guidesSub">AI দিয়ে বানানোর সহজ বাংলা গাইড</p></div></div>
+    <div class="guides">
+      <details class="guide reveal"><summary>কীভাবে বানালাম — গল্প লেখার ছাঁচ</summary><div class="gbody">
+        <p>প্রজেক্ট জমা দেওয়ার সময় <b>বানানোর গল্প</b> ঘরে এই ছাঁচে লিখলে অন্যরা সবচেয়ে বেশি শেখে:</p>
+        <ol><li><b>সমস্যা:</b> কার কোন সমস্যা সমাধান করতে চেয়েছিলাম?</li>
+        <li><b>প্রথম সংস্করণ:</b> কোন AI-কে কী বললাম (prompt-এর মূল কথাটা)?</li>
+        <li><b>আটকে যাওয়া:</b> কোথায় ভুল/বাগ হলো, কীভাবে ঠিক করলাম?</li>
+        <li><b>খরচ ও হোস্টিং:</b> কোথায় হোস্ট করলাম, মাসে কত লাগে?</li>
+        <li><b>পরের পরিকল্পনা:</b> এরপর কী যোগ করতে চাই?</li></ol>
+        <p>সত্যি কথাই লিখুন — কত দিন লেগেছে তা বদলাতে থাকে, তাই সেটা না লিখলেও চলবে।</p></div></details>
+      <details class="guide reveal"><summary>ফ্রি হোস্টিং — Vercel ও Cloudflare Pages</summary><div class="gbody">
+        <p><b>Vercel:</b> GitHub-এ কোড তুলে Vercel-এ import করলেই <b>নাম.vercel.app</b> ঠিকানায় সাইট লাইভ হয়। ফ্রি প্ল্যানে ব্যক্তিগত প্রজেক্ট চলে; তবে ঘন ঘন deploy করলে সাময়িক rate limit আসতে পারে।</p>
+        <p><b>Cloudflare Pages:</b> GitHub repo যুক্ত করলে <b>নাম.pages.dev</b> ঠিকানা পাওয়া যায়, bandwidth ফ্রি প্ল্যানে উদার। সাধারণ HTML/CSS/JS সাইটের জন্য দুটোই যথেষ্ট।</p>
+        <ul><li>আগে GitHub-এ কোড রাখুন — হারানোর ভয় থাকে না।</li>
+        <li>নিজের ডোমেইন পরে যোগ করা যায়, শুরুতে ফ্রি ঠিকানাই ভালো।</li>
+        <li>API key/পাসওয়ার্ড কখনো কোডে লিখবেন না।</li></ul></div></details>
+      <details class="guide reveal"><summary>ফ্রি backend — Supabase ও Firebase</summary><div class="gbody">
+        <p>লগইন, ডাটাবেস বা ছবি আপলোড লাগলে backend দরকার।</p>
+        <p><b>Supabase:</b> Postgres ডাটাবেস, Google লগইন ও ফাইল storage ফ্রি প্ল্যানে পাওয়া যায়। Row Level Security (RLS) চালু করে নিয়ম ঠিক করলে ব্রাউজার থেকেই নিরাপদে ডাটা পড়া/লেখা যায়। সতর্কতা: ফ্রি প্রজেক্ট অনেকদিন ব্যবহার না হলে pause হতে পারে, আর automatic backup থাকে না।</p>
+        <p><b>Firebase:</b> Auth ও Firestore ফ্রি প্ল্যানে চলে, তবে ফাইল storage-এর জন্য সাধারণত পেইড প্ল্যান লাগে।</p>
+        <p>শুধু তথ্য দেখানোর সাইট হলে backend লাগে না — ফ্রি হোস্টিংই যথেষ্ট।</p></div></details>
+      <details class="guide reveal"><summary>কোন AI দিয়ে শুরু করব?</summary><div class="gbody">
+        <ul><li><b>Lovable / Bolt / v0:</b> কথা বলেই পুরো ওয়েবসাইট — একদম শুরুর জন্য সহজ।</li>
+        <li><b>Claude / ChatGPT / Gemini:</b> কোড লিখিয়ে নিজে বসানো, ভুল বোঝা ও শেখার জন্য ভালো।</li>
+        <li><b>Cursor / Antigravity / Claude Code:</b> বড় প্রজেক্টে ফাইল ধরে ধরে কাজ করার জন্য।</li></ul>
+        <p>পরামর্শ: ছোট একটা আসল সমস্যা বেছে নিন, প্রথম সংস্করণ দ্রুত লাইভ করুন, তারপর মানুষের মতামত শুনে বড় করুন। বানানো হয়ে গেলে <a href="/submit" data-route="/submit">VibeBanai-তে জমা দিন</a>।</p></div></details>
     </div>
   </section>
 
@@ -1019,6 +1080,26 @@ input,textarea,select{max-width:100%;min-width:0}
   <div id="editContent" class="edit-body"></div>
 </div></div>
 
+
+<div class="modal" id="reportModal"><div class="sheet">
+  <div class="sheet-head"><h3 id="reportTitle">রিপোর্ট করুন</h3><button class="xbtn" id="reportClose" aria-label="Close"></button></div>
+  <div style="padding:4px 2px 8px;overflow:auto">
+    <p style="color:var(--muted);font-size:14px;margin:0" id="reportNote"></p>
+    <div class="report-reasons" id="reportReasons"></div>
+    <textarea id="reportText" readonly></textarea>
+    <div class="det-actions" style="margin-top:12px">
+      <button class="btn" id="reportSend" type="button"></button>
+      <button class="btn ghost" id="reportCopy" type="button"></button>
+    </div>
+    <div class="msg" id="reportMsg"></div>
+  </div>
+</div></div>
+
+<div class="modal" id="notifModal"><div class="sheet">
+  <div class="sheet-head"><h3 id="notifTitle">নোটিফিকেশন</h3><button class="xbtn" id="notifClose" aria-label="Close"></button></div>
+  <div id="notifList" style="padding:4px 2px 8px;overflow:auto"></div>
+</div></div>
+
 <footer><div class="wrap">
   <div class="foot-top">
     <div class="foot-brand">
@@ -1034,6 +1115,7 @@ input,textarea,select{max-width:100%;min-width:0}
       <a href="/projects" data-route="/projects" data-i18n="navProjects" data-ic="grid">প্রজেক্ট</a>
       <a href="/found" data-route="/found" data-i18n="navFound" data-ic="globe">অনলাইনে পাওয়া</a>
       <a href="/how" data-route="/how" data-i18n="footHow" data-ic="code">কীভাবে</a>
+      <a href="/guides" data-route="/guides" data-i18n="navGuides" data-ic="book">গাইড</a>
     </nav>
     <nav class="foot-col" aria-label="Join">
       <h4 data-i18n="footJoin">যোগ দিন</h4>
@@ -1090,6 +1172,10 @@ grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width=
 logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
 chevUp:'<path d="m18 15-6-6-6 6"/>',
 trash:'<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/>',
+bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+download:'<path d="M12 4v12m0 0 4-4m-4 4-4-4"/><path d="M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/>',
+alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>',
 lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
 };
 const icon=n=>n==='flag'
@@ -1118,8 +1204,8 @@ function revealInit(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>
 
 let LANG=localStorage.getItem('vibebanai-lang')||'bn';
 const T={
-bn:{navProjects:'প্রজেক্ট',navFound:'অনলাইনে পাওয়া',navHow:'কীভাবে কাজ করে',navSubmit:'প্রজেক্ট জমা দিন',pill:'বাংলাদেশের Vibe Coder-দের জন্য',heroP:'বাংলাদেশে AI দিয়ে বানানো ওয়েবসাইট ও অ্যাপ।',seeProjects:'প্রজেক্ট দেখুন',submitMine:'প্রজেক্ট জমা দিন',statProjects:'প্রজেক্ট',statCats:'ক্যাটাগরি',statFound:'অনলাইনে পাওয়া',weekly:'সাপ্তাহিক সেরা',recent:'সাম্প্রতিক প্রজেক্ট',recentSub:'নির্মাতাদের লাইভ কাজ',searchPh:'প্রজেক্ট খুঁজুন…',empty:'কোনো প্রজেক্ট পাওয়া যায়নি।',foundTitle:'অনলাইনে পাওয়া',foundSub:'বাংলাদেশি ভাইব-কোডিং কাজ',how:'কীভাবে কাজ করে',howSub:'তিন ধাপে',s1t:'বানান',s1p:'যেকোনো AI দিয়ে বানান।',s2t:'জমা দিন',s2p:'লিংক ও তথ্য দিয়ে জমা দিন।',s3t:'Vibe পান',s3p:'Vibe, মন্তব্য ও সাপ্তাহিক ব্যাজ পান।',formTitle:'প্রজেক্ট জমা দিন',formSub:'যাচাইয়ের পর প্রকাশ হবে। Google লগইন লাগবে।',makerProfile:'নির্মাতার প্রোফাইল',detail:'প্রজেক্টের বিস্তারিত',cmtPh:'মন্তব্য লিখুন…',send:'পাঠান',footer:'AI দিয়ে বানাই, সবাইকে দেখাই',footExplore:'দেখুন',footJoin:'যোগ দিন',footHow:'কীভাবে',footMade:'বাংলাদেশে তৈরি',footTop:'উপরে যান',privacy:'গোপনীয়তা নীতি',pendingTitle:'যাচাইয়ের অপেক্ষায়',login:'Google দিয়ে লগইন',logout:'লগআউট',myProfile:'আমার প্রোফাইল',live:'লাইভ দেখুন',liveTag:'লাইভ আছে',aiMade:'AI দিয়ে বানানো',all:'সব',foundTag:'অনলাইনে পাওয়া',source:'সূত্র',maker:'নির্মাতা',share:'শেয়ার',comments:'মন্তব্য',story:'বানানোর গল্প',weeklyBadge:'সাপ্তাহিক সেরা',best:'সেরা',submitBtn:'প্রজেক্ট জমা দিন',previewNote:'রিয়েল প্রিভিউ · প্রতিদিন হালনাগাদ',prevDesktop:'ডেস্কটপ',prevMobile:'মোবাইল',prevFull:'পুরো পেজ',prevShot:'নির্মাতার ছবি',seePreview:'প্রিভিউ দেখুন',hidePreview:'প্রিভিউ লুকান',edit:'বদলান',del:'মুছুন',confirmDel:'নিশ্চিত মুছুন?',editProject:'প্রজেক্ট বদলান',save:'সেভ করুন',editNote:'বদলালে আবার যাচাইয়ের পর প্রকাশ হবে।',editShot:'নতুন স্ক্রিনশট (ঐচ্ছিক)',aiOtherPh:'AI-এর নাম লিখুন, যেমন: Windsurf',aiOtherReq:'অন্যান্য বেছে নিয়েছেন — AI-এর নামটা লিখুন।',myProjects:'আমার প্রজেক্ট',makerProjects:'প্রজেক্ট',editProfile:'প্রোফাইল সাজান',totalVibe:'মোট Vibe',weeklyIn:'সাপ্তাহিক সেরায়',noProjects:'কোনো প্রজেক্ট নেই।',loginFirst:'প্রোফাইল দেখতে আগে লগইন করুন।',profName:'নাম',profDistrict:'জেলা / বিশ্ববিদ্যালয়',profBio:'পরিচিতি',profWebsite:'ওয়েবসাইট লিংক',profNotFound:'প্রোফাইল পাওয়া যায়নি।',loading:'লোড হচ্ছে…'},
-en:{navProjects:'Projects',navFound:'Found online',navHow:'How it works',navSubmit:'Submit project',pill:'For Bangladesh’s Vibe Coders',heroP:'Websites and apps built with AI in Bangladesh.',seeProjects:'See projects',submitMine:'Submit project',statProjects:'Projects',statCats:'Categories',statFound:'Found online',weekly:'Weekly Best',recent:'Recent projects',recentSub:'Live work by makers',searchPh:'Search projects…',empty:'No projects found.',foundTitle:'Found online',foundSub:'Bangladeshi vibe-coded work',how:'How it works',howSub:'In three steps',s1t:'Build',s1p:'Build with any AI.',s2t:'Submit',s2p:'Submit link and details.',s3t:'Get Vibes',s3p:'Get Vibes, comments, weekly badge.',formTitle:'Submit project',formSub:'Published after review. Google login required.',makerProfile:'Maker profile',detail:'Project details',cmtPh:'Write a comment…',send:'Send',footer:'Built with AI, shown to everyone',footExplore:'Explore',footJoin:'Join',footHow:'How it works',footMade:'Made in Bangladesh',footTop:'Back to top',privacy:'Privacy policy',pendingTitle:'Waiting for review',login:'Login with Google',logout:'Logout',myProfile:'My profile',live:'View live',liveTag:'Live',aiMade:'Built with AI',all:'All',foundTag:'Found online',source:'Source',maker:'Maker',share:'Share',comments:'Comments',story:'The story',weeklyBadge:'Weekly Best',best:'Best',submitBtn:'Submit project',previewNote:'Real previews · updated daily',prevDesktop:'Desktop',prevMobile:'Mobile',prevFull:'Full page',prevShot:'Maker’s image',seePreview:'See previews',hidePreview:'Hide previews',edit:'Edit',del:'Delete',confirmDel:'Confirm delete?',editProject:'Edit project',save:'Save',editNote:'After editing it will be published again after review.',editShot:'New screenshot (optional)',aiOtherPh:'Write the AI name, e.g. Windsurf',aiOtherReq:'You chose Other — please write the AI name.',myProjects:'My projects',makerProjects:'Projects',editProfile:'Edit profile',totalVibe:'Total Vibe',weeklyIn:'In weekly best',noProjects:'No projects yet.',loginFirst:'Login to see your profile.',profName:'Name',profDistrict:'District / University',profBio:'Bio',profWebsite:'Website link',profNotFound:'Profile not found.',loading:'Loading…'}};
+bn:{navProjects:'প্রজেক্ট',navFound:'অনলাইনে পাওয়া',navHow:'কীভাবে কাজ করে',navGuides:'গাইড',guidesTitle:'গাইড',guidesSub:'AI দিয়ে বানানোর সহজ বাংলা গাইড',aiFilter:'AI অনুযায়ী',clearFilter:'ফিল্টার মুছুন',allAi:'সব AI',report:'রিপোর্ট',claim:'এটা আমার সাইট',similar:'একই ধরনের প্রজেক্ট',notif:'নোটিফিকেশন',navSubmit:'প্রজেক্ট জমা দিন',pill:'বাংলাদেশের Vibe Coder-দের জন্য',heroP:'বাংলাদেশে AI দিয়ে বানানো ওয়েবসাইট ও অ্যাপ।',seeProjects:'প্রজেক্ট দেখুন',submitMine:'প্রজেক্ট জমা দিন',statProjects:'প্রজেক্ট',statCats:'ক্যাটাগরি',statFound:'অনলাইনে পাওয়া',weekly:'সাপ্তাহিক সেরা',recent:'সাম্প্রতিক প্রজেক্ট',recentSub:'নির্মাতাদের লাইভ কাজ',searchPh:'প্রজেক্ট খুঁজুন…',empty:'কোনো প্রজেক্ট পাওয়া যায়নি।',foundTitle:'অনলাইনে পাওয়া',foundSub:'বাংলাদেশি ভাইব-কোডিং কাজ',how:'কীভাবে কাজ করে',howSub:'তিন ধাপে',s1t:'বানান',s1p:'যেকোনো AI দিয়ে বানান।',s2t:'জমা দিন',s2p:'লিংক ও তথ্য দিয়ে জমা দিন।',s3t:'Vibe পান',s3p:'Vibe, মন্তব্য ও সাপ্তাহিক ব্যাজ পান।',formTitle:'প্রজেক্ট জমা দিন',formSub:'যাচাইয়ের পর প্রকাশ হবে। Google লগইন লাগবে।',makerProfile:'নির্মাতার প্রোফাইল',detail:'প্রজেক্টের বিস্তারিত',cmtPh:'মন্তব্য লিখুন…',send:'পাঠান',footer:'AI দিয়ে বানাই, সবাইকে দেখাই',footExplore:'দেখুন',footJoin:'যোগ দিন',footHow:'কীভাবে',footMade:'বাংলাদেশে তৈরি',footTop:'উপরে যান',privacy:'গোপনীয়তা নীতি',pendingTitle:'যাচাইয়ের অপেক্ষায়',login:'Google দিয়ে লগইন',logout:'লগআউট',myProfile:'আমার প্রোফাইল',live:'লাইভ দেখুন',liveTag:'লাইভ আছে',aiMade:'AI দিয়ে বানানো',all:'সব',foundTag:'অনলাইনে পাওয়া',source:'সূত্র',maker:'নির্মাতা',share:'শেয়ার',comments:'মন্তব্য',story:'বানানোর গল্প',weeklyBadge:'সাপ্তাহিক সেরা',best:'সেরা',submitBtn:'প্রজেক্ট জমা দিন',previewNote:'রিয়েল প্রিভিউ · প্রতিদিন হালনাগাদ',prevDesktop:'ডেস্কটপ',prevMobile:'মোবাইল',prevFull:'পুরো পেজ',prevShot:'নির্মাতার ছবি',seePreview:'প্রিভিউ দেখুন',hidePreview:'প্রিভিউ লুকান',edit:'বদলান',del:'মুছুন',confirmDel:'নিশ্চিত মুছুন?',editProject:'প্রজেক্ট বদলান',save:'সেভ করুন',editNote:'বদলালে আবার যাচাইয়ের পর প্রকাশ হবে।',editShot:'নতুন স্ক্রিনশট (ঐচ্ছিক)',aiOtherPh:'AI-এর নাম লিখুন, যেমন: Windsurf',aiOtherReq:'অন্যান্য বেছে নিয়েছেন — AI-এর নামটা লিখুন।',myProjects:'আমার প্রজেক্ট',makerProjects:'প্রজেক্ট',editProfile:'প্রোফাইল সাজান',totalVibe:'মোট Vibe',weeklyIn:'সাপ্তাহিক সেরায়',noProjects:'কোনো প্রজেক্ট নেই।',loginFirst:'প্রোফাইল দেখতে আগে লগইন করুন।',profName:'নাম',profDistrict:'জেলা / বিশ্ববিদ্যালয়',profBio:'পরিচিতি',profWebsite:'ওয়েবসাইট লিংক',profNotFound:'প্রোফাইল পাওয়া যায়নি।',loading:'লোড হচ্ছে…'},
+en:{navProjects:'Projects',navFound:'Found online',navHow:'How it works',navGuides:'Guides',guidesTitle:'Guides',guidesSub:'Simple Bengali guides to building with AI',aiFilter:'By AI',clearFilter:'Clear filter',allAi:'All AI',report:'Report',claim:'This is my site',similar:'Similar projects',notif:'Notifications',navSubmit:'Submit project',pill:'For Bangladesh’s Vibe Coders',heroP:'Websites and apps built with AI in Bangladesh.',seeProjects:'See projects',submitMine:'Submit project',statProjects:'Projects',statCats:'Categories',statFound:'Found online',weekly:'Weekly Best',recent:'Recent projects',recentSub:'Live work by makers',searchPh:'Search projects…',empty:'No projects found.',foundTitle:'Found online',foundSub:'Bangladeshi vibe-coded work',how:'How it works',howSub:'In three steps',s1t:'Build',s1p:'Build with any AI.',s2t:'Submit',s2p:'Submit link and details.',s3t:'Get Vibes',s3p:'Get Vibes, comments, weekly badge.',formTitle:'Submit project',formSub:'Published after review. Google login required.',makerProfile:'Maker profile',detail:'Project details',cmtPh:'Write a comment…',send:'Send',footer:'Built with AI, shown to everyone',footExplore:'Explore',footJoin:'Join',footHow:'How it works',footMade:'Made in Bangladesh',footTop:'Back to top',privacy:'Privacy policy',pendingTitle:'Waiting for review',login:'Login with Google',logout:'Logout',myProfile:'My profile',live:'View live',liveTag:'Live',aiMade:'Built with AI',all:'All',foundTag:'Found online',source:'Source',maker:'Maker',share:'Share',comments:'Comments',story:'The story',weeklyBadge:'Weekly Best',best:'Best',submitBtn:'Submit project',previewNote:'Real previews · updated daily',prevDesktop:'Desktop',prevMobile:'Mobile',prevFull:'Full page',prevShot:'Maker’s image',seePreview:'See previews',hidePreview:'Hide previews',edit:'Edit',del:'Delete',confirmDel:'Confirm delete?',editProject:'Edit project',save:'Save',editNote:'After editing it will be published again after review.',editShot:'New screenshot (optional)',aiOtherPh:'Write the AI name, e.g. Windsurf',aiOtherReq:'You chose Other — please write the AI name.',myProjects:'My projects',makerProjects:'Projects',editProfile:'Edit profile',totalVibe:'Total Vibe',weeklyIn:'In weekly best',noProjects:'No projects yet.',loginFirst:'Login to see your profile.',profName:'Name',profDistrict:'District / University',profBio:'Bio',profWebsite:'Website link',profNotFound:'Profile not found.',loading:'Loading…'}};
 const CAT_EN={'সব':'All','শিক্ষা':'Education','ব্যবসা':'Business','টুলস':'Tools','গেম':'Game','ইসলামিক':'Islamic','স্বাস্থ্য':'Health','ই-কমার্স':'E-commerce','ভ্রমণ':'Travel','নিরাপত্তা':'Security','অন্যান্য':'Other','বেছে নিন':'Choose','Backend নেই':'No backend','সম্পূর্ণ ফ্রি':'Completely free','পেইড':'Paid','নিজের জন্য':'For myself','ব্যবসার জন্য':'For business','সবার ব্যবহারের জন্য':'For everyone','Google Sheet':'Google Sheet'};
 const LABEL_EN={'প্রজেক্টের নাম *':'Project name *','ক্যাটাগরি *':'Category *','এক লাইনে কী *':'In one line *','লাইভ লিংক *':'Live link *','GitHub লিংক':'GitHub link','কোন AI?':'Which AI?','Backend':'Backend?','খরচ':'Cost','মাসে খরচ (৳)':'Monthly cost (BDT)','কার জন্য?':'For whom?','স্ক্রিনশট':'Screenshot','বানানোর গল্প':'The story'};
 const t=k=>(T[LANG]&&T[LANG][k])||T.bn[k]||k;
@@ -1137,6 +1223,7 @@ function applyLang(){
   if(typeof renderAiChecks==='function')renderAiChecks();
   const sb2=document.getElementById('submitBtn');if(sb2&&!sb2.disabled)sb2.innerHTML=icon('rocket')+t('submitBtn');
   if(typeof renderChips==='function')renderChips();
+  if(typeof renderAiFilter==='function')renderAiFilter();
   if(typeof render==='function')render();
   renderFound();revealInit();if(typeof updateTitle==='function')updateTitle();
   if(document.body.classList.contains('profile-view')&&profileId&&sb)openProfile(profileId,{push:false});
@@ -1146,10 +1233,10 @@ document.getElementById('themeBtn').onclick=()=>{const th=document.documentEleme
 document.getElementById('langBtn').onclick=()=>{LANG=LANG==='bn'?'en':'bn';localStorage.setItem('vibebanai-lang',LANG);applyLang();refreshAuth()};
 
 /* ---- clean-URL router: / /projects /found /how /submit /profile /project/:id /maker/:id ---- */
-const SECTION_ROUTES={'/':null,'/projects':'projects','/found':'found','/how':'how','/submit':'submit'};
+const SECTION_ROUTES={'/':null,'/projects':'projects','/found':'found','/how':'how','/guides':'guides','/submit':'submit'};
 const ROUTE_TITLES={
- bn:{'/':'VibeBanai — AI দিয়ে বানাই, সবাইকে দেখাই','/projects':'প্রজেক্ট — VibeBanai','/found':'অনলাইনে পাওয়া — VibeBanai','/how':'কীভাবে কাজ করে — VibeBanai','/submit':'প্রজেক্ট জমা দিন — VibeBanai','/profile':'আমার প্রোফাইল — VibeBanai'},
- en:{'/':'VibeBanai — Built with AI, shown to everyone','/projects':'Projects — VibeBanai','/found':'Found online — VibeBanai','/how':'How it works — VibeBanai','/submit':'Submit project — VibeBanai','/profile':'My profile — VibeBanai'}};
+ bn:{'/':'VibeBanai — AI দিয়ে বানাই, সবাইকে দেখাই','/projects':'প্রজেক্ট — VibeBanai','/found':'অনলাইনে পাওয়া — VibeBanai','/how':'কীভাবে কাজ করে — VibeBanai','/guides':'গাইড — VibeBanai','/submit':'প্রজেক্ট জমা দিন — VibeBanai','/profile':'আমার প্রোফাইল — VibeBanai'},
+ en:{'/':'VibeBanai — Built with AI, shown to everyone','/projects':'Projects — VibeBanai','/found':'Found online — VibeBanai','/how':'How it works — VibeBanai','/guides':'Guides — VibeBanai','/submit':'Submit project — VibeBanai','/profile':'My profile — VibeBanai'}};
 let pendingRoute=null,detailId=null,profileId=null,profileName=null,detailPushed=false,authChecked=false;
 const normPath=p=>{p=decodeURIComponent(p||'/');return p.length>1?p.replace(/\/+$/,''):p};
 function parseRoute(){
@@ -1246,7 +1333,7 @@ function initRouter(){
     history.replaceState({vb:'found',slug:siteSlug.toLowerCase()},'','/found/'+encodeURIComponent(siteSlug.toLowerCase()));
   }
   if(oldPid){history.replaceState({vb:'project',id:oldPid},'','/project/'+encodeURIComponent(oldPid))}
-  else if(/^#(projects|found|how|submit)$/.test(location.hash)){
+  else if(/^#(projects|found|how|guides|submit)$/.test(location.hash)){
     history.replaceState(null,'','/'+location.hash.slice(1));
   }else if(location.pathname.length>1&&location.pathname.endsWith('/')){
     history.replaceState(null,'',normPath(location.pathname)+location.search);
@@ -1340,13 +1427,17 @@ const CURATED=[
 const slugify=(name,i)=>{const s=String(name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return s||'site-'+(i+1)};
 {const seen={};CURATED.forEach((p,i)=>{let s=slugify(p.name,i);if(seen[s])s=s+'-'+(i+1);seen[s]=1;p.slug=s})}
 function renderFound(){const g=document.getElementById('foundGrid');if(!g)return;
-  g.innerHTML=CURATED.map((p,i)=>`<article class="card" id="found-${p.slug}" data-slug="${p.slug}"><div class="cover ${p.cls}">${browserFrame(p.url,coverImg(p.url,null,false,p.ms)+`<span class="big">${esc(p.short)}</span>`)}</div>
+  const shown=CURATED.map((p,i)=>({p,i})).filter(({p})=>matchAi(p));
+  g.innerHTML=(shown.length?shown.map(({p,i})=>`<article class="card" id="found-${p.slug}" data-slug="${p.slug}"><div class="cover ${p.cls}">${browserFrame(p.url,coverImg(p.url,null,false,p.ms)+`<span class="big">${esc(p.short)}</span>`)}</div>
   <div class="body"><h3>${esc(p.name)}</h3><p class="desc">${esc(LANG==='en'?p.en:p.bn)}</p>
   ${p.maker?`<span class="maker">${icon('user')}${esc(p.maker)}</span>`:''}
   <div class="meta"><span class="tag cat-tag">${esc(catLabel(p.cat))}</span>${p.ai?`<span class="tag">${esc(p.ai)}</span>`:''}</div>
   <div class="foot"><a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">${t('live')}${icon('arrowUR')}</a><a class="visit" href="${esc(p.src)}" target="_blank" rel="noopener">${t('source')}${icon('external')}</a><button class="prevbtn" data-found="${i}">${icon('eye')}${t('seePreview')}</button></div>
-  <div class="found-gal" id="foundGal${i}" hidden></div></div></article>`).join('');
-  g.querySelectorAll('[data-found]').forEach(b=>b.onclick=()=>{const box=document.getElementById('foundGal'+b.dataset.found);const open=box.hidden;box.hidden=!open;if(open&&!box.innerHTML)box.innerHTML=gallery(CURATED[+b.dataset.found].url,null,CURATED[+b.dataset.found].ms);b.innerHTML=icon(open?'chevUp':'eye')+(open?t('hidePreview'):t('seePreview'))})}
+  <div class="card-actions"><button class="mini-btn" data-claim="${i}">${icon('check')}${t('claim')}</button><button class="mini-btn" data-report-found="${i}">${icon('alert')}${t('report')}</button></div>
+  <div class="found-gal" id="foundGal${i}" hidden></div></div></article>`).join(''):'<p style="color:var(--muted)">'+esc(t('empty'))+'</p>');
+  g.querySelectorAll('[data-found]').forEach(b=>b.onclick=()=>{const box=document.getElementById('foundGal'+b.dataset.found);const open=box.hidden;box.hidden=!open;if(open&&!box.innerHTML)box.innerHTML=gallery(CURATED[+b.dataset.found].url,null,CURATED[+b.dataset.found].ms)+similarFoundHTML(+b.dataset.found);b.innerHTML=icon(open?'chevUp':'eye')+(open?t('hidePreview'):t('seePreview'));bindSimilar(box)});
+  g.querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>claimFound(+b.dataset.claim));
+  g.querySelectorAll('[data-report-found]').forEach(b=>b.onclick=()=>{const p=CURATED[+b.dataset.reportFound];openReport(p.name,p.url,location.origin+'/found/'+p.slug)});}
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const msUrl=url=>'https://s0.wp.com/mshots/v1/'+encodeURIComponent(url)+'?w=1280';
@@ -1364,7 +1455,7 @@ async function loadDbProjects(){
   dbProjects=(data||[]).map((p,i)=>({id:p.id,name:p.name,cat:p.category,desc:p.tagline,url:p.live_url,shot:p.screenshot_url,ai:p.ai_tools||[],cls:'c'+(i%4+1),short:p.name.slice(0,6),voteCount:p.votes?.[0]?.count??0,cmtCount:p.comments?.[0]?.count??0,owner:p.owner,maker:p.profiles,story:p.story,github:p.github_url,backend:p.backend,costType:p.cost_type,costMonthly:p.cost_monthly,audience:p.audience,created:p.approved_at||p.created_at,db:true}));
   mergeAiOptions(dbProjects.flatMap(p=>p.ai||[]));loadAiTools();
   await loadWeekly();
-  updateStats();if(typeof renderChips==='function')renderChips();render();
+  updateStats();if(typeof renderChips==='function')renderChips();if(typeof renderAiFilter==='function')renderAiFilter();render();
   if(pendingRoute){const r=pendingRoute;pendingRoute=null;applyRoute(r,{fromPop:true})}
 }
 function weekStartDhaka(){
@@ -1391,6 +1482,10 @@ async function loadWeekly(){
   document.getElementById('weeklyList').innerHTML=weeklyTop.map((p,i)=>
     `<a class="wrow" href="/project/${p.id}" data-proj-link="${p.id}"><span class="rank r${i+1}" aria-label="${i+1}">${icon('medal')}</span><b>${esc(p.name)}</b><span class="wv">${icon('arrowUR')}</span></a>`).join('');
   document.querySelectorAll('#weeklyList [data-proj-link]').forEach(a=>a.onclick=e=>{e.preventDefault();openDetail(a.dataset.projLink)});
+  const pack=document.getElementById('weeklyPack');
+  if(pack){pack.innerHTML='<button class="mini-btn" id="weeklyCardBtn">'+icon('download')+(LANG==='en'?'Video card (PNG)':'ভিডিওর কার্ড (PNG)')+'</button><button class="mini-btn" id="weeklyScriptBtn">'+icon('file')+(LANG==='en'?'Copy video script':'ভিডিওর স্ক্রিপ্ট কপি')+'</button><span class="msg" id="weeklyPackMsg"></span>';
+    document.getElementById('weeklyCardBtn').onclick=downloadWeeklyCard;
+    document.getElementById('weeklyScriptBtn').onclick=copyWeeklyScript;}
 }
 async function refreshAuth(){
   const slot=document.getElementById('authSlot');
@@ -1407,6 +1502,7 @@ async function refreshAuth(){
     slot.innerHTML=`<button class="btn ghost" id="loginBtn" style="padding:8px 16px">${brand('google')}<span>${t('login')}</span></button>`;
     document.getElementById('loginBtn').onclick=login;
   }
+  loadNotifications();
   if(pendingRoute&&pendingRoute.name==='profile'){const r=pendingRoute;pendingRoute=null;applyRoute(r,{fromPop:true})}
 }
 async function login(){
@@ -1673,11 +1769,15 @@ function openDetail(id,opts={}){
        <button class="vibe ${myVotes.has(p.id)?'on':''}" id="detVote" style="flex:1">${icon('heart')}Vibe · ${p.voteCount??0}</button>
        <button class="cmtbtn" id="detCmt" style="flex:1">${icon('comment')}${t('comments')} · ${p.cmtCount??0}</button>
      </div>
+     <div class="card-actions"><button class="mini-btn" id="detReport">${icon('alert')}${t('report')}</button></div>
+     ${similarHTML(p)}
      ${canEdit(p)?`<div class="own-actions">${ownBtns(p)}</div>`:''}
    </div>`;
   const mk=document.getElementById('detMaker');if(mk)mk.onclick=()=>{closeDetail({silent:true});openProfile(p.owner)};
   document.getElementById('detVote').onclick=e=>toggleVote(p.id,e.currentTarget);
   document.getElementById('detCmt').onclick=()=>openComments(p.id,p.name);bindOwnBtns(box);
+  document.getElementById('detReport').onclick=()=>openReport(p.name,p.url,location.origin+'/project/'+p.id);
+  bindSimilar(box);
   updateTitle();
   document.getElementById('detShare').onclick=async e=>{
     const url=location.origin+'/project/'+p.id,btn=e.currentTarget;
@@ -1744,7 +1844,7 @@ document.getElementById('submitForm').addEventListener('submit',async e=>{
     e.target.reset();renderAiChecks([]);
     show('জমা হয়েছে। যাচাইয়ের পর প্রকাশ হবে।',true);
   }catch(err){
-    show('জমা হয়নি: '+(err.message||err)+' — আবার চেষ্টা করুন। একই লিংক আগে জমা হয়ে থাকলে দ্বিতীয়বার জমা হবে না।',false);
+    show(err.code==='23505'||/duplicate|unique/i.test(err.message||'')?'এই লাইভ লিংক দিয়ে আগেই একটি প্রজেক্ট জমা/প্রকাশ হয়েছে, তাই আবার জমা হবে না। নিজের সাইট হলে সেটি বদলাতে প্রোফাইল থেকে বদলান, নইলে Facebook পেজে জানান।':'জমা হয়নি: '+(err.message||err)+' — আবার চেষ্টা করুন।',false);
   }finally{btn.disabled=false;btn.innerHTML=icon('rocket')+t('submitBtn')}
 });
 function initSb(){if(sb||!window.supabase)return;sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);sb.auth.onAuthStateChange(()=>refreshAuth());refreshAuth();loadDbProjects()}
@@ -1817,6 +1917,11 @@ renderAiChecks([]);
 
 const grid=document.getElementById('grid'),chipsEl=document.getElementById('chips'),q=document.getElementById('q'),empty=document.getElementById('empty');
 let activeCat="সব";
+let activeAi='';
+const aiListOf=p=>Array.isArray(p.ai)?p.ai:String(p.ai||'').split(',').map(x=>x.trim()).filter(Boolean);
+function aiValues(){const set=new Map();[...dbProjects,...CURATED].forEach(p=>aiListOf(p).forEach(a=>{const k=a.toLowerCase();if(!set.has(k))set.set(k,a)}));return[...set.values()].sort((a,b)=>a.localeCompare(b))}
+function renderAiFilter(){const sel=document.getElementById('aiFilter');if(!sel)return;const vals=aiValues();if(activeAi&&!vals.some(v=>v.toLowerCase()===activeAi.toLowerCase()))activeAi='';sel.innerHTML='<option value="">'+esc(t('allAi'))+'</option>'+vals.map(v=>'<option value="'+esc(v)+'"'+(v===activeAi?' selected':'')+'>'+esc(v)+'</option>').join('');document.getElementById('clearAi').hidden=!activeAi}
+const matchAi=p=>!activeAi||aiListOf(p).some(a=>a.toLowerCase()===activeAi.toLowerCase());
 const vibes=JSON.parse(localStorage.getItem('vibebanai-vibes')||'{}');
 function allProjects(){return dbProjects}
 function updateStats(){const all=dbLoaded?dbProjects:[];document.getElementById('statProjects').textContent=all.length;document.getElementById('statCats').textContent=new Set(all.map(p=>p.cat)).size;const sf=document.getElementById('statFound');if(sf)sf.textContent=(typeof CURATED!=='undefined'?CURATED.length:0)} updateStats();
@@ -1824,7 +1929,7 @@ function updateStats(){const all=dbLoaded?dbProjects:[];document.getElementById(
 function renderChips(){chipsEl.innerHTML='';const cats=["সব",...new Set(allProjects().map(p=>p.cat))];cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===activeCat?' on':'');b.textContent=catLabel(c);b.onclick=()=>{activeCat=c;renderChips();render()};chipsEl.appendChild(b)})} renderChips();
 function render(){
   const term=q.value.trim().toLowerCase();
-  const list=allProjects().filter(p=>(activeCat==="সব"||p.cat===activeCat)&&(!term||(p.name+' '+p.cat+' '+p.desc).toLowerCase().includes(term)));
+  const list=allProjects().filter(p=>(activeCat==="সব"||p.cat===activeCat)&&matchAi(p)&&(!term||(p.name+' '+p.cat+' '+p.desc).toLowerCase().includes(term)));
   grid.innerHTML=list.map((p,i)=>`<article class="card">
     <div class="cover ${p.cls}" ${p.id?`data-detail="${p.id}"`:''}>${browserFrame(p.url,coverImg(p.url,p.shot,i===0)+`<span class="big">${esc(p.short)}</span>`)}</div>
     <div class="body"><h3>${p.id?`<a href="/project/${p.id}" data-proj-link="${p.id}">${esc(p.name)}</a>`:esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p>
@@ -1841,7 +1946,172 @@ function render(){
   grid.querySelectorAll('.vibe[data-name]').forEach(b=>b.onclick=()=>{const n=b.dataset.name;vibes[n]=!vibes[n];localStorage.setItem('vibebanai-vibes',JSON.stringify(vibes));render();if(vibes[n]){const nb=grid.querySelector('.vibe[data-name="'+CSS.escape(n)+'"]');if(nb)nb.classList.add('pop')}});
 }
 let qTimer=null;q.addEventListener('input',()=>{clearTimeout(qTimer);qTimer=setTimeout(render,120)},{passive:true});
+
+/* ===== report (honest route: copy + Facebook Page, no report table) ===== */
+let reportCtx=null;
+function openReport(name,url,deep){
+  reportCtx={name,url,deep};
+  const bn=LANG!=='en';
+  document.getElementById('reportTitle').textContent=(bn?'রিপোর্ট করুন: ':'Report: ')+name;
+  document.getElementById('reportNote').textContent=bn?'কারণ বেছে নিন। লেখাটা কপি হয়ে যাবে, তারপর VibeBanai Facebook পেজ খুলবে — সেখানে মেসেজ/কমেন্টে পেস্ট করে পাঠান।':'Pick a reason. The text is copied, then the VibeBanai Facebook Page opens — paste it in a message/comment there.';
+  const reasons=bn?['লিংক কাজ করছে না','ভুল তথ্য দেওয়া আছে','এটা আমার সাইট, তথ্য ঠিক করতে চাই','অন্য সমস্যা']:['Link is broken','Wrong information','This is my site, fix the info','Other problem'];
+  document.getElementById('reportReasons').innerHTML=reasons.map((r,i)=>`<label><input type="radio" name="reportReason" value="${esc(r)}" ${i===0?'checked':''}>${esc(r)}</label>`).join('');
+  const sync=()=>{const r=document.querySelector('input[name=reportReason]:checked')?.value||reasons[0];
+    document.getElementById('reportText').value=(bn?'VibeBanai রিপোর্ট\nপ্রজেক্ট: ':'VibeBanai report\nProject: ')+name+'\n'+(bn?'কারণ: ':'Reason: ')+r+'\n'+(bn?'লাইভ লিংক: ':'Live link: ')+url+'\nVibeBanai: '+deep};
+  document.querySelectorAll('input[name=reportReason]').forEach(x=>x.onchange=sync);sync();
+  document.getElementById('reportMsg').textContent='';
+  document.getElementById('reportSend').innerHTML=brand('facebook')+(bn?'কপি করে Facebook পেজ খুলুন':'Copy & open Facebook Page');
+  document.getElementById('reportCopy').innerHTML=icon('file')+(bn?'শুধু কপি করুন':'Copy only');
+  document.getElementById('reportModal').classList.add('open');document.body.style.overflow='hidden';
+}
+async function copyText(txt){try{await navigator.clipboard.writeText(txt);return true}catch(_){
+  const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(__){}ta.remove();return ok}}
+function closeReport(){document.getElementById('reportModal').classList.remove('open');
+  if(!document.getElementById('detModal').classList.contains('open'))document.body.style.overflow=''}
+document.getElementById('reportClose').onclick=closeReport;
+document.getElementById('reportModal').addEventListener('click',e=>{if(e.target.id==='reportModal')closeReport()});
+document.getElementById('reportCopy').onclick=async()=>{const ok=await copyText(document.getElementById('reportText').value);
+  const m=document.getElementById('reportMsg');m.textContent=ok?(LANG==='en'?'Copied.':'কপি হয়েছে।'):(LANG==='en'?'Copy failed — select the text above.':'কপি হয়নি — উপরের লেখাটা সিলেক্ট করে কপি করুন।');m.className='msg '+(ok?'ok':'err')};
+document.getElementById('reportSend').onclick=async()=>{await copyText(document.getElementById('reportText').value);
+  window.open('https://www.facebook.com/vibebanai','_blank','noopener')};
+
+/* ===== claim a found-online site ===== */
+function claimFound(i){
+  const p=CURATED[i];if(!p)return;
+  sessionStorage.setItem('vibebanai-claim',JSON.stringify({slug:p.slug}));
+  if(!currentUser){alert(LANG==='en'?'Login with Google first — the form will be prefilled after login.':'আগে Google দিয়ে লগইন করুন — লগইনের পর ফর্মটা ভরা অবস্থায় পাবেন।');login();return}
+  applyClaim(p);
+}
+function applyClaim(p){
+  sessionStorage.removeItem('vibebanai-claim');
+  const f=document.getElementById('submitForm');if(!f)return;
+  f.elements.name.value=p.name;
+  if([...f.elements.category.options].some(o=>o.value===p.cat))f.elements.category.value=p.cat;
+  f.elements.tagline.value=(LANG==='en'?p.en:p.bn)||'';
+  f.elements.live_url.value=p.url;
+  renderAiChecks(aiListOf(p));
+  f.elements.story.value='এটা আমার সাইট — VibeBanai-এর অনলাইনে পাওয়া তালিকা থেকে দাবি করছি। যাচাইয়ের জন্য প্রয়োজনীয় তথ্য দিচ্ছি।';
+  navigate('/submit');
+  const msg=document.getElementById('formMsg');
+  msg.textContent=LANG==='en'?'Prefilled from Found online. Check everything, then submit — it publishes after admin review.':'অনলাইনে পাওয়া থেকে তথ্য ভরে দেওয়া হয়েছে। সব মিলিয়ে দেখে জমা দিন — যাচাইয়ের পর প্রকাশ হবে।';
+  msg.className='msg ok';
+  setTimeout(()=>f.elements.name.focus({preventScroll:true}),500);
+}
+function resumeClaim(){
+  try{const raw=sessionStorage.getItem('vibebanai-claim');if(!raw||!currentUser)return;
+    const p=CURATED.find(x=>x.slug===JSON.parse(raw).slug);if(p)applyClaim(p)}catch(_){}
+}
+
+/* ===== similar projects ===== */
+function similarHTML(p){
+  const mine=new Set(aiListOf(p).map(a=>a.toLowerCase()));
+  const score=x=>(x.cat===p.cat?2:0)+aiListOf(x).filter(a=>mine.has(a.toLowerCase())).length;
+  const db=dbProjects.filter(x=>x.id!==p.id).map(x=>({x,s:score(x)})).filter(o=>o.s>0)
+    .sort((a,b)=>b.s-a.s||(b.x.voteCount||0)-(a.x.voteCount||0)).slice(0,4).map(o=>o.x);
+  const found=CURATED.filter(x=>x.cat===p.cat).slice(0,Math.max(0,4-db.length));
+  if(!db.length&&!found.length)return'';
+  return `<div class="similar"><h4>${t('similar')}</h4><div class="sim-row">${
+    db.map(x=>`<button class="mini-btn" data-sim-proj="${x.id}">${esc(x.name)}</button>`).join('')}${
+    found.map(x=>`<button class="mini-btn" data-sim-found="${x.slug}">${esc(x.name)}</button>`).join('')}</div></div>`;
+}
+function similarFoundHTML(i){
+  const p=CURATED[i];if(!p)return'';
+  const mine=new Set(aiListOf(p).map(a=>a.toLowerCase()));
+  const sim=CURATED.filter((x,j)=>j!==i).map(x=>({x,s:(x.cat===p.cat?2:0)+aiListOf(x).filter(a=>mine.has(a.toLowerCase())).length}))
+    .filter(o=>o.s>0).sort((a,b)=>b.s-a.s).slice(0,4).map(o=>o.x);
+  if(!sim.length)return'';
+  return `<div class="similar"><h4>${t('similar')}</h4><div class="sim-row">${sim.map(x=>`<button class="mini-btn" data-sim-found="${x.slug}">${esc(x.name)}</button>`).join('')}</div></div>`;
+}
+function bindSimilar(box){
+  if(!box)return;
+  box.querySelectorAll('[data-sim-proj]').forEach(b=>b.onclick=()=>openDetail(b.dataset.simProj));
+  box.querySelectorAll('[data-sim-found]').forEach(b=>b.onclick=()=>{
+    closeDetail({silent:true});document.getElementById('detModal').classList.remove('open');detailId=null;document.body.style.overflow='';
+    history.pushState({vb:'found',slug:b.dataset.simFound},'','/found/'+b.dataset.simFound);
+    applyRoute({name:'found',slug:b.dataset.simFound,path:'/found'},{smooth:true});});
+}
+
+/* ===== notifications (derived from votes/comments on own projects; no push) ===== */
+let notifItems=[];
+async function loadNotifications(){
+  const slot=document.getElementById('notifSlot');if(!slot)return;
+  if(!sb||!currentUser){slot.innerHTML='';notifItems=[];return}
+  try{
+    const {data:mine}=await sb.from('projects').select('id,name').eq('owner',currentUser.id);
+    if(!mine||!mine.length){slot.innerHTML='';notifItems=[];return}
+    const ids=mine.map(p=>p.id),nameOf=id=>(mine.find(p=>p.id===id)||{}).name||'';
+    const [v,c]=await Promise.all([
+      sb.from('votes').select('project_id,user_id,created_at').in('project_id',ids).neq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(30),
+      sb.from('comments').select('project_id,user_id,body,created_at,profiles(name)').in('project_id',ids).neq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(30)]);
+    notifItems=[
+      ...(v.data||[]).map(x=>({kind:'vote',project:x.project_id,name:nameOf(x.project_id),at:x.created_at})),
+      ...(c.data||[]).map(x=>({kind:'comment',project:x.project_id,name:nameOf(x.project_id),who:x.profiles?.name||'',body:x.body,at:x.created_at}))
+    ].sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,30);
+    const seen=localStorage.getItem('vibebanai-notif-seen-'+currentUser.id)||'';
+    const unseen=notifItems.filter(n=>n.at>seen).length;
+    slot.innerHTML=`<span class="notif-wrap"><button class="tgl" id="notifBtn" aria-label="${t('notif')}">${icon('bell')}${unseen?`<span class="notif-badge">${unseen>9?'9+':unseen}</span>`:''}</button></span>`;
+    document.getElementById('notifBtn').onclick=openNotifications;
+  }catch(_){slot.innerHTML=''}
+}
+function openNotifications(){
+  const bn=LANG!=='en';
+  document.getElementById('notifTitle').textContent=t('notif');
+  const list=document.getElementById('notifList');
+  list.innerHTML=notifItems.length?notifItems.map((n,i)=>`<button class="notif-item" data-notif="${i}">${icon(n.kind==='vote'?'heart':'comment')}<span><b>${esc(n.name)}</b> ${n.kind==='vote'?(bn?'— নতুন Vibe পেয়েছেন':'— got a new Vibe'):(bn?'— মন্তব্য: ':'— comment: ')+esc((n.who?n.who+': ':'')+String(n.body||'').slice(0,80))}<small>${new Date(n.at).toLocaleString(bn?'bn-BD':'en-GB')}</small></span></button>`).join('')
+    :'<p style="color:var(--muted)">'+(bn?'এখনো কোনো নোটিফিকেশন নেই। নিজের প্রজেক্টে Vibe বা মন্তব্য এলে এখানে দেখা যাবে।':'No notifications yet. Vibes and comments on your projects will appear here.')+'</p>';
+  list.querySelectorAll('[data-notif]').forEach(b=>b.onclick=()=>{closeNotifications();openDetail(notifItems[+b.dataset.notif].project)});
+  document.getElementById('notifModal').classList.add('open');document.body.style.overflow='hidden';
+  if(currentUser)localStorage.setItem('vibebanai-notif-seen-'+currentUser.id,new Date().toISOString());
+  const badge=document.querySelector('.notif-badge');if(badge)badge.remove();
+}
+function closeNotifications(){document.getElementById('notifModal').classList.remove('open');document.body.style.overflow=''}
+document.getElementById('notifClose').onclick=closeNotifications;
+document.getElementById('notifModal').addEventListener('click',e=>{if(e.target.id==='notifModal')closeNotifications()});
+
+/* ===== weekly-best video-ready pack (card PNG + script; video itself is Rajon's) ===== */
+function weeklyScript(){
+  const start=weekStartDhaka(),end=new Date(start.getTime()+6*86400*1000);
+  const fmt=d=>d.toLocaleDateString('bn-BD',{timeZone:'Asia/Dhaka',day:'numeric',month:'long'});
+  const lines=weeklyTop.map((p,i)=>`${i+1}. ${p.name} — ${p.desc}\n   লিংক: ${location.origin}/project/${p.id}`);
+  return `VibeBanai সাপ্তাহিক সেরা (${fmt(start)} – ${fmt(end)})\n\nস্ক্রিপ্ট:\nআসসালামু আলাইকুম! এই সপ্তাহে VibeBanai-তে সবচেয়ে বেশি Vibe পাওয়া প্রজেক্টগুলো দেখুন।\n${weeklyTop.map((p,i)=>`${i+1} নম্বরে ${p.name} — ${p.desc}`).join('\n')}\nআপনার বানানো ওয়েবসাইটও জমা দিন: ${location.origin}/submit\n\nবিবরণে দেওয়ার লিংক:\n${lines.join('\n')}\nসব প্রজেক্ট: ${location.origin}/projects\n\n#VibeBanai #VibeCoding #Bangladesh`;
+}
+async function copyWeeklyScript(){
+  const ok=await copyText(weeklyScript());
+  const m=document.getElementById('weeklyPackMsg');
+  if(m){m.textContent=ok?'স্ক্রিপ্ট কপি হয়েছে — YouTube ভিডিওর বিবরণে বসান।':'কপি হয়নি।';m.className='msg '+(ok?'ok':'err')}
+}
+function downloadWeeklyCard(){
+  const cv=document.createElement('canvas');cv.width=1280;cv.height=720;
+  const x=cv.getContext('2d');
+  const g=x.createLinearGradient(0,0,1280,720);g.addColorStop(0,'#064e3b');g.addColorStop(1,'#0b0f17');
+  x.fillStyle=g;x.fillRect(0,0,1280,720);
+  x.fillStyle='#f2c94c';x.font='700 34px sans-serif';x.fillText('VibeBanai',64,84);
+  x.fillStyle='#ffffff';x.font='800 64px sans-serif';x.fillText('সাপ্তাহিক সেরা',64,168);
+  const start=weekStartDhaka(),end=new Date(start.getTime()+6*86400*1000);
+  const fmt=d=>d.toLocaleDateString('bn-BD',{timeZone:'Asia/Dhaka',day:'numeric',month:'long'});
+  x.fillStyle='#a7f3d0';x.font='400 32px sans-serif';x.fillText(fmt(start)+' – '+fmt(end),64,222);
+  weeklyTop.forEach((p,i)=>{
+    const y=320+i*118;
+    x.fillStyle='rgba(255,255,255,.08)';x.beginPath();x.roundRect(64,y-58,1152,96,20);x.fill();
+    x.fillStyle=['#f2c94c','#e5e7eb','#f59e0b'][i];x.font='800 52px sans-serif';x.fillText(String(i+1),96,y+8);
+    x.fillStyle='#ffffff';x.font='700 44px sans-serif';
+    const name=p.name.length>34?p.name.slice(0,34)+'…':p.name;x.fillText(name,180,y+8);
+    x.fillStyle='#a7f3d0';x.font='400 30px sans-serif';x.fillText('Vibe '+p.weekVotes,1080,y+8);
+  });
+  x.fillStyle='#e5e7eb';x.font='400 30px sans-serif';
+  x.fillText('AI দিয়ে বানাই, সবাইকে দেখাই · vibebanai.vercel.app',64,676);
+  const a=document.createElement('a');a.download='vibebanai-weekly-best.png';a.href=cv.toDataURL('image/png');a.click();
+}
+
+/* AI filter wiring */
+document.getElementById('aiFilter').addEventListener('change',e=>{activeAi=e.target.value;renderAiFilter();render();renderFound()});
+document.getElementById('clearAi').onclick=()=>{activeAi='';renderAiFilter();render();renderFound()};
+renderAiFilter();
+
 paintStaticIcons();applyTheme();applyLang();revealInit();initRouter();
+/* resume a claim after Google login redirect */
+setTimeout(resumeClaim,2500);
 </script>
 </body>
 </html>
