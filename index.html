@@ -960,6 +960,21 @@ input,textarea,select{max-width:100%;min-width:0}
 .tag.chk-unknown{color:var(--muted)}
 .livechk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
 .livechk small{color:var(--muted);font-size:12.5px}
+/* maker Q&A + location filter */
+.qa{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card)}
+.qa h4{margin:0 0 4px;font-size:15px}
+.qa .qa-note{color:var(--muted);font-size:12.5px;margin:0 0 10px;line-height:1.55}
+.qa-item{border-top:1px solid var(--line);padding:9px 0;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.qa-item small{color:var(--muted);display:block;font-size:12px}
+.qa-item.answer{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.35);border-radius:12px;padding:9px 11px;margin:6px 0}
+.qa-badge{display:inline-block;font-size:11px;font-weight:800;color:#047857;background:rgba(16,185,129,.14);border-radius:999px;padding:1px 8px;margin-left:6px}
+[data-theme=dark] .qa-badge{color:#6ee7b7}
+.qa-form{display:flex;gap:8px;margin-top:10px}
+.qa-form input,.qa-form textarea{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg,var(--card));color:var(--text);padding:10px 12px;font:inherit;font-size:14px;box-sizing:border-box}
+.qa-form textarea{min-height:64px;resize:vertical}
+.qa-form button{flex:none;align-self:flex-start}
+.loc-tag{color:#0369a1;background:rgba(14,165,233,.10);border-color:rgba(14,165,233,.35)}
+[data-theme=dark] .loc-tag{color:#7dd3fc}
 </style>
 </head>
 <body>
@@ -997,7 +1012,7 @@ input,textarea,select{max-width:100%;min-width:0}
     <div class="sec-head reveal"><div><span class="eyebrow">Showcase</span><h2 data-i18n="recent">সাম্প্রতিক প্রজেক্ট</h2><p data-i18n="recentSub">নির্মাতাদের লাইভ কাজ</p></div></div>
 <div class="search"><span class="search-ic" id="searchIc"></span><input id="q" type="search" aria-label="Search projects" data-i18n-ph="searchPh" placeholder="প্রজেক্ট খুঁজুন…"></div>
     <div class="chips" id="chips"></div>
-    <div class="ai-filter"><label for="aiFilter" data-i18n="aiFilter">AI অনুযায়ী</label><select id="aiFilter"></select><button class="clear-ai" id="clearAi" type="button" hidden data-i18n="clearFilter">ফিল্টার মুছুন</button></div>
+    <div class="ai-filter"><label for="aiFilter" data-i18n="aiFilter">AI অনুযায়ী</label><select id="aiFilter"></select><label for="locFilter" data-i18n="locFilter">এলাকা অনুযায়ী</label><select id="locFilter"></select><button class="clear-ai" id="clearAi" type="button" hidden data-i18n="clearFilter">ফিল্টার মুছুন</button></div>
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty"><span class="empty-ic" id="emptyIc"></span><p data-i18n="empty">কোনো প্রজেক্ট পাওয়া যায়নি।</p></div>
   </section>
@@ -1215,8 +1230,8 @@ function revealInit(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>
 
 let LANG=localStorage.getItem('vibebanai-lang')||'bn';
 const T={
-bn:{navProjects:'প্রজেক্ট',navFound:'অনলাইনে পাওয়া',navHow:'কীভাবে কাজ করে',navGuides:'গাইড',guidesTitle:'গাইড',guidesSub:'AI দিয়ে বানানোর সহজ বাংলা গাইড',aiFilter:'AI অনুযায়ী',clearFilter:'ফিল্টার মুছুন',allAi:'সব AI',report:'রিপোর্ট',claim:'এটা আমার সাইট',similar:'একই ধরনের প্রজেক্ট',notif:'নোটিফিকেশন',navSubmit:'প্রজেক্ট জমা দিন',pill:'বাংলাদেশের Vibe Coder-দের জন্য',heroP:'বাংলাদেশে AI দিয়ে বানানো ওয়েবসাইট ও অ্যাপ।',seeProjects:'প্রজেক্ট দেখুন',submitMine:'প্রজেক্ট জমা দিন',statProjects:'প্রজেক্ট',statCats:'ক্যাটাগরি',statFound:'অনলাইনে পাওয়া',weekly:'সাপ্তাহিক সেরা',recent:'সাম্প্রতিক প্রজেক্ট',recentSub:'নির্মাতাদের লাইভ কাজ',searchPh:'প্রজেক্ট খুঁজুন…',empty:'কোনো প্রজেক্ট পাওয়া যায়নি।',foundTitle:'অনলাইনে পাওয়া',foundSub:'বাংলাদেশি ভাইব-কোডিং কাজ',how:'কীভাবে কাজ করে',howSub:'তিন ধাপে',s1t:'বানান',s1p:'যেকোনো AI দিয়ে বানান।',s2t:'জমা দিন',s2p:'লিংক ও তথ্য দিয়ে জমা দিন।',s3t:'Vibe পান',s3p:'Vibe, মন্তব্য ও সাপ্তাহিক ব্যাজ পান।',formTitle:'প্রজেক্ট জমা দিন',formSub:'যাচাইয়ের পর প্রকাশ হবে। Google লগইন লাগবে।',makerProfile:'নির্মাতার প্রোফাইল',detail:'প্রজেক্টের বিস্তারিত',cmtPh:'মন্তব্য লিখুন…',send:'পাঠান',footer:'AI দিয়ে বানাই, সবাইকে দেখাই',footExplore:'দেখুন',footJoin:'যোগ দিন',footHow:'কীভাবে',footMade:'বাংলাদেশে তৈরি',footTop:'উপরে যান',privacy:'গোপনীয়তা নীতি',pendingTitle:'যাচাইয়ের অপেক্ষায়',login:'Google দিয়ে লগইন',logout:'লগআউট',myProfile:'আমার প্রোফাইল',live:'লাইভ দেখুন',liveTag:'লাইভ আছে',aiMade:'AI দিয়ে বানানো',all:'সব',foundTag:'অনলাইনে পাওয়া',source:'সূত্র',maker:'নির্মাতা',share:'শেয়ার',comments:'মন্তব্য',story:'বানানোর গল্প',weeklyBadge:'সাপ্তাহিক সেরা',best:'সেরা',submitBtn:'প্রজেক্ট জমা দিন',previewNote:'রিয়েল প্রিভিউ · প্রতিদিন হালনাগাদ',prevDesktop:'ডেস্কটপ',prevMobile:'মোবাইল',prevFull:'পুরো পেজ',prevShot:'নির্মাতার ছবি',seePreview:'প্রিভিউ দেখুন',hidePreview:'প্রিভিউ লুকান',edit:'বদলান',del:'মুছুন',confirmDel:'নিশ্চিত মুছুন?',editProject:'প্রজেক্ট বদলান',save:'সেভ করুন',editNote:'বদলালে আবার যাচাইয়ের পর প্রকাশ হবে।',editShot:'নতুন স্ক্রিনশট (ঐচ্ছিক)',aiOtherPh:'AI-এর নাম লিখুন, যেমন: Windsurf',aiOtherReq:'অন্যান্য বেছে নিয়েছেন — AI-এর নামটা লিখুন।',myProjects:'আমার প্রজেক্ট',makerProjects:'প্রজেক্ট',editProfile:'প্রোফাইল সাজান',totalVibe:'মোট Vibe',weeklyIn:'সাপ্তাহিক সেরায়',noProjects:'কোনো প্রজেক্ট নেই।',loginFirst:'প্রোফাইল দেখতে আগে লগইন করুন।',profName:'নাম',profDistrict:'জেলা / বিশ্ববিদ্যালয়',profBio:'পরিচিতি',profWebsite:'ওয়েবসাইট লিংক',profNotFound:'প্রোফাইল পাওয়া যায়নি।',newBadge:'নতুন',deadBadge:'লিংক বন্ধ',checking:'লিংক যাচাই হচ্ছে…',linkOk:'লিংক চালু মনে হচ্ছে',linkUnknown:'লিংক যাচাই করা যায়নি',chkNote:'ব্রাউজার থেকে হালকা যাচাই — নিশ্চিত গ্যারান্টি নয়।',loading:'লোড হচ্ছে…'},
-en:{navProjects:'Projects',navFound:'Found online',navHow:'How it works',navGuides:'Guides',guidesTitle:'Guides',guidesSub:'Simple Bengali guides to building with AI',aiFilter:'By AI',clearFilter:'Clear filter',allAi:'All AI',report:'Report',claim:'This is my site',similar:'Similar projects',notif:'Notifications',navSubmit:'Submit project',pill:'For Bangladesh’s Vibe Coders',heroP:'Websites and apps built with AI in Bangladesh.',seeProjects:'See projects',submitMine:'Submit project',statProjects:'Projects',statCats:'Categories',statFound:'Found online',weekly:'Weekly Best',recent:'Recent projects',recentSub:'Live work by makers',searchPh:'Search projects…',empty:'No projects found.',foundTitle:'Found online',foundSub:'Bangladeshi vibe-coded work',how:'How it works',howSub:'In three steps',s1t:'Build',s1p:'Build with any AI.',s2t:'Submit',s2p:'Submit link and details.',s3t:'Get Vibes',s3p:'Get Vibes, comments, weekly badge.',formTitle:'Submit project',formSub:'Published after review. Google login required.',makerProfile:'Maker profile',detail:'Project details',cmtPh:'Write a comment…',send:'Send',footer:'Built with AI, shown to everyone',footExplore:'Explore',footJoin:'Join',footHow:'How it works',footMade:'Made in Bangladesh',footTop:'Back to top',privacy:'Privacy policy',pendingTitle:'Waiting for review',login:'Login with Google',logout:'Logout',myProfile:'My profile',live:'View live',liveTag:'Live',aiMade:'Built with AI',all:'All',foundTag:'Found online',source:'Source',maker:'Maker',share:'Share',comments:'Comments',story:'The story',weeklyBadge:'Weekly Best',best:'Best',submitBtn:'Submit project',previewNote:'Real previews · updated daily',prevDesktop:'Desktop',prevMobile:'Mobile',prevFull:'Full page',prevShot:'Maker’s image',seePreview:'See previews',hidePreview:'Hide previews',edit:'Edit',del:'Delete',confirmDel:'Confirm delete?',editProject:'Edit project',save:'Save',editNote:'After editing it will be published again after review.',editShot:'New screenshot (optional)',aiOtherPh:'Write the AI name, e.g. Windsurf',aiOtherReq:'You chose Other — please write the AI name.',myProjects:'My projects',makerProjects:'Projects',editProfile:'Edit profile',totalVibe:'Total Vibe',weeklyIn:'In weekly best',noProjects:'No projects yet.',loginFirst:'Login to see your profile.',profName:'Name',profDistrict:'District / University',profBio:'Bio',profWebsite:'Website link',profNotFound:'Profile not found.',newBadge:'New',deadBadge:'Link down',checking:'Checking link…',linkOk:'Link seems live',linkUnknown:'Could not verify link',chkNote:'Light browser check — not a guarantee.',loading:'Loading…'}};
+bn:{navProjects:'প্রজেক্ট',navFound:'অনলাইনে পাওয়া',navHow:'কীভাবে কাজ করে',navGuides:'গাইড',guidesTitle:'গাইড',guidesSub:'AI দিয়ে বানানোর সহজ বাংলা গাইড',aiFilter:'AI অনুযায়ী',locFilter:'এলাকা অনুযায়ী',allLoc:'সব এলাকা',clearFilter:'ফিল্টার মুছুন',allAi:'সব AI',qaTitle:'মেকারকে প্রশ্ন',qaPh:'মেকারকে প্রশ্ন লিখুন…',qaAnswerPh:'উত্তর লিখুন…',qaAsk:'প্রশ্ন করুন',qaAnswer:'উত্তর দিন',qaMaker:'মেকারের উত্তর',qaEmpty:'এখনো কোনো প্রশ্ন নেই। প্রথম প্রশ্নটা আপনিই করুন!',qaFoundNote:'এই সাইটের মেকার এখনো VibeBanai-তে যোগ দেননি, তাই প্রশ্ন এখানে জমা হয় না। প্রশ্নটা কপি করে আমাদের Facebook পেজে পাঠান — মেকার এলে উত্তর এখানেই দেখা যাবে।',qaCopy:'প্রশ্ন কপি করুন',qaCopied:'কপি হয়েছে',qaFb:'Facebook পেজে পাঠান',qaLogin:'প্রশ্ন করতে আগে Google দিয়ে লগইন করুন।',report:'রিপোর্ট',claim:'এটা আমার সাইট',similar:'একই ধরনের প্রজেক্ট',notif:'নোটিফিকেশন',navSubmit:'প্রজেক্ট জমা দিন',pill:'বাংলাদেশের Vibe Coder-দের জন্য',heroP:'বাংলাদেশে AI দিয়ে বানানো ওয়েবসাইট ও অ্যাপ।',seeProjects:'প্রজেক্ট দেখুন',submitMine:'প্রজেক্ট জমা দিন',statProjects:'প্রজেক্ট',statCats:'ক্যাটাগরি',statFound:'অনলাইনে পাওয়া',weekly:'সাপ্তাহিক সেরা',recent:'সাম্প্রতিক প্রজেক্ট',recentSub:'নির্মাতাদের লাইভ কাজ',searchPh:'প্রজেক্ট খুঁজুন…',empty:'কোনো প্রজেক্ট পাওয়া যায়নি।',foundTitle:'অনলাইনে পাওয়া',foundSub:'বাংলাদেশি ভাইব-কোডিং কাজ',how:'কীভাবে কাজ করে',howSub:'তিন ধাপে',s1t:'বানান',s1p:'যেকোনো AI দিয়ে বানান।',s2t:'জমা দিন',s2p:'লিংক ও তথ্য দিয়ে জমা দিন।',s3t:'Vibe পান',s3p:'Vibe, মন্তব্য ও সাপ্তাহিক ব্যাজ পান।',formTitle:'প্রজেক্ট জমা দিন',formSub:'যাচাইয়ের পর প্রকাশ হবে। Google লগইন লাগবে।',makerProfile:'নির্মাতার প্রোফাইল',detail:'প্রজেক্টের বিস্তারিত',cmtPh:'মন্তব্য লিখুন…',send:'পাঠান',footer:'AI দিয়ে বানাই, সবাইকে দেখাই',footExplore:'দেখুন',footJoin:'যোগ দিন',footHow:'কীভাবে',footMade:'বাংলাদেশে তৈরি',footTop:'উপরে যান',privacy:'গোপনীয়তা নীতি',pendingTitle:'যাচাইয়ের অপেক্ষায়',login:'Google দিয়ে লগইন',logout:'লগআউট',myProfile:'আমার প্রোফাইল',live:'লাইভ দেখুন',liveTag:'লাইভ আছে',aiMade:'AI দিয়ে বানানো',all:'সব',foundTag:'অনলাইনে পাওয়া',source:'সূত্র',maker:'নির্মাতা',share:'শেয়ার',comments:'মন্তব্য',story:'বানানোর গল্প',weeklyBadge:'সাপ্তাহিক সেরা',best:'সেরা',submitBtn:'প্রজেক্ট জমা দিন',previewNote:'রিয়েল প্রিভিউ · প্রতিদিন হালনাগাদ',prevDesktop:'ডেস্কটপ',prevMobile:'মোবাইল',prevFull:'পুরো পেজ',prevShot:'নির্মাতার ছবি',seePreview:'প্রিভিউ দেখুন',hidePreview:'প্রিভিউ লুকান',edit:'বদলান',del:'মুছুন',confirmDel:'নিশ্চিত মুছুন?',editProject:'প্রজেক্ট বদলান',save:'সেভ করুন',editNote:'বদলালে আবার যাচাইয়ের পর প্রকাশ হবে।',editShot:'নতুন স্ক্রিনশট (ঐচ্ছিক)',aiOtherPh:'AI-এর নাম লিখুন, যেমন: Windsurf',aiOtherReq:'অন্যান্য বেছে নিয়েছেন — AI-এর নামটা লিখুন।',myProjects:'আমার প্রজেক্ট',makerProjects:'প্রজেক্ট',editProfile:'প্রোফাইল সাজান',totalVibe:'মোট Vibe',weeklyIn:'সাপ্তাহিক সেরায়',noProjects:'কোনো প্রজেক্ট নেই।',loginFirst:'প্রোফাইল দেখতে আগে লগইন করুন।',profName:'নাম',profDistrict:'জেলা / বিশ্ববিদ্যালয়',profBio:'পরিচিতি',profWebsite:'ওয়েবসাইট লিংক',profNotFound:'প্রোফাইল পাওয়া যায়নি।',newBadge:'নতুন',deadBadge:'লিংক বন্ধ',checking:'লিংক যাচাই হচ্ছে…',linkOk:'লিংক চালু মনে হচ্ছে',linkUnknown:'লিংক যাচাই করা যায়নি',chkNote:'ব্রাউজার থেকে হালকা যাচাই — নিশ্চিত গ্যারান্টি নয়।',loading:'লোড হচ্ছে…'},
+en:{navProjects:'Projects',navFound:'Found online',navHow:'How it works',navGuides:'Guides',guidesTitle:'Guides',guidesSub:'Simple Bengali guides to building with AI',aiFilter:'By AI',locFilter:'By area',allLoc:'All areas',clearFilter:'Clear filter',allAi:'All AI',qaTitle:'Ask the maker',qaPh:'Write a question for the maker…',qaAnswerPh:'Write your answer…',qaAsk:'Ask',qaAnswer:'Answer',qaMaker:'Maker’s answer',qaEmpty:'No questions yet. Ask the first one!',qaFoundNote:'This maker has not joined VibeBanai yet, so questions are not stored here. Copy your question and send it to our Facebook Page — answers will appear here once the maker joins.',qaCopy:'Copy question',qaCopied:'Copied',qaFb:'Send via Facebook Page',qaLogin:'Login with Google to ask a question.',report:'Report',claim:'This is my site',similar:'Similar projects',notif:'Notifications',navSubmit:'Submit project',pill:'For Bangladesh’s Vibe Coders',heroP:'Websites and apps built with AI in Bangladesh.',seeProjects:'See projects',submitMine:'Submit project',statProjects:'Projects',statCats:'Categories',statFound:'Found online',weekly:'Weekly Best',recent:'Recent projects',recentSub:'Live work by makers',searchPh:'Search projects…',empty:'No projects found.',foundTitle:'Found online',foundSub:'Bangladeshi vibe-coded work',how:'How it works',howSub:'In three steps',s1t:'Build',s1p:'Build with any AI.',s2t:'Submit',s2p:'Submit link and details.',s3t:'Get Vibes',s3p:'Get Vibes, comments, weekly badge.',formTitle:'Submit project',formSub:'Published after review. Google login required.',makerProfile:'Maker profile',detail:'Project details',cmtPh:'Write a comment…',send:'Send',footer:'Built with AI, shown to everyone',footExplore:'Explore',footJoin:'Join',footHow:'How it works',footMade:'Made in Bangladesh',footTop:'Back to top',privacy:'Privacy policy',pendingTitle:'Waiting for review',login:'Login with Google',logout:'Logout',myProfile:'My profile',live:'View live',liveTag:'Live',aiMade:'Built with AI',all:'All',foundTag:'Found online',source:'Source',maker:'Maker',share:'Share',comments:'Comments',story:'The story',weeklyBadge:'Weekly Best',best:'Best',submitBtn:'Submit project',previewNote:'Real previews · updated daily',prevDesktop:'Desktop',prevMobile:'Mobile',prevFull:'Full page',prevShot:'Maker’s image',seePreview:'See previews',hidePreview:'Hide previews',edit:'Edit',del:'Delete',confirmDel:'Confirm delete?',editProject:'Edit project',save:'Save',editNote:'After editing it will be published again after review.',editShot:'New screenshot (optional)',aiOtherPh:'Write the AI name, e.g. Windsurf',aiOtherReq:'You chose Other — please write the AI name.',myProjects:'My projects',makerProjects:'Projects',editProfile:'Edit profile',totalVibe:'Total Vibe',weeklyIn:'In weekly best',noProjects:'No projects yet.',loginFirst:'Login to see your profile.',profName:'Name',profDistrict:'District / University',profBio:'Bio',profWebsite:'Website link',profNotFound:'Profile not found.',newBadge:'New',deadBadge:'Link down',checking:'Checking link…',linkOk:'Link seems live',linkUnknown:'Could not verify link',chkNote:'Light browser check — not a guarantee.',loading:'Loading…'}};
 const CAT_EN={'সব':'All','শিক্ষা':'Education','ব্যবসা':'Business','টুলস':'Tools','গেম':'Game','ইসলামিক':'Islamic','স্বাস্থ্য':'Health','ই-কমার্স':'E-commerce','ভ্রমণ':'Travel','নিরাপত্তা':'Security','অন্যান্য':'Other','বেছে নিন':'Choose','Backend নেই':'No backend','সম্পূর্ণ ফ্রি':'Completely free','পেইড':'Paid','নিজের জন্য':'For myself','ব্যবসার জন্য':'For business','সবার ব্যবহারের জন্য':'For everyone','Google Sheet':'Google Sheet'};
 const LABEL_EN={'প্রজেক্টের নাম *':'Project name *','ক্যাটাগরি *':'Category *','এক লাইনে কী *':'In one line *','লাইভ লিংক *':'Live link *','GitHub লিংক':'GitHub link','কোন AI?':'Which AI?','Backend':'Backend?','খরচ':'Cost','মাসে খরচ (৳)':'Monthly cost (BDT)','কার জন্য?':'For whom?','স্ক্রিনশট':'Screenshot','বানানোর গল্প':'The story'};
 const t=k=>(T[LANG]&&T[LANG][k])||T.bn[k]||k;
@@ -1235,6 +1250,7 @@ function applyLang(){
   const sb2=document.getElementById('submitBtn');if(sb2&&!sb2.disabled)sb2.innerHTML=icon('rocket')+t('submitBtn');
   if(typeof renderChips==='function')renderChips();
   if(typeof renderAiFilter==='function')renderAiFilter();
+  if(typeof renderLocFilter==='function')renderLocFilter();
   if(typeof render==='function')render();
   renderFound();revealInit();if(typeof updateTitle==='function')updateTitle();
   if(document.body.classList.contains('profile-view')&&profileId&&sb)openProfile(profileId,{push:false});
@@ -1493,17 +1509,124 @@ function matchSearch(hay,term){
     return ex.split(/\s+/).filter(Boolean).some(v=>v.length>1&&H.includes(v));
   });
 }
+
+/* ===== district/division filter: location read from description/maker text only ===== */
+const LOCATIONS=[
+['ঢাকা','Dhaka','mirpur মিরপুর banani বনানী uttara উত্তরা dhanmondi ধানমন্ডি gulshan গুলশান badda বাড্ডা aftabnagar আফতাবনগর mohammadpur মোহাম্মদপুর jatrabari যাত্রাবাড়ী motijheel মতিঝিল tejgaon তেজগাঁও pallabi পল্লবী khilgaon খিলগাঁও rampura রামপুরা'],
+['চট্টগ্রাম','Chattogram','chittagong'],
+['খুলনা','Khulna',''],['রাজশাহী','Rajshahi',''],['বরিশাল','Barishal','barisal'],
+['সিলেট','Sylhet',''],['রংপুর','Rangpur',''],['ময়মনসিংহ','Mymensingh',''],
+['কুমিল্লা','Cumilla','comilla'],['নারায়ণগঞ্জ','Narayanganj',''],['গাজীপুর','Gazipur',''],
+['টাঙ্গাইল','Tangail',''],['পাবনা','Pabna',''],['সাতক্ষীরা','Satkhira',''],
+['কক্সবাজার',"Cox's Bazar",'cox bazar coxsbazar'],['বান্দরবান','Bandarban',''],
+['রাঙামাটি','Rangamati','kaptai কাপ্তাই'],['খাগড়াছড়ি','Khagrachhari',''],
+['ফেনী','Feni',''],['নোয়াখালী','Noakhali',''],['ব্রাহ্মণবাড়িয়া','Brahmanbaria',''],
+['কিশোরগঞ্জ','Kishoreganj',''],['নেত্রকোনা','Netrokona',''],['জামালপুর','Jamalpur',''],
+['শেরপুর','Sherpur',''],['বগুড়া','Bogura','bogra'],['সিরাজগঞ্জ','Sirajganj',''],
+['দিনাজপুর','Dinajpur',''],['কুড়িগ্রাম','Kurigram',''],['গাইবান্ধা','Gaibandha',''],
+['নীলফামারী','Nilphamari',''],['পঞ্চগড়','Panchagarh',''],['ঠাকুরগাঁও','Thakurgaon',''],
+['লালমনিরহাট','Lalmonirhat',''],['যশোর','Jashore','jessore'],['কুষ্টিয়া','Kushtia',''],
+['ঝিনাইদহ','Jhenaidah',''],['মাগুরা','Magura',''],['নড়াইল','Narail',''],
+['বাগেরহাট','Bagerhat',''],['চুয়াডাঙ্গা','Chuadanga',''],['মেহেরপুর','Meherpur',''],
+['পটুয়াখালী','Patuakhali',''],['ভোলা','Bhola',''],['পিরোজপুর','Pirojpur',''],
+['ঝালকাঠি','Jhalokathi',''],['বরগুনা','Barguna',''],['হবিগঞ্জ','Habiganj',''],
+['মৌলভীবাজার','Moulvibazar',''],['সুনামগঞ্জ','Sunamganj',''],['নরসিংদী','Narsingdi',''],
+['মুন্সীগঞ্জ','Munshiganj',''],['মানিকগঞ্জ','Manikganj',''],['ফরিদপুর','Faridpur',''],
+['গোপালগঞ্জ','Gopalganj',''],['মাদারীপুর','Madaripur',''],['শরীয়তপুর','Shariatpur',''],
+['রাজবাড়ী','Rajbari',''],['চাঁদপুর','Chandpur',''],['লক্ষ্মীপুর','Lakshmipur',''],
+['নাটোর','Natore',''],['নওগাঁ','Naogaon',''],['চাঁপাইনবাবগঞ্জ','Chapainawabganj',''],
+['জয়পুরহাট','Joypurhat','']];
+let activeLoc='';
+function locTextOf(p){
+  if(p.db)return ((p.desc||'')+' '+((p.maker&&p.maker.district)||'')+' '+((p.maker&&p.maker.name)||'')).toLowerCase();
+  return ((p.bn||'')+' '+(p.en||'')+' '+(p.maker||'')).toLowerCase();
+}
+function locsOf(p){
+  if(p._locs)return p._locs;
+  const hay=' '+locTextOf(p)+' ';
+  p._locs=LOCATIONS.filter(([bn,en,al])=>{
+    const keys=[bn,en.toLowerCase(),...String(al||'').split(/\s+/).filter(Boolean)];
+    return keys.some(k=>hay.includes(k.toLowerCase()));
+  }).map(([bn])=>bn);
+  return p._locs;
+}
+const matchLoc=p=>!activeLoc||locsOf(p).includes(activeLoc);
+const locLabel=bn=>{if(LANG!=='en')return bn;const r=LOCATIONS.find(x=>x[0]===bn);return r?r[1]:bn};
+const locTags=p=>locsOf(p).slice(0,2).map(bn=>`<span class="tag loc-tag">${icon('globe')}${esc(locLabel(bn))}</span>`).join('');
+function renderLocFilter(){
+  const sel=document.getElementById('locFilter');if(!sel)return;
+  const counts={};
+  [...dbProjects,...CURATED].forEach(p=>locsOf(p).forEach(bn=>counts[bn]=(counts[bn]||0)+1));
+  const vals=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]||a.localeCompare(b,'bn'));
+  if(activeLoc&&!counts[activeLoc])activeLoc='';
+  sel.innerHTML='<option value="">'+esc(t('allLoc'))+'</option>'+vals.map(bn=>'<option value="'+esc(bn)+'"'+(bn===activeLoc?' selected':'')+'>'+esc(locLabel(bn))+' ('+counts[bn]+')</option>').join('');
+  const clr=document.getElementById('clearAi');if(clr)clr.hidden=!(activeAi||activeLoc);
+}
+/* ===== maker Q&A: showcase uses comments table (❓ question / ↪ maker answer); found = copy + FB page, nothing stored ===== */
+const isQ=b=>String(b||'').trim().startsWith('❓');
+const isA=b=>String(b||'').trim().startsWith('↪');
+function qaFoundHTML(i){
+  const p=CURATED[i];if(!p)return'';
+  return `<div class="qa"><h4>${icon('comment')} ${t('qaTitle')}</h4><p class="qa-note">${t('qaFoundNote')}</p>
+  <div class="qa-form"><textarea id="qaFoundInput${i}" maxlength="500" placeholder="${esc(t('qaPh'))}"></textarea></div>
+  <div class="card-actions"><button class="mini-btn" data-qa-copy="${i}">${icon('link')}${t('qaCopy')}</button>
+  <a class="mini-btn" href="https://www.facebook.com/vibebanai" target="_blank" rel="noopener">${icon('external')}${t('qaFb')}</a>
+  <span class="msg" id="qaFoundMsg${i}"></span></div></div>`;
+}
+function bindQaFound(box){
+  if(!box)return;
+  box.querySelectorAll('[data-qa-copy]').forEach(b=>b.onclick=async()=>{
+    const i=+b.dataset.qaCopy,p=CURATED[i],inp=document.getElementById('qaFoundInput'+i);
+    const q=(inp?inp.value:'').trim();
+    const txt='❓ '+(q||'(প্রশ্ন লিখুন)')+'\nপ্রজেক্ট: '+p.name+'\n'+location.origin+'/found/'+p.slug;
+    const ok=await copyText(txt);
+    const m=document.getElementById('qaFoundMsg'+i);
+    if(m){m.textContent=ok?t('qaCopied')+' ✓':txt;m.className='msg '+(ok?'ok':'err')}
+  });
+}
+async function loadQA(p){
+  const box=document.getElementById('qaBox');if(!box||!sb)return;
+  const list=document.getElementById('qaList');
+  const {data,error}=await sb.from('comments').select('id,body,created_at,user_id,profiles(name)').eq('project_id',p.id).order('created_at');
+  if(error||!document.getElementById('qaList'))return;
+  const items=(data||[]).filter(c=>isQ(c.body)||(isA(c.body)&&c.user_id===p.owner));
+  list.innerHTML=items.length?items.map(c=>{
+    const ans=isA(c.body)&&c.user_id===p.owner;
+    const body=esc(String(c.body).replace(/^[❓↪]\s*/,''));
+    return `<div class="qa-item${ans?' answer':''}"><small>${esc(c.profiles?.name||'নির্মাতা')} · ${new Date(c.created_at).toLocaleDateString('bn-BD')}${ans?`<span class="qa-badge">${t('qaMaker')}</span>`:''}</small>${ans?'↪ ':'❓ '}${body}</div>`;
+  }).join(''):'<p style="color:var(--muted);margin:0">'+esc(t('qaEmpty'))+'</p>';
+}
+function qaDetailHTML(p){
+  const mine=currentUser&&p.owner===currentUser.id;
+  return `<div class="qa" id="qaBox"><h4>${icon('comment')} ${t('qaTitle')}</h4>
+  <div id="qaList"><p style="color:var(--muted);margin:0">${t('loading')}</p></div>
+  <form class="qa-form" id="qaForm"><input id="qaInput" maxlength="500" autocomplete="off" placeholder="${esc(mine?t('qaAnswerPh'):t('qaPh'))}">
+  <button class="btn" type="submit" style="padding:10px 16px">${mine?t('qaAnswer'):t('qaAsk')}</button></form></div>`;
+}
+function bindQA(p){
+  loadQA(p);
+  const f=document.getElementById('qaForm');if(!f)return;
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const inp=document.getElementById('qaInput'),v=inp.value.trim();if(!v)return;
+    if(!currentUser){alert(t('qaLogin'));login();return}
+    const mine=p.owner===currentUser.id;
+    const {error}=await sb.from('comments').insert({project_id:p.id,user_id:currentUser.id,body:(mine?'↪ ':'❓ ')+v});
+    if(error){alert(error.message);return}
+    inp.value='';await loadQA(p);
+  });
+}
 function renderFound(){const g=document.getElementById('foundGrid');if(!g)return;
   const qv=(document.getElementById('q')||{}).value||'';
-  const shown=CURATED.map((p,i)=>({p,i})).filter(({p})=>matchAi(p)&&matchSearch(p.name+' '+p.cat+' '+p.bn+' '+p.en+' '+(p.maker||'')+' '+(p.ai||'')+' '+p.url,qv));
+  const shown=CURATED.map((p,i)=>({p,i})).filter(({p})=>matchAi(p)&&matchLoc(p)&&matchSearch(p.name+' '+p.cat+' '+p.bn+' '+p.en+' '+(p.maker||'')+' '+(p.ai||'')+' '+p.url,qv));
   g.innerHTML=(shown.length?shown.map(({p,i})=>`<article class="card" id="found-${p.slug}" data-slug="${p.slug}"><div class="cover ${p.cls}">${browserFrame(p.url,coverImg(p.url,null,false,p.ms)+`<span class="big">${esc(p.short)}</span>`)}</div>
   <div class="body"><h3>${esc(p.name)}</h3><p class="desc">${esc(LANG==='en'?p.en:p.bn)}</p>
   ${p.maker?`<span class="maker">${icon('user')}${esc(p.maker)}</span>`:''}
-  <div class="meta"><span class="tag cat-tag">${esc(catLabel(p.cat))}</span>${newBadge(p)}${deadBadge(p)}${p.ai?`<span class="tag">${esc(p.ai)}</span>`:''}</div>
+  <div class="meta"><span class="tag cat-tag">${esc(catLabel(p.cat))}</span>${newBadge(p)}${deadBadge(p)}${p.ai?`<span class="tag">${esc(p.ai)}</span>`:''}${locTags(p)}</div>
   <div class="foot"><a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">${t('live')}${icon('arrowUR')}</a><a class="visit" href="${esc(p.src)}" target="_blank" rel="noopener">${t('source')}${icon('external')}</a><button class="prevbtn" data-found="${i}">${icon('eye')}${t('seePreview')}</button></div>
   <div class="card-actions"><button class="mini-btn" data-claim="${i}">${icon('check')}${t('claim')}</button><button class="mini-btn" data-report-found="${i}">${icon('alert')}${t('report')}</button></div>
   <div class="found-gal" id="foundGal${i}" hidden></div></div></article>`).join(''):'<p style="color:var(--muted)">'+esc(t('empty'))+'</p>');
-  g.querySelectorAll('[data-found]').forEach(b=>b.onclick=()=>{const box=document.getElementById('foundGal'+b.dataset.found);const open=box.hidden;box.hidden=!open;if(open&&!box.innerHTML)box.innerHTML=gallery(CURATED[+b.dataset.found].url,null,CURATED[+b.dataset.found].ms)+liveChkHTML(CURATED[+b.dataset.found].url,CURATED[+b.dataset.found].dead)+similarFoundHTML(+b.dataset.found);bindLiveChk(box);b.innerHTML=icon(open?'chevUp':'eye')+(open?t('hidePreview'):t('seePreview'));bindSimilar(box)});
+  g.querySelectorAll('[data-found]').forEach(b=>b.onclick=()=>{const box=document.getElementById('foundGal'+b.dataset.found);const open=box.hidden;box.hidden=!open;if(open&&!box.innerHTML)box.innerHTML=gallery(CURATED[+b.dataset.found].url,null,CURATED[+b.dataset.found].ms)+liveChkHTML(CURATED[+b.dataset.found].url,CURATED[+b.dataset.found].dead)+qaFoundHTML(+b.dataset.found)+similarFoundHTML(+b.dataset.found);bindLiveChk(box);bindQaFound(box);b.innerHTML=icon(open?'chevUp':'eye')+(open?t('hidePreview'):t('seePreview'));bindSimilar(box)});
   g.querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>claimFound(+b.dataset.claim));
   g.querySelectorAll('[data-report-found]').forEach(b=>b.onclick=()=>{const p=CURATED[+b.dataset.reportFound];openReport(p.name,p.url,location.origin+'/found/'+p.slug)});}
 
@@ -1523,7 +1646,7 @@ async function loadDbProjects(){
   dbProjects=(data||[]).map((p,i)=>({id:p.id,name:p.name,cat:p.category,desc:p.tagline,url:p.live_url,shot:p.screenshot_url,ai:p.ai_tools||[],cls:'c'+(i%4+1),short:p.name.slice(0,6),voteCount:p.votes?.[0]?.count??0,cmtCount:p.comments?.[0]?.count??0,owner:p.owner,maker:p.profiles,story:p.story,github:p.github_url,backend:p.backend,costType:p.cost_type,costMonthly:p.cost_monthly,audience:p.audience,created:p.approved_at||p.created_at,db:true}));
   mergeAiOptions(dbProjects.flatMap(p=>p.ai||[]));loadAiTools();
   await loadWeekly();
-  updateStats();if(typeof renderChips==='function')renderChips();if(typeof renderAiFilter==='function')renderAiFilter();render();
+  updateStats();if(typeof renderChips==='function')renderChips();if(typeof renderAiFilter==='function')renderAiFilter();if(typeof renderLocFilter==='function')renderLocFilter();render();
   if(pendingRoute){const r=pendingRoute;pendingRoute=null;applyRoute(r,{fromPop:true})}
 }
 function weekStartDhaka(){
@@ -1607,7 +1730,8 @@ async function loadComments(){
   const {data,error}=await sb.from('comments').select('id,body,created_at,user_id,profiles(name,avatar_url)').eq('project_id',cmtProject.id).order('created_at');
   if(error){list.innerHTML='<p style="color:#ff8fa5">মন্তব্য লোড হয়নি, আবার চেষ্টা করুন।</p>';return}
   const p=dbProjects.find(x=>x.id===cmtProject.id);if(p){p.cmtCount=(data||[]).length;document.querySelectorAll('[data-cmt="'+p.id+'"]').forEach(b=>b.innerHTML=icon('comment')+p.cmtCount);const dc=document.getElementById('detCmt');if(dc&&detailId===p.id)dc.innerHTML=icon('comment')+t('comments')+' · '+p.cmtCount}
-  list.innerHTML=(data&&data.length)?data.map(c=>{const nm=c.profiles?.name||'নির্মাতা';const mine=currentUser&&(c.user_id===currentUser.id||myProfile?.is_admin);
+  const plain=(data||[]).filter(c=>!isQ(c.body)&&!isA(c.body));
+  list.innerHTML=(plain.length)?plain.map(c=>{const nm=c.profiles?.name||'নির্মাতা';const mine=currentUser&&(c.user_id===currentUser.id||myProfile?.is_admin);
     return `<div class="cmt">${c.profiles?.avatar_url?`<img src="${esc(c.profiles.avatar_url)}" alt="" width="34" height="34" loading="lazy" decoding="async">`:`<span class="ava">${esc(nm.slice(0,1))}</span>`}<div><b>${esc(nm)}</b><small>${new Date(c.created_at).toLocaleDateString('bn-BD')}</small><p>${esc(c.body)}</p>${mine?`<button class="del" data-del="${c.id}">${icon('trash')}মুছুন</button>`:''}</div></div>`}).join('')
     :'<p style="color:var(--muted)">কোনো মন্তব্য নেই।</p>';
   list.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(b.dataset.armed!=='1'){b.dataset.armed='1';b.innerHTML=icon('trash')+'নিশ্চিত মুছুন?';setTimeout(()=>{b.dataset.armed='';b.innerHTML=icon('trash')+'মুছুন'},3000);return}await sb.from('comments').delete().eq('id',b.dataset.del);await loadComments()});
@@ -1838,6 +1962,7 @@ function openDetail(id,opts={}){
        <button class="cmtbtn" id="detCmt" style="flex:1">${icon('comment')}${t('comments')} · ${p.cmtCount??0}</button>
      </div>
      ${liveChkHTML(p.url,p.dead)}
+     ${qaDetailHTML(p)}
      <div class="card-actions"><button class="mini-btn" id="detReport">${icon('alert')}${t('report')}</button></div>
      ${similarHTML(p)}
      ${canEdit(p)?`<div class="own-actions">${ownBtns(p)}</div>`:''}
@@ -1846,7 +1971,7 @@ function openDetail(id,opts={}){
   document.getElementById('detVote').onclick=e=>toggleVote(p.id,e.currentTarget);
   document.getElementById('detCmt').onclick=()=>openComments(p.id,p.name);bindOwnBtns(box);
   document.getElementById('detReport').onclick=()=>openReport(p.name,p.url,location.origin+'/project/'+p.id);
-  bindSimilar(box);bindLiveChk(box);
+  bindSimilar(box);bindLiveChk(box);bindQA(p);
   updateTitle();
   document.getElementById('detShare').onclick=async e=>{
     const url=location.origin+'/project/'+p.id,btn=e.currentTarget;
@@ -1989,7 +2114,7 @@ let activeCat="সব";
 let activeAi='';
 const aiListOf=p=>Array.isArray(p.ai)?p.ai:String(p.ai||'').split(',').map(x=>x.trim()).filter(Boolean);
 function aiValues(){const set=new Map();[...dbProjects,...CURATED].forEach(p=>aiListOf(p).forEach(a=>{const k=a.toLowerCase();if(!set.has(k))set.set(k,a)}));return[...set.values()].sort((a,b)=>a.localeCompare(b))}
-function renderAiFilter(){const sel=document.getElementById('aiFilter');if(!sel)return;const vals=aiValues();if(activeAi&&!vals.some(v=>v.toLowerCase()===activeAi.toLowerCase()))activeAi='';sel.innerHTML='<option value="">'+esc(t('allAi'))+'</option>'+vals.map(v=>'<option value="'+esc(v)+'"'+(v===activeAi?' selected':'')+'>'+esc(v)+'</option>').join('');document.getElementById('clearAi').hidden=!activeAi}
+function renderAiFilter(){const sel=document.getElementById('aiFilter');if(!sel)return;const vals=aiValues();if(activeAi&&!vals.some(v=>v.toLowerCase()===activeAi.toLowerCase()))activeAi='';sel.innerHTML='<option value="">'+esc(t('allAi'))+'</option>'+vals.map(v=>'<option value="'+esc(v)+'"'+(v===activeAi?' selected':'')+'>'+esc(v)+'</option>').join('');document.getElementById('clearAi').hidden=!(activeAi||activeLoc)}
 const matchAi=p=>!activeAi||aiListOf(p).some(a=>a.toLowerCase()===activeAi.toLowerCase());
 const vibes=JSON.parse(localStorage.getItem('vibebanai-vibes')||'{}');
 function allProjects(){return dbProjects}
@@ -1998,12 +2123,12 @@ function updateStats(){const all=dbLoaded?dbProjects:[];document.getElementById(
 function renderChips(){chipsEl.innerHTML='';const cats=["সব",...new Set(allProjects().map(p=>p.cat))];cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===activeCat?' on':'');b.textContent=catLabel(c);b.onclick=()=>{activeCat=c;renderChips();render()};chipsEl.appendChild(b)})} renderChips();
 function render(){
   const term=q.value.trim().toLowerCase();
-  const list=allProjects().filter(p=>(activeCat==="সব"||p.cat===activeCat)&&matchAi(p)&&matchSearch(p.name+' '+p.cat+' '+p.desc+' '+aiListOf(p).join(' ')+' '+((p.maker&&p.maker.name)||''),term));
+  const list=allProjects().filter(p=>(activeCat==="সব"||p.cat===activeCat)&&matchAi(p)&&matchLoc(p)&&matchSearch(p.name+' '+p.cat+' '+p.desc+' '+aiListOf(p).join(' ')+' '+((p.maker&&p.maker.name)||''),term));
   grid.innerHTML=list.map((p,i)=>`<article class="card">
     <div class="cover ${p.cls}" ${p.id?`data-detail="${p.id}"`:''}>${browserFrame(p.url,coverImg(p.url,p.shot,i===0)+`<span class="big">${esc(p.short)}</span>`)}</div>
     <div class="body"><h3>${p.id?`<a href="/project/${p.id}" data-proj-link="${p.id}">${esc(p.name)}</a>`:esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p>
     ${p.maker?`<button class="maker" data-maker="${p.owner}">${p.maker.avatar_url?`<img src="${esc(p.maker.avatar_url)}" alt="" width="22" height="22" loading="lazy" decoding="async">`:`<span class="ava">${esc((p.maker.name||'ন').slice(0,1))}</span>`}${esc(p.maker.name||'নির্মাতা')}${p.maker.district?' · '+esc(p.maker.district):''}</button>`:''}
-    <div class="meta"><span class="tag cat-tag">${esc(catLabel(p.cat))}</span>${weeklyTop.some(w=>w.id===p.id)?`<span class="tag gold best-tag">${icon('trophy')}${t('best')} ${weeklyTop.findIndex(w=>w.id===p.id)+1}</span>`:''}<span class="tag">${p.ai&&p.ai.length?esc(p.ai.join(', ')):t('aiMade')}</span>${newBadge(p)}</div>
+    <div class="meta"><span class="tag cat-tag">${esc(catLabel(p.cat))}</span>${weeklyTop.some(w=>w.id===p.id)?`<span class="tag gold best-tag">${icon('trophy')}${t('best')} ${weeklyTop.findIndex(w=>w.id===p.id)+1}</span>`:''}<span class="tag">${p.ai&&p.ai.length?esc(p.ai.join(', ')):t('aiMade')}</span>${newBadge(p)}${locTags(p)}</div>
     <div class="foot"><a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">${t('live')}${icon('arrowUR')}</a>
     ${p.id?`<button class="vibe ${myVotes.has(p.id)?'on':''}" data-vote="${p.id}" aria-label="Vibe">${icon('heart')}${p.voteCount??0}</button><button class="cmtbtn" data-cmt="${p.id}" data-name="${esc(p.name)}" aria-label="${t('comments')}">${icon('comment')}${p.cmtCount??0}</button>`:`<button class="vibe ${vibes[p.name]?'on':''}" data-name="${esc(p.name)}">${icon('heart')}Vibe</button>`}</div></div></article>`).join('');
   empty.style.display=list.length?'none':'block';
@@ -2175,8 +2300,9 @@ function downloadWeeklyCard(){
 
 /* AI filter wiring */
 document.getElementById('aiFilter').addEventListener('change',e=>{activeAi=e.target.value;renderAiFilter();render();renderFound()});
-document.getElementById('clearAi').onclick=()=>{activeAi='';renderAiFilter();render();renderFound()};
-renderAiFilter();
+document.getElementById('locFilter').addEventListener('change',e=>{activeLoc=e.target.value;renderLocFilter();render();renderFound()});
+document.getElementById('clearAi').onclick=()=>{activeAi='';activeLoc='';renderAiFilter();renderLocFilter();render();renderFound()};
+renderAiFilter();renderLocFilter();
 
 paintStaticIcons();applyTheme();applyLang();revealInit();initRouter();
 /* resume a claim after Google login redirect */
