@@ -1,7 +1,7 @@
 # VibeBanai (ভাইব বানাই)
 
 > বাংলাদেশের Vibe Coder-দের AI দিয়ে বানানো ওয়েবসাইট ও অ্যাপ এক জায়গায়। Tagline: "AI দিয়ে বানাই, সবাইকে দেখাই" (Build with AI, show everyone).
-> VibeBanai showcases 76+ websites and apps built with AI tools (Lovable, Claude Code, Cursor, Gemini and more) by Bangladeshi makers. Visitors can browse projects, vote, comment, and submit their own project after Google login and review.
+> VibeBanai showcases 81+ websites and apps built with AI tools (Lovable, Claude Code, Cursor, Gemini and more) by Bangladeshi makers. Visitors can browse projects, vote, comment, and submit their own project after Google login and review.
 
 ## Main pages
 - Home: https://vibebanai.vercel.app/
