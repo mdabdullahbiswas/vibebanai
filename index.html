@@ -2128,7 +2128,7 @@ function renderAiFilter(){const sel=document.getElementById('aiFilter');if(!sel)
 const matchAi=p=>!activeAi||aiListOf(p).some(a=>a.toLowerCase()===activeAi.toLowerCase());
 const vibes=JSON.parse(localStorage.getItem('vibebanai-vibes')||'{}');
 function allProjects(){return dbProjects}
-function updateStats(){const all=dbLoaded?dbProjects:[];document.getElementById('statProjects').textContent=all.length;document.getElementById('statCats').textContent=new Set(all.map(p=>p.cat)).size;const sf=document.getElementById('statFound');if(sf)sf.textContent=(typeof CURATED!=='undefined'?CURATED.length:0)} updateStats();
+function updateStats(){if(dbLoaded){document.getElementById('statProjects').textContent=dbProjects.length;document.getElementById('statCats').textContent=new Set(dbProjects.map(p=>p.cat)).size}const sf=document.getElementById('statFound');if(sf)sf.textContent=(typeof CURATED!=='undefined'?CURATED.length:0)} updateStats();
 
 function renderChips(){chipsEl.innerHTML='';const cats=["সব",...new Set(allProjects().map(p=>p.cat))];cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===activeCat?' on':'');b.textContent=catLabel(c);b.onclick=()=>{activeCat=c;renderChips();render()};chipsEl.appendChild(b)})} renderChips();
 function render(){
